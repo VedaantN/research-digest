@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Only this page's own code may run here, because the Me tab holds a private key. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://s.tradingview.com https://www.tradingview-widget.com; base-uri 'none'; form-action 'none'">
+<title>Research digest</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Colour carries meaning: each industry group keeps one colour everywhere. */
+:root { color-scheme: dark;
+  --bg:#000000; --raise:#12151d; --line:#2a303d; --ink:#f2f5fa; --soft:#a6afc2; --signal:#62dcff;
+  --tech:"Chakra Petch","Segoe UI",system-ui,sans-serif; --text:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --c:var(--signal); }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { background:var(--bg); scrollbar-color:var(--line) var(--bg); }
+body { margin:0; color:var(--ink); font:16px/1.55 var(--text); overflow-x:clip; }
+button, input, select { font:inherit; color:inherit; }
+button, summary { cursor:pointer; }
+a { color:var(--signal); }
+:focus-visible { outline:2px solid var(--signal); outline-offset:3px; }
+h1, h2, h3, .count b { font-family:var(--tech); }
+
+.app { display:grid; grid-template-columns:230px minmax(0,1fr); gap:56px; max-width:1200px; margin:0 auto; padding:36px 32px 80px; }
+.rail { position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; padding:0 8px 24px; margin:0 -8px; }
+h1 { font-size:26px; line-height:1.1; font-weight:700; margin:0; }
+.sub { color:var(--soft); font-size:14px; margin:4px 0 24px; }
+.nav { display:grid; gap:2px; margin:0 0 26px; }
+.nav a { display:flex; align-items:center; gap:12px; min-height:44px; padding:0 12px; color:var(--soft); text-decoration:none; font:500 16px var(--tech); }
+.nav a:hover { color:var(--ink); }
+.nav a[aria-current=page] { color:var(--bg); background:var(--signal); font-weight:600; clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%); }
+.nav svg { width:21px; height:21px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+.label { display:block; font-size:14px; color:var(--soft); margin:0 0 6px; }
+.hint { color:var(--soft); font-size:14px; margin:6px 0 0; }
+select, input { width:100%; min-height:48px; padding:0 14px; background:var(--raise); border:1px solid var(--line); border-radius:3px; }
+input::placeholder { color:var(--soft); opacity:1; }
+select:hover, input:hover { border-color:var(--soft); }
+.field { margin:0 0 20px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+/* overview */
+.hero { display:grid; grid-template-columns:minmax(0,540px) minmax(0,1fr); gap:36px; align-items:center; margin:0 0 48px; }
+.scope { position:relative; aspect-ratio:1; }
+.scope canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:pan-y; }
+.count { position:absolute; inset:37%; display:grid; place-content:center; text-align:center; pointer-events:none; font-size:13px; line-height:1.3; color:var(--soft); }
+.count b { display:block; font-size:clamp(24px,7vw,38px); line-height:1; color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
+.read { min-height:178px; }
+.read h2 { font-size:27px; line-height:1.15; font-weight:600; margin:0 0 8px; color:var(--c); text-wrap:balance; }
+.read p { margin:0 0 16px; max-width:46ch; }
+.read .newest { color:var(--soft); }
+.section { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:600; margin:0; padding:0 0 10px; }
+.section::before { content:""; width:10px; height:10px; background:var(--c); transform:rotate(45deg); flex:none; }
+.band { margin:0 0 44px; }
+.rows { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); column-gap:32px; }
+.row { display:grid; align-content:start; grid-template-columns:minmax(0,1fr) auto; gap:0 14px; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:13px 0 14px; }
+.row b { font:600 17px/1.3 var(--tech); }
+.row i { grid-column:1; font-style:normal; font-size:14px; line-height:1.4; color:var(--soft); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+.row span { grid-row:1 / span 2; grid-column:2; font:600 20px var(--tech); color:var(--c); font-variant-numeric:tabular-nums; }
+.row:hover b { color:var(--c); }
+
+.legend { display:flex; flex-wrap:wrap; gap:0 20px; }
+.legend button { background:none; border:0; padding:0; min-height:36px; font-size:15px; }
+.band { scroll-margin-top:20px; }
+
+/* library list */
+.topics { display:grid; margin:20px 0 0; }
+.topics button { display:flex; justify-content:space-between; gap:12px; text-align:left; background:none; border:0; padding:7px 10px; min-height:38px; font-size:15px; line-height:1.3; color:var(--soft); }
+.topics button:hover { color:var(--ink); }
+.topics button[aria-pressed=true] { color:var(--ink); background:var(--raise); font-weight:600; }
+.topics span:last-child { color:var(--c); font-variant-numeric:tabular-nums; }
+#topic-pick { display:none; }
+.status { color:var(--soft); font-size:14px; margin:14px 0 0; }
+.issue { font-size:20px; font-weight:600; margin:28px 0 0; padding:0 0 12px; }
+.list { border-top:1px solid var(--line); }
+article { padding:22px 0 24px; border-bottom:1px solid var(--line); }
+article h3 { font:600 18px/1.35 var(--text); margin:6px 0 0; max-width:62ch; text-wrap:pretty; overflow-wrap:anywhere; }
+article h3 a { color:var(--ink); text-decoration:none; }
+article h3 a:hover { color:var(--signal); text-decoration:underline; text-underline-offset:4px; }
+article h3 a:visited { color:#b4bccd; }
+.tag { display:flex; align-items:center; gap:8px; margin:0; font:600 14px var(--tech); color:var(--c); }
+.tag::before { content:""; width:7px; height:7px; background:var(--c); transform:rotate(45deg); flex:none; }
+.meta { color:var(--soft); font-size:14px; margin:4px 0 0; }
+.sum { margin:10px 0 0; max-width:68ch; }
+.key { margin:12px 0 0; max-width:68ch; padding:12px 16px; background:var(--raise); font-size:15px; }
+.key b { display:block; font:600 14px var(--tech); color:var(--signal); margin:0 0 2px; }
+details { margin:10px 0 0; font-size:15px; }
+summary { color:var(--signal); width:fit-content; padding:6px 0; }
+details p { margin:4px 0 0; max-width:68ch; }
+.why { color:var(--soft); font-size:14px; margin:10px 0 0; }
+.tools { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; }
+.tools a, .tools button, .save, .more, .chips button, .regions button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:3px; background:none; color:var(--ink); text-decoration:none; font:500 15px var(--tech); }
+.tools a:hover, .tools button:hover, .save:hover, .more:hover, .chips button:hover, .regions button:hover { border-color:var(--signal); }
+.tools .main, .go { background:var(--signal); border:0; border-radius:0; color:var(--bg); font:600 15px var(--tech); clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%); }
+.tools .main:hover, .go:hover { background:#a5ecff; }
+.tools .main:focus-visible, .go:focus-visible, .nav a:focus-visible { outline-offset:-4px; outline-color:var(--bg); }
+.nav a:not([aria-current]):focus-visible { outline-color:var(--signal); }
+button:disabled { opacity:.6; cursor:default; }
+.save[aria-pressed=true] { color:#ffd84d; border-color:#ffd84d; }
+.simple { margin:14px 0 0; padding:18px; background:var(--raise); border:1px solid var(--signal); }
+.simple dl { margin:0; display:grid; gap:14px; }
+.simple dt { font:600 15px var(--tech); color:var(--signal); }
+.simple dd { margin:2px 0 0; max-width:68ch; }
+.simple .hint { margin:14px 0 0; }
+.empty { padding:36px 0; color:var(--soft); margin:0; max-width:60ch; }
+.more { margin:22px auto 0; display:flex; }
+
+/* shortlist, find, news */
+fieldset { border:0; padding:0; margin:0 0 20px; min-width:0; }
+.chips, .regions { display:flex; flex-wrap:wrap; gap:8px; }
+.chips { padding:8px 0 0; }
+.chips button { min-height:40px; padding:0 12px; font-size:14px; }
+.chips button[aria-pressed=true], .regions button[aria-pressed=true] { background:var(--raise); border-color:var(--c); color:var(--c); font-weight:600; }
+.regions { margin:0 0 18px; }
+.bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:26px 0 14px; }
+.bar h2 { font-size:22px; font-weight:600; margin:0 auto 0 0; }
+.bar .status { margin:0 auto 0 0; }
+.ask { display:grid; grid-template-columns:minmax(0,1fr) 170px auto; gap:14px; align-items:end; }
+.go { min-height:48px; padding:0 24px; }
+#found { margin-top:18px; }
+.story h3 { font-size:17px; }
+
+@media (max-width:900px) {
+  .app { display:block; padding:max(18px,env(safe-area-inset-top)) 18px calc(104px + env(safe-area-inset-bottom)); }
+  .rail { position:static; max-height:none; overflow:visible; padding:0; margin:0 0 20px; }
+  .sub { margin:2px 0 0; }
+  .nav { position:fixed; z-index:5; inset:auto 0 0; display:flex; gap:0; margin:0; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); background:#000000; border-top:1px solid var(--line); }
+  .nav a { flex:1; flex-direction:column; justify-content:center; gap:3px; min-height:54px; padding:0; font-size:13px; }
+  #lib-rail { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 0; }
+  #topic-pick { display:block; }
+  .topics { display:none; }
+  .hero { display:block; margin:0 0 36px; }
+  .scope { max-width:520px; margin:0 auto; }
+  .read { min-height:0; margin:14px 0 0; }
+  .read h2 { font-size:24px; }
+  .hint[id$=-rail] { margin-top:12px; }
+  .regions { flex-wrap:nowrap; overflow-x:auto; margin:0 -18px 18px; padding:2px 18px; scrollbar-width:none; }
+  .regions button { flex:none; }
+  .ask { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:no-preference) { .simple { animation:open .22s ease-out; } @keyframes open { from { clip-path:inset(0 0 100% 0); } to { clip-path:inset(0); } } }
+
+/* stage 1 additions */
+textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11px 14px; background:var(--raise); border:1px solid var(--line); border-radius:3px; resize:vertical; }
+.page-title { font-size:30px; line-height:1.1; font-weight:700; margin:0 0 4px; text-wrap:balance; }
+.lede { color:var(--soft); margin:0 0 22px; max-width:62ch; }
+.sub-nav { display:flex; gap:22px; border-bottom:1px solid var(--line); margin:0 0 26px; overflow-x:auto; scrollbar-width:none; }
+.sub-nav a { flex:none; display:flex; align-items:center; min-height:46px; color:var(--soft); text-decoration:none; font:500 16px var(--tech); border-bottom:2px solid transparent; }
+.sub-nav a[aria-current] { color:var(--ink); border-color:var(--signal); }
+.strip { display:block; width:100%; height:46px; border:0; margin:0 0 30px; background:var(--bg); }
+.chart { display:block; width:100%; border:0; background:var(--bg); }
+.split { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:0 40px; margin:0 0 44px; }
+.split > section > .section, .head > .section { padding-bottom:12px; border-bottom:1px solid var(--line); }
+.brief { padding:14px 0 15px; border-bottom:1px solid var(--line); }
+.brief h3 { font:600 17px/1.35 var(--text); margin:0; text-wrap:pretty; overflow-wrap:anywhere; }
+.brief h3 a { color:var(--ink); text-decoration:none; }
+.brief h3 a:hover { color:var(--signal); text-decoration:underline; text-underline-offset:4px; }
+.also { font-size:14px; color:var(--soft); margin:8px 0 0; }
+.also a { color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--line); }
+.head { margin:0 0 44px; }
+.link { display:inline-flex; align-items:center; min-height:44px; }
+.badge { display:inline-block; font:600 13px/1 var(--tech); padding:5px 8px; border:1px solid var(--line); border-radius:3px; color:var(--soft); }
+.badge.journal { color:var(--bg); background:var(--ink); border-color:var(--ink); }
+.facts { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:8px 0 0; color:var(--soft); font-size:14px; }
+.toggle { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; font-size:15px; }
+.toggle input { width:20px; height:20px; min-height:0; accent-color:var(--signal); flex:none; margin:0; }
+.controls { display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:14px; align-items:end; }
+.money-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
+.money-grid.solo { grid-template-columns:minmax(0,1fr); }
+.marks { margin:26px 0 8px; }
+.marks .hint { margin:0 0 14px; }
+#status, #money-status, #world-status, #find-status { margin-bottom:12px; }
+#world-out, #money-out { border-top:1px solid var(--line); }
+.brief .tag { margin-bottom:4px; }
+.marks ol { list-style:none; margin:0; padding:0; }
+.marks li { border-top:1px solid var(--line); padding:12px 0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 16px; }
+.marks li a { color:var(--ink); text-decoration:none; font-weight:600; overflow-wrap:anywhere; }
+.marks li a:hover { color:var(--signal); }
+.marks li span { grid-column:1; color:var(--soft); font-size:14px; }
+.marks li b { grid-row:1; grid-column:2; font:600 18px var(--tech); color:var(--c); font-variant-numeric:tabular-nums; }
+/* me */
+.lock { max-width:560px; }
+.lock ol { padding-left:22px; margin:0 0 22px; display:grid; gap:8px; }
+.lock form { display:grid; gap:16px; }
+.state { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; font-size:14px; color:var(--soft); margin:0 0 26px; }
+.state button, .quiet { background:none; border:0; color:var(--signal); min-height:44px; padding:0; font:500 15px var(--tech); }
+.me-grid { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:44px; align-items:start; }
+.habit { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:14px 0; border-bottom:1px solid var(--line); }
+.habit b { font:600 17px var(--tech); overflow-wrap:anywhere; }
+.habit small { grid-column:1; color:var(--soft); font-size:14px; }
+.week { grid-row:1 / span 2; grid-column:2; display:flex; gap:4px; }
+.week button { width:34px; height:44px; padding:0; border:0; background:none; color:var(--soft); font-size:13px; display:grid; justify-items:center; align-content:center; gap:5px; }
+.week i { width:18px; height:18px; border:1px solid var(--soft); transform:rotate(45deg) scale(.8); }
+.week button[aria-pressed=true] i { background:var(--signal); border-color:var(--signal); }
+.week button:last-of-type { color:var(--ink); }
+.add { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; margin:18px 0 0; }
+.ring { margin:0; text-align:center; color:var(--soft); font-size:14px; }
+.ring svg { display:block; width:100%; max-width:300px; margin:0 auto 10px; }
+.entry { padding:18px 0; border-bottom:1px solid var(--line); display:grid; gap:12px; }
+.entry h3 { font:600 17px/1.35 var(--text); margin:0; overflow-wrap:anywhere; }
+.entry h3 a { color:var(--ink); }
+.trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.danger { color:#ff9a90; }
+@media (max-width:900px) {
+  .money-grid, .me-grid { grid-template-columns:minmax(0,1fr); gap:28px; }
+  .page-title { font-size:26px; }
+  .rail h1 { font-size:20px; } .rail .sub { font-size:13px; }
+  .split { display:block; margin:0; } .split > section { margin:0 0 36px; }
+  .controls { grid-template-columns:1fr 1fr; } .controls > :first-child { grid-column:1 / -1; }
+  .habit { grid-template-columns:minmax(0,1fr); } .habit small { grid-row:auto; }
+  .week { grid-row:auto; grid-column:1; justify-content:space-between; }
+  .week button { width:42px; }
+  .trio { grid-template-columns:1fr 1fr; } .trio > :first-child { grid-column:1 / -1; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <h1>Research digest</h1>
+    <p class="sub" id="sub"></p>
+    <nav class="nav" aria-label="Pages">
+      <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>Today</a>
+      <a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18.4 5.6"/></svg>Research</a>
+      <a href="#money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15l5-6 4 4 7-9M15 4h5v5"/></svg>Money</a>
+      <a href="#world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3"/></svg>World</a>
+      <a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.500 4-7 8-7s7.200 2.500 8 7"/></svg>Me</a>
+    </nav>
+    <div class="topics" id="topics" role="group" aria-label="Filter by topic"></div>
+  </aside>
+
+  <main id="today-page">
+    <h2 class="page-title" id="date"></h2>
+    <p class="lede" id="greeting"></p>
+    <iframe class="strip" id="strip" title="Live market prices" loading="lazy"></iframe>
+    <section class="head"><h2 class="section">Daily Five</h2><div id="five"></div></section>
+    <div class="split">
+      <section><h2 class="section">Around the world</h2><div id="top-world"></div><a class="link" href="#world">All world news</a></section>
+      <section><h2 class="section">Money and markets</h2><div id="top-money"></div><a class="link" href="#money">All money news</a></section>
+    </div>
+    <div class="hero">
+      <div class="scope"><canvas id="scope" role="img" aria-label="Every paper in your library, arranged by topic and age. The same topics are listed on the Research page."></canvas>
+        <p class="count"><b id="blips"></b><span id="blips-of"></span></p></div>
+      <div class="read" id="read" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <main id="research-area">
+    <nav class="sub-nav" aria-label="Research pages">
+      <a href="#research">Topics</a><a href="#library">Library</a><a href="#shortlist">Shortlist</a><a href="#find">Find</a>
+    </nav>
+    <div id="research-page"><div id="tiles"></div></div>
+    <div id="library-page">
+      <div class="controls">
+        <div><label class="label" for="q">Search titles, abstracts and authors</label><input id="q" type="search" autocomplete="off"></div>
+        <div id="topic-pick"><label class="label" for="topic-select">Topic</label><select id="topic-select"></select></div>
+        <div><label class="label" for="order">Order</label><select id="order"><option value="best">Best first</option><option value="new">Newest first</option><option value="cited">Most cited</option></select></div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="trusted">Trusted journals and conferences only</label>
+      <div class="marks" id="marks"></div>
+      <p class="status" id="status" role="status"></p>
+      <div id="out"></div>
+    </div>
+    <div id="shortlist-page">
+      <div class="field">
+        <label class="label" for="focus">What are you looking for right now?</label>
+        <input id="focus" type="search" autocomplete="off" aria-describedby="focus-hint">
+        <p class="hint" id="focus-hint">For example: drone navigation without GPS. Leave it empty to rank everything. Saving a paper brings up more like it, and hiding one does the opposite.</p>
+      </div>
+      <details class="field"><summary id="pick-label">Choose topics</summary><div class="chips" id="pick" role="group" aria-label="Only these topics"></div></details>
+      <div class="two">
+        <div><label class="label" for="size">Shortlist size</label><select id="size"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></div>
+        <div><label class="label" for="span">Collected</label><select id="span"><option value="1">In the latest run</option><option value="4">In the last 4 runs</option><option value="all" selected>Any time</option></select></div>
+      </div>
+      <div class="bar"><h2 id="count" role="status"></h2>
+        <button class="save" type="button" id="unhide"></button><button class="save" type="button" id="copy">Copy list</button></div>
+      <div id="picks"></div>
+    </div>
+    <div id="find-page">
+      <p class="lede">Search arXiv live for any topic, not only the ones you follow.</p>
+      <form class="ask" id="ask">
+        <div><label class="label" for="want">Enter any topic</label><input id="want" type="search" autocomplete="off" maxlength="200"></div>
+        <div><label class="label" for="sort">Sort by</label><select id="sort"><option value="">Best match</option><option value="1">Newest</option></select></div>
+        <button class="go" id="go">Find papers</button>
+      </form>
+      <p class="status" id="find-status" role="status"></p>
+      <div id="found"></div>
+    </div>
+  </main>
+
+  <main id="money-page">
+    <h2 class="page-title">Money</h2>
+    <p class="lede">Prices are live or slightly delayed, depending on the market. They are here for understanding, not as advice to buy or sell.</p>
+    <div class="regions" id="money-tabs" role="group" aria-label="Money sections"></div>
+    <div class="money-grid" id="money-grid">
+      <div id="prices"></div>
+      <div><label class="label" for="money-q">Search this section</label><input id="money-q" type="search" autocomplete="off">
+        <p class="status" id="money-status" role="status"></p><div id="money-out"></div></div>
+    </div>
+  </main>
+
+  <main id="world-page">
+    <h2 class="page-title">World</h2>
+    <p class="lede">Reports of the same event are grouped, so you can compare how outlets cover it.</p>
+    <div class="regions" id="world-tabs" role="group" aria-label="Regions"></div>
+    <div class="two">
+      <div><label class="label" for="theme">Theme</label><select id="theme"></select></div>
+      <div><label class="label" for="world-q">Search the news</label><input id="world-q" type="search" autocomplete="off"></div>
+    </div>
+    <p class="status" id="world-status" role="status"></p>
+    <div id="world-out"></div>
+  </main>
+
+  <main id="me-page"></main>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const core = JSON.parse(document.getElementById("data").textContent);
+const { topics, priority, groups, news, markets, daily, days: runs } = core;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const button = (text, cls, act) => { const b = el("button", cls, text); b.type = "button"; b.onclick = act; return b; };
+const day = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const isoDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const plural = (n, one = "item", many = one + "s") => `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
+const load = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const web = url => /^https?:\/\//.test(url || "");
+const anchor = (text, url) => { const a = el("a", "", text); if (web(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } return a; };
+const helped = ["localhost", "127.0.0.1"].includes(location.hostname);
+
+/* One colour per group of topics, used on the scope, tags and counts. */
+const HUES = ["#ff7d70", "#ffd84d", "#ffffff", "#62dcff", "#7ff0b8"], REST = "#8f9ef0";
+const hue = {};
+Object.values(groups).forEach((ts, n) => ts.forEach(t => hue[t] ??= HUES[n % HUES.length]));
+const colour = (node, t) => { node.style.setProperty("--c", hue[t] || REST); return node; };
+
+/* arXiv text can contain maths code. Show it as plain characters. */
+const LOW = "₀₁₂₃₄₅₆₇₈₉", HIGH = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const NAMES = { times: "×", pm: "±", sim: "~", approx: "≈", leq: "≤", le: "≤", geq: "≥", ge: "≥", mu: "µ", circ: "°", alpha: "α", beta: "β", gamma: "γ", lambda: "λ", sigma: "σ", pi: "π", epsilon: "ε", theta: "θ", rightarrow: "→", to: "→", infty: "∞", cdot: "·" };
+const digits = (set, s) => s.replace(/\d/g, d => set[d]);
+const plain = s => (s || "").replace(/\$([^$]{1,120})\$/g, (_, m) => m
+    .replace(/\\(?:text|mathrm|mathbf|mathcal|mathbb|operatorname|textbf|textit|emph)\s*\{([^{}]*)\}/g, "$1")
+    .replace(/_\{?(\d+)\}?/g, (_, d) => digits(LOW, d)).replace(/\^\{?(\d+)\}?/g, (_, d) => digits(HIGH, d))
+    .replace(/\\([a-zA-Z]+)\s?/g, (_, n) => NAMES[n] ?? n + " ").replace(/\\[,;:! ]/g, " ").replace(/[{}]/g, ""))
+  .replace(/\\([%&_#$])/g, "$1").replace(/\\(?:textbf|textit|emph)\{([^{}]*)\}/g, "$1").replace(/(\d)--(\d)/g, "$1–$2").replace(/ {2,}/g, " ");
+
+/* ---------- your data: kept on this device, and in your private repository once connected ----------
+   Every record carries the time it changed, so two devices merge by keeping the newer one. */
+const KINDS = ["saved", "hidden", "habits", "ticks", "notes", "jobs"];
+const me = { v: 1 };
+{
+  const kept = load("me-data", {});
+  for (const k of KINDS) me[k] = kept[k] || {};
+  for (const [old, kind] of [["digest-saved", "saved"], ["digest-hidden", "hidden"]])   /* earlier versions */
+    for (const link of load(old, [])) me[kind][link] ??= { at: 1 };
+}
+const live = kind => Object.entries(me[kind]).filter(([, r]) => !r.gone);
+const has = (kind, id) => !!me[kind][id] && !me[kind][id].gone;
+function put(kind, id, change) {
+  me[kind][id] = { ...me[kind][id], ...change, at: Date.now() };
+  if (!change.gone) delete me[kind][id].gone;
+  store("me-data", me); sync.later();
+}
+const drop = (kind, id) => { me[kind][id] = { gone: 1, at: Date.now() }; store("me-data", me); sync.later(); };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+const sync = {
+  link: load("me-link", null), sha: null, state: "", busy: false, again: false, timer: 0, checked: 0,
+  dirty: load("me-dirty", false),
+  async api(path, options = {}) {
+    let r;
+    try {
+      r = await fetch(`https://api.github.com/repos/${this.link.repo}${path}`, { ...options, cache: "no-store",
+        headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${this.link.key}`, "X-GitHub-Api-Version": "2022-11-28" } });
+    } catch { throw new Error("You're offline. Changes are safe on this device and will sync later"); }
+    if (r.status === 401) throw new Error("GitHub rejected the key. It may have expired or been copied incompletely");
+    if (r.status === 403) throw new Error("The key doesn't have permission. It needs Contents set to Read and write");
+    return r;
+  },
+  async connect(repo, key) {
+    this.link = { repo, key };
+    try {
+      const r = await this.api("");
+      if (r.status === 404) throw new Error("That repository wasn't found. Check the name, and that the key was given access to it");
+      const info = await r.json();
+      if (!r.ok) throw new Error(info.message || "GitHub didn't answer as expected");
+      if (!info.private) throw new Error("That repository is public, so anyone could read your data. Make it private first");
+      this.sha = null; this.dirty = true;
+      await this.run();
+      if (this.failed) throw new Error(this.state);
+      if (!store("me-link", this.link)) throw new Error("This browser doesn't allow saving, so it can't stay connected");
+    } catch (e) { this.link = null; throw e; }
+  },
+  async pull() {
+    const r = await this.api("/contents/me.json");
+    if (r.status === 404) { this.sha = null; return; }
+    if (!r.ok) throw new Error("GitHub didn't answer as expected. It will try again");
+    const file = await r.json();
+    let packed = file.content;
+    if (!packed) packed = (await (await this.api("/git/blobs/" + file.sha)).json()).content;   /* over 1 MB */
+    const there = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(packed.replace(/\s/g, "")), c => c.charCodeAt(0))));
+    this.sha = file.sha;
+    for (const k of KINDS) for (const [id, r] of Object.entries(there[k] || {}))
+      if (!me[k][id] || r.at > me[k][id].at) me[k][id] = r;
+    store("me-data", me);
+  },
+  async push() {
+    const text = JSON.stringify(me), bytes = new TextEncoder().encode(text);
+    let raw = ""; for (let n = 0; n < bytes.length; n += 32768) raw += String.fromCharCode(...bytes.subarray(n, n + 32768));
+    const r = await this.api("/contents/me.json", { method: "PUT", body: JSON.stringify({ message: "Update", content: btoa(raw), ...(this.sha ? { sha: this.sha } : {}) }) });
+    if (r.status === 409 || r.status === 422) return false;      /* another device saved first */
+    if (!r.ok) throw new Error("GitHub couldn't save. It will try again");
+    this.sha = (await r.json()).content.sha;
+    return text === JSON.stringify(me);
+  },
+  later() { this.dirty = true; store("me-dirty", true); if (this.link) { clearTimeout(this.timer); this.timer = setTimeout(() => this.run(), 2500); this.say("Saving\u2026"); } },
+  async run() {
+    if (!this.link) return;
+    if (this.busy) { this.again = true; return; }
+    this.busy = true; this.failed = false; clearTimeout(this.timer);
+    try {
+      await this.pull();
+      for (let n = 0; this.dirty && n < 4; n++) {
+        if (await this.push()) { this.dirty = false; store("me-dirty", false); }
+        else await this.pull();
+      }
+      this.checked = Date.now();
+      this.say(`Synced at ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`);
+    } catch (e) { this.failed = true; this.say(e.message + "."); if (load("me-link", null)) this.timer = setTimeout(() => this.run(), 60000); }
+    this.busy = false;
+    if (this.again) { this.again = false; return this.run(); }
+    refreshMe();
+  },
+  say(text) { this.state = text; if ($("sync-state")) $("sync-state").textContent = text; }
+};
+/* Redraw after a sync, unless you are in the middle of typing. */
+function refreshMe() {
+  if (location.hash === "#me" && !$("me-page").contains(document.activeElement?.closest?.("input,textarea,select"))) drawMe();
+}
+addEventListener("visibilitychange", () => {
+  if (document.hidden ? sync.dirty : Date.now() - sync.checked > 60000) sync.run();
+});
+addEventListener("online", () => sync.run());
+
+/* ---------- papers ---------- */
+let all = [], byLink = new Map(), landmarks = {}, texts = {}, booted = false;
+const tidy = i => i.kind !== "preprint" ? { summary: "", ...i } : { summary: "", ...i, title: plain(i.title), summary: plain(i.summary), key: plain(i.key) };
+const textOf = i => i.text ? plain(i.text) : texts[i.link] ? plain(texts[i.link]) : i.summary || "";
+const reviewed = i => i.kind === "journal" || i.kind === "conference";
+const KIND = { journal: "Peer-reviewed journal", conference: "Conference paper", preprint: "Preprint, not yet reviewed" };
+const worth = i => (i.quality || 0) + Math.min(i.score || 0, 8) / 2 + (i.ai || 0) / 2;
+const opened = new Set(load("opened", []));
+function markRead(i) {
+  if (!opened.has(i.link)) { opened.add(i.link); store("opened", [...opened].slice(-3000)); }
+  for (const [id, h] of live("habits")) if (h.auto && !has("ticks", `${isoDay()}|${id}`)) put("ticks", `${isoDay()}|${id}`, {});
+  progress();
+}
+const compact = i => Object.fromEntries(["title", "link", "source", "date", "topic", "kind", "authors", "pdf"].filter(k => i[k]).map(k => [k, i[k]]));
+
+function card(i, { reasons, redraw, brief } = {}) {
+  const a = el("article"), h = el("h3"), link = anchor(i.title, i.link), facts = el("p", "facts");
+  link.addEventListener("click", () => markRead(i));
+  h.append(link);
+  if (KIND[i.kind]) facts.append(el("span", "badge " + i.kind, KIND[i.kind]));
+  facts.append(el("span", "", `${i.source}, ${i.date ? day(i.date) : "undated"}`));
+  if (i.cites) facts.append(el("span", "", `Cited ${plural(i.cites, "time")}`));
+  a.append(colour(el("p", "tag", i.topic), i.topic), h, facts);
+  if (i.authors) a.append(el("p", "meta", i.authors));
+  if (i.summary && !(brief && i.key)) a.append(el("p", "sum", i.summary));
+  if (i.key) { const k = el("p", "key"); k.append(el("b", "", "Key sentence"), i.key); a.append(k); }
+  if (!brief && textOf(i).length > (i.summary || "").length + 20) {
+    const d = el("details"); d.append(el("summary", "", "Full abstract"), el("p", "", textOf(i))); a.append(d);
+  }
+  const why = reasons ? reasons.join(". ") : brief ? "" : i.why;
+  if (why) a.append(el("p", "why", why));
+  const save = button("", "save", () => {
+    has("saved", i.link) ? drop("saved", i.link) : put("saved", i.link, { item: compact(i), status: "To read" });
+    mark(); if (redraw) redraw();
+  });
+  const mark = () => { const on = has("saved", i.link); save.textContent = on ? "Saved" : "Save"; save.setAttribute("aria-pressed", on); };
+  mark(); save.setAttribute("aria-label", "Save " + i.title);
+  const last = tools(i);
+  last.firstChild.append(save);
+  if (reasons) {
+    const x = button("Hide", "save", () => { put("hidden", i.link, {}); if (has("saved", i.link)) drop("saved", i.link); shortlist(); });
+    x.setAttribute("aria-label", "Hide " + i.title); last.firstChild.append(x);
+  }
+  a.append(last);
+  return a;
+}
+const listOf = (items, options) => { const box = el("div", "list"); box.append(...items.map(i => card(i, options))); return box; };
+const empty = text => { const box = el("div", "list"); box.append(el("p", "empty", text)); return box; };
+const moreButton = (left, step, act) => button(`Show ${Math.min(step, left)} more`, "more", act);
+
+/* ---------- PDF and Simplify ---------- */
+let ai = null;
+const aiReady = helped ? fetch("/api/status").then(r => r.json()).then(s => { ai = s.ai; }).catch(() => {}) : Promise.resolve();
+async function call(name, body) {
+  let r;
+  try { r = await fetch("/api/" + name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("The helper window is closed. Double-click \u201cOpen website\u201d to start it again"); }
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+}
+/* Without an AI: sort the abstract's own sentences by the job they do. */
+function outline(i) {
+  const parts = (i.text || i.summary || "").split(/(?<=[.?!])\s+(?=[A-Z])/), used = new Set();
+  const take = (re, n) => parts.filter((p, k) => !used.has(k) && re.test(p) && used.add(k)).slice(0, n).join(" ");
+  const found = take(/outperform|achiev|results? (show|demonstrate|indicate)|we (show|find|demonstrate)|improv|reduc|\d+(\.\d+)?\s?%/i, 2);
+  const did = take(/\b(we|this (paper|work|study|article)|our) .*(propos|introduc|present|develop|design|stud|investigat|build|train|evaluat|establish)|is an? .*(tool|system|framework|method)/i, 2);
+  const problem = take(/however|challeng|difficult|limit|lack|yet|remain|problem|need|fragment|costly|expensive/i, 1) || take(/./, 1);
+  return [["The problem", problem], ["What they did", did], ["What they found", found]].filter(x => x[1]);
+}
+
+
+function tools(i) {
+  const row = el("div", "tools"), box = el("div", "simple"), wrap = document.createDocumentFragment();
+  box.hidden = true; box.setAttribute("aria-live", "polite");
+  const onArxiv = /^https?:\/\/arxiv\.org\/abs\//.test(i.link);
+  const s = button("Simplify", "main", () => {
+    if (!box.hidden) { box.hidden = true; s.textContent = "Simplify"; s.setAttribute("aria-expanded", "false"); return; }
+    if (box.dataset.done) { box.hidden = false; s.textContent = "Close"; s.setAttribute("aria-expanded", "true"); return; }
+    markRead(i); run(false);
+  });
+  s.setAttribute("aria-label", "Simplify " + i.title); s.setAttribute("aria-expanded", "false");
+  if (textOf(i)) row.append(s);
+  const pdf = i.pdf || (onArxiv ? i.link.replace("/abs/", "/pdf/") : "");
+  if (web(pdf)) {
+    const d = anchor("Download PDF", pdf.replace(/^http:/, "https:"));
+    d.setAttribute("aria-label", "Download PDF of " + i.title);
+    d.addEventListener("click", () => markRead(i));
+    if (helped && onArxiv) d.href = "/api/pdf?link=" + encodeURIComponent(i.link);
+    row.append(d);
+  }
+  const show = (rows, note, error) => {
+    const dl = el("dl");
+    for (const [k, v] of rows) { const g = el("div"); g.append(el("dt", "", k), el("dd", "", v)); dl.append(g); }
+    box.replaceChildren(dl);
+    if (error) box.append(el("p", "hint", error));
+    if (note) box.append(el("p", "hint", note));
+  };
+  const run = async full => {
+    box.hidden = false; s.setAttribute("aria-expanded", "true"); s.textContent = "Close";
+    await aiReady;
+    const own = outline({ text: textOf(i) });
+    if (!ai) return show(own, "This is a quick outline made of the paper's own sentences. Plain-English versions are coming in a later update.",
+      own.length ? "" : "There isn't enough text here to outline.");
+    box.replaceChildren(el("p", "hint", full ? "Reading the full paper. This can take a minute\u2026" : "Simplifying\u2026"));
+    try {
+      const r = await call("simplify", { link: i.link, full });
+      show(r.sections, `Written by ${r.by} from ${r.from}. AI can make mistakes, so check anything important in the paper.`);
+      if (!full && onArxiv && ai === "Claude") box.append(button("Read the full paper and explain more", "save", () => run(true)));
+      box.dataset.done = 1;
+    } catch (e) { show(own, "Showing an outline made of the paper's own sentences instead.", `Couldn't simplify: ${e.message}.`); }
+  };
+  wrap.append(row, box);
+  return wrap;
+}
+
+/* ---------- library ---------- */
+let topic = "All", limit = 40;
+const haystack = i => i.hay ??= [i.title, i.summary, texts[i.link], i.source, i.authors].join(" ").toLowerCase();
+function library() {
+  if (!booted) return $("out").replaceChildren(empty("Loading your library\u2026"));
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean), strict = $("trusted").checked;
+  const pool = all.filter(i => (!strict || reviewed(i)) && words.every(w => haystack(i).includes(w)));
+  const count = {}; for (const i of pool) count[i.topic] = (count[i.topic] || 0) + 1;
+  const names = ["All", ...topics.filter(t => byTopic[t])];
+  const total = t => t === "All" ? pool.length : count[t] || 0;
+  const focused = document.activeElement?.dataset?.topic;
+  $("topics").replaceChildren(...names.map(t => {
+    const b = colour(button("", "", () => { topic = t; limit = 40; library(); }), t);
+    b.dataset.topic = t; b.setAttribute("aria-pressed", t === topic);
+    b.append(el("span", "", t), el("span", "", String(total(t))));
+    return b;
+  }));
+  if (focused) [...$("topics").children].find(b => b.dataset.topic === focused)?.focus();
+  $("topic-select").replaceChildren(...names.map(t => new Option(`${t} (${total(t)})`, t, false, t === topic)));
+  const order = { best: (a, b) => worth(b) - worth(a) || (b.date || "").localeCompare(a.date || ""),
+    new: (a, b) => (b.date || "").localeCompare(a.date || ""), cited: (a, b) => (b.cites || 0) - (a.cites || 0) }[$("order").value];
+  const shown = pool.filter(i => topic === "All" || i.topic === topic).sort(order);
+  const marks = !words.length && landmarks[topic] || [];
+  $("marks").replaceChildren();
+  if (marks.length) {
+    const ol = colour(el("ol"), topic);
+    for (const i of marks) {
+      const li = el("li"), a = anchor(i.title, i.link); a.addEventListener("click", () => markRead(i));
+      li.append(a, el("b", "", (i.cites || 0).toLocaleString("en")), el("span", "", `${i.source}, ${(i.date || "").slice(0, 4)}${i.authors ? ". " + i.authors : ""}`)); ol.append(li);
+    }
+    $("marks").append(colour(el("h2", "section", "Landmark papers"), topic), el("p", "hint", "The most cited papers on this topic from the last 12 years, with their citation counts."), ol);
+  }
+  $("status").textContent = plural(shown.length, "paper or article", "papers and articles");
+  $("out").replaceChildren(shown.length ? listOf(shown.slice(0, limit)) : empty("Nothing matches. Try another topic, fewer words, or untick trusted journals."));
+  if (shown.length > limit) $("out").append(moreButton(shown.length - limit, 40, () => { limit += 40; library(); }));
+}
+const openTopic = t => { topic = t; limit = 40; $("q").value = ""; location.hash = "#library"; if (location.hash === "#library") library(); };
+
+/* ---------- topics ---------- */
+let byTopic = {};
+const bands = () => [...Object.entries(groups), ["More topics", topics.filter(t => !priority.includes(t))]]
+  .map(([g, ts]) => [g, ts.find(t => hue[t] || g === "More topics"), ts.filter(t => byTopic[t])]).filter(b => b[2].length);
+function research() {
+  if (!booted) return $("tiles").replaceChildren(empty("Loading your library\u2026"));
+  $("tiles").replaceChildren();
+  for (const [title, first, group] of bands()) {
+    const band = colour(el("section", "band"), first), rows = el("div", "rows");
+    for (const t of group) {
+      const r = button("", "row", () => openTopic(t)), best = byTopic[t].reduce((a, b) => worth(b) > worth(a) ? b : a);
+      r.append(el("b", "", t), el("i", "", best.title), el("span", "", String(byTopic[t].length)));
+      rows.append(r);
+    }
+    band.append(el("h2", "section", title), rows); $("tiles").append(band);
+  }
+}
+
+/* ---------- find ---------- */
+$("ask").onsubmit = async e => {
+  e.preventDefault();
+  const want = $("want").value.trim();
+  if (!want) { $("find-status").textContent = "Type a topic first."; return; }
+  if (!helped) {
+    const a = anchor("Open this search on arXiv", "https://arxiv.org/search/?searchtype=all&query=" + encodeURIComponent(want) + ($("sort").value ? "&order=-announced_date_first" : ""));
+    const own = all.filter(i => want.toLowerCase().split(/\s+/).every(w => haystack(i).includes(w))).sort((a, b) => worth(b) - worth(a));
+    $("find-status").replaceChildren(`${plural(own.length, "match", "matches")} in your library. Live results appear here only on your laptop. `, a);
+    $("found").replaceChildren(own.length ? listOf(own.slice(0, 30)) : "");
+    return;
+  }
+  $("go").disabled = true; $("find-status").textContent = "Searching arXiv\u2026"; $("found").replaceChildren();
+  try {
+    const { items } = await call("search", { topic: want, newest: !!$("sort").value });
+    $("find-status").textContent = items.length ? `${plural(items.length, "paper")} on \u201c${want}\u201d` : `Nothing found for \u201c${want}\u201d. Try fewer or broader words.`;
+    if (items.length) $("found").append(listOf(items.map(tidy)));
+  } catch (err) { $("find-status").textContent = `Search failed: ${err.message}.`; }
+  $("go").disabled = false;
+};
+
+/* ---------- shortlist: rank by wording, no server needed ---------- */
+const STOP = new Set(("a an and are as at be been but by can could do does for from has have how i in into is it its may more most new not of on one only or our over " +
+  "paper papers propose proposed results show shows such than that the their them then there these they this those through to two under up use used uses using via was we were what when where which while who why will with without you your based approach method methods study work research across between both each many often yet however need help helps less want find looking about good better best like some any stuff things thing without interested").split(" "));
+const words = s => (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => w.length > 1 && !STOP.has(w))
+  .map(w => w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+
+const seenIn = new Map();
+let unique = [], ready = false;
+const rarity = w => Math.log(1 + unique.length / (seenIn.get(w) || 1));
+function prepare() {
+  if (ready) return;
+  ready = true; unique = [...byLink.values()];
+  for (const i of unique) {
+    i.tw = new Set(words(i.title)); i.tf = new Map();
+    for (const w of [...i.tw, ...words(i.title + " " + (texts[i.link] || i.summary))]) i.tf.set(w, (i.tf.get(w) || 0) + 1);
+    for (const w of i.tf.keys()) seenIn.set(w, (seenIn.get(w) || 0) + 1);
+  }
+  for (const i of unique) {
+    const v = [...i.tf].map(([w, n]) => [w, (1 + Math.log(n)) * rarity(w)]), len = Math.hypot(...v.map(x => x[1])) || 1;
+    i.vec = new Map(v.map(([w, x]) => [w, x / len]));
+  }
+}
+const alike = (a, b) => { let s = 0; for (const [w, x] of a) s += x * (b.get(w) || 0); return s; };
+const nearest = (i, group) => group.reduce((best, g) => { const s = alike(i.vec, g.vec); return s > best.s ? { s, g } : best; }, { s: 0 });
+const prefs = { focus: "", topics: [], size: "10", span: "all", ...load("digest-prefs", {}) };
+function pickItems() {
+  prepare();
+  const recent = prefs.span === "all" ? runs : runs.slice(0, +prefs.span || 1);
+  const known = kind => live(kind).map(([link]) => byLink.get(link)).filter(Boolean).slice(-60);
+  const liked = known("saved"), disliked = known("hidden"), want = [...new Set(words(prefs.focus))];
+  const total = want.reduce((s, w) => s + rarity(w), 0) || 1;
+  let pool = unique.filter(i => !has("saved", i.link) && !has("hidden", i.link) && recent.includes(i.day) &&
+    (!prefs.topics.length || prefs.topics.includes(i.topic))).map(i => {
+    const found = want.filter(w => i.tf.has(w)), like = nearest(i, liked), why = [];
+    const focus = found.reduce((s, w) => s + rarity(w) * (i.tw.has(w) ? 1 : .6), 0) / total;
+    if (found.length) why.push("Mentions " + found.join(", "));
+    if (like.s > .12) why.push(`Similar to one you saved: ${like.g.title}`);
+    if (i.why) why.push(i.why.replace(/\.$/, ""));
+    return { i, why, found, score: 5 * focus + 4 * like.s - 4 * nearest(i, disliked).s + worth(i) / 6 +
+      (priority.includes(i.topic) ? .8 : 0) - .1 * Math.max(0, runs.indexOf(i.day)) };
+  }).filter(p => !want.length || p.found.length);
+  /* Take the best each time, marking down anything too like what is already picked. */
+  const out = [], count = {};
+  while (pool.length && out.length < +prefs.size) {
+    const value = p => p.score - 1.2 * (p.dup || 0) - (prefs.topics.length ? 0 : (priority.includes(p.i.topic) ? .12 : .25) * (count[p.i.topic] || 0));
+    const best = pool.map(p => [value(p), p]).reduce((a, b) => b[0] > a[0] ? b : a)[1];
+    out.push(best); count[best.i.topic] = (count[best.i.topic] || 0) + 1;
+    pool = pool.filter(p => p !== best);
+    for (const p of pool) p.dup = Math.max(p.dup || 0, alike(p.i.vec, best.i.vec));
+  }
+  return out;
+}
+let picks = [];
+function shortlist() {
+  if (!booted) return $("picks").replaceChildren(empty("Loading your library\u2026"));
+  store("digest-prefs", prefs);
+  picks = pickItems();
+  $("count").textContent = picks.length ? `Top ${picks.length}` : "Nothing to shortlist";
+  $("pick-label").textContent = prefs.topics.length ? `Only ${plural(prefs.topics.length, "chosen topic")}` : "Choose topics (now using all)";
+  $("unhide").hidden = !live("hidden").length; $("unhide").textContent = `Restore hidden (${live("hidden").length})`;
+  $("copy").hidden = !picks.length;
+  const box = el("div", "list");
+  box.append(...picks.map(p => card(p.i, { reasons: p.why })));
+  $("picks").replaceChildren(picks.length ? box : empty("Nothing matches. Try different words, fewer topics or any time. Papers you saved or hid are left out."));
+}
+for (const k of ["focus", "size", "span"]) $(k).oninput = () => { prefs[k] = $(k).value; shortlist(); };
+$("unhide").onclick = () => { live("hidden").forEach(([id]) => drop("hidden", id)); shortlist(); };
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(picks.map((p, n) => `${n + 1}. ${p.i.title}\n${p.i.link}`).join("\n\n")); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Couldn't copy"; }
+  setTimeout(() => $("copy").textContent = "Copy list", 1500);
+};
+
+/* ---------- the scope: spokes are topics, blips are papers, the rim is today ---------- */
+const spokes = [];
+let blips = [];
+function layScope() {
+  const sets = [...Object.values(groups).map(ts => ts.filter(t => byTopic[t])), topics.filter(t => !priority.includes(t) && byTopic[t])].filter(s => s.length);
+  const gap = .9, top = 3.2;         /* the wider gap at the top holds the ring labels */
+  const step = 2 * Math.PI / (sets.reduce((n, s) => n + s.length + gap, top - gap) || 1);
+  let at = -Math.PI / 2 + top * step / 2;
+  for (const s of sets) { for (const t of s) { spokes.push({ t, from: at, to: at + step }); at += step; } at += gap * step; }
+  blips = makeBlips();
+}
+const depth = days => .95 - .53 * Math.min(1, Math.log1p(Math.max(0, days)) / Math.log1p(1100));
+const makeBlips = () => spokes.flatMap(s => all.filter(i => i.topic === s.t && i.date).map((i, n) => {
+  const spread = (n * .618034 + .31) % 1, wobble = ((n * 7919) % 97) / 97 - .5;
+  return { s, a: s.from + (s.to - s.from) * (.12 + .76 * spread), r: depth((Date.now() - new Date(i.date + "T00:00")) / 864e5) + wobble * .035 };
+}));
+let chosen = null, swept = matchMedia("(prefers-reduced-motion:reduce)").matches ? 1 : 0, moving = false;
+
+function paint() {
+  const cv = $("scope"), size = cv.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2.5);
+  if (!size) return;
+  if (cv.width !== Math.round(size * dpr)) cv.width = cv.height = Math.round(size * dpr);
+  const g = cv.getContext("2d"), R = size / 2 - 2, start = -Math.PI / 2;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, size, size); g.translate(size / 2, size / 2);
+  g.lineWidth = 1; g.strokeStyle = "#2a303d";
+  for (const d of [7, 30, 365]) { g.beginPath(); g.arc(0, 0, depth(d) * R, 0, 7); g.stroke(); }
+  if (chosen) {
+    g.fillStyle = (hue[chosen.t] || REST) + "2e";
+    g.beginPath(); g.arc(0, 0, R * .985, chosen.from, chosen.to); g.arc(0, 0, R * .4, chosen.to, chosen.from, true); g.fill();
+  }
+  const dot = Math.max(1.35, R / 165);
+  for (const b of blips) {
+    if ((b.a - start) / (2 * Math.PI) > swept) continue;
+    const on = !chosen || chosen === b.s;
+    g.globalAlpha = on ? .95 : .22; g.fillStyle = hue[b.s.t] || REST;
+    g.beginPath(); g.arc(Math.cos(b.a) * b.r * R, Math.sin(b.a) * b.r * R, chosen === b.s ? dot * 1.5 : dot, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1; g.lineWidth = 3;
+  for (const s of spokes) { g.strokeStyle = hue[s.t] || REST; g.globalAlpha = !chosen || chosen === s ? 1 : .35; g.beginPath(); g.arc(0, 0, R - .5, s.from + .008, s.to - .008); g.stroke(); }
+  g.globalAlpha = 1;
+  if (swept < 1) {
+    const a = start + swept * 2 * Math.PI;
+    g.strokeStyle = "#62dcff"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(Math.cos(a) * R * .4, Math.sin(a) * R * .4); g.lineTo(Math.cos(a) * R, Math.sin(a) * R); g.stroke();
+  }
+  g.font = `500 ${size < 420 ? 11 : 12}px "IBM Plex Sans", system-ui`; g.textAlign = "center"; g.textBaseline = "middle";
+  for (const [d, name] of [[7, "1 week"], [30, "1 month"], [365, "1 year"]]) {
+    const y = -depth(d) * R, w = g.measureText(name).width + 8;
+    g.fillStyle = "#000000"; g.fillRect(-w / 2, y - 8, w, 16); g.fillStyle = "#a6afc2"; g.fillText(name, 0, y);
+  }
+}
+function sweep() {
+  if (swept >= 1 || moving) return paint();
+  moving = true;
+  const t0 = performance.now();
+  requestAnimationFrame(function step(t) {
+    swept = Math.min(1, Math.max(0, (t - t0) / 1500)); paint();
+    swept < 1 ? requestAnimationFrame(step) : moving = false;
+  });
+}
+
+function readout() {
+  const box = $("read"), items = chosen ? byTopic[chosen.t] : all;
+  $("blips").textContent = (booted ? items.length : core.count).toLocaleString("en");
+  $("blips-of").textContent = chosen ? "in this topic" : booted ? `in ${spokes.length} topics` : "loading";
+  box.replaceChildren();
+  if (!chosen) {
+    box.style.removeProperty("--c");
+    const key = el("div", "legend");
+    for (const [name, t] of bands()) key.append(colour(button(name, "tag", () => { location.hash = "#research"; }), t));
+    return box.append(el("h2", "", "Your library"), el("p", "", "Every dot is a paper or article. The newest sit at the rim. Tap the scope to pick a topic."), key);
+  }
+  const best = items.reduce((a, b) => worth(b) > worth(a) ? b : a);
+  colour(box, chosen.t).append(el("h2", "", chosen.t), el("p", "newest", `Top pick: ${best.title}`), button("Open topic", "go", () => openTopic(chosen.t)));
+}
+{
+  const cv = $("scope");
+  const at = e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    if (!spokes.length || Math.hypot(x, y) < r.width * .19) return null;
+    let a = Math.atan2(y, x); if (a < -Math.PI / 2) a += 2 * Math.PI;
+    return spokes.reduce((p, s) => { const d = Math.abs((s.from + s.to) / 2 - a); return d < p.d ? { d, s } : p; }, { d: 9, s: null }).s;
+  };
+  const pick = s => { if (s === chosen) return; chosen = s; swept = 1; paint(); readout(); };
+  cv.addEventListener("click", e => pick(at(e)));
+  cv.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || e.buttons) pick(at(e)); });
+  new ResizeObserver(() => { if (!moving) paint(); }).observe(cv);
+  document.fonts?.ready.then(() => { if (!moving) paint(); });
+}
+
+/* ---------- prices: TradingView frames, which cannot see anything on this page ---------- */
+const frame = (kind, settings) => `https://s.tradingview.com/embed-widget/${kind}/?locale=en#` + encodeURIComponent(JSON.stringify({ colorTheme: "dark", isTransparent: true, showSymbolLogo: false, ...settings }));
+const symbolNames = Object.assign({}, ...Object.values(markets.sections || {}));
+
+/* ---------- news ---------- */
+const clock = t => { const d = new Date(t), mins = Math.round((Date.now() - d) / 60000);
+  return mins < 60 ? `${Math.max(1, mins)} min ago` : mins < 1440 ? plural(Math.round(mins / 60), "hour") + " ago" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+function story(i, { tags, brief, touches } = {}) {
+  const a = el("div", "brief"), h = el("h3");
+  h.append(anchor(i.title, i.link));
+  if (tags?.length) a.append(el("p", "tag", tags.join(", ")));
+  a.append(h, el("p", "meta", `${i.source}, ${clock(i.time)}`));
+  if (!brief && i.summary) a.append(el("p", "sum", i.summary));
+  if (i.also?.length) {
+    const p = el("p", "also", "Also reported by ");
+    i.also.slice(0, 6).forEach((o, n) => { const l = anchor(o.source, o.link); l.title = o.title; p.append(n ? ", " : "", l); });
+    a.append(p);
+  }
+  if (touches?.length) a.append(el("p", "also", "Also touches: " + touches.join(", ")));
+  return a;
+}
+const fits = (i, text) => text.toLowerCase().split(/\s+/).filter(Boolean).every(w => `${i.title} ${i.summary} ${i.source}`.toLowerCase().includes(w));
+/* Widely reported first, fading with age. */
+const heat = i => (1 + (i.also?.length || 0)) / (1 + (Date.now() - new Date(i.time)) / 288e5);
+const leading = (items, n) => [...items].sort((a, b) => heat(b) - heat(a)).slice(0, n);
+const checked = () => news.checked ? `, updated ${clock(news.checked)}` : "";
+const missing = () => news.problems.length ? ` Not available right now: ${news.problems.map(p => p.split(":")[0]).join(", ")}.` : "";
+function tabs(box, names, current, count, pick) {
+  const had = box.contains(document.activeElement);
+  box.replaceChildren(...names.map(n => {
+    const b = button(`${n} ${count(n)}`, "", () => pick(n)); b.setAttribute("aria-pressed", n === current); return b;
+  }));
+  if (had) box.querySelector("[aria-pressed=true]")?.focus();
+}
+
+let desk = load("money-desk", news.money[0]), moneyLimit = 25;
+function drawMoney() {
+  if (!news.money.includes(desk)) desk = news.money[0];
+  const inDesk = d => news.items.filter(i => i.money.includes(d));
+  tabs($("money-tabs"), news.money, desk, d => inDesk(d).length, d => { desk = d; moneyLimit = 25; store("money-desk", d); drawMoney(); });
+  const symbols = markets.sections?.[desk];
+  $("money-grid").classList.toggle("solo", !symbols); $("prices").hidden = !symbols;
+  if (symbols && $("prices").dataset.desk !== desk) {
+    const height = 372 + 60 * Object.keys(symbols).length, f = el("iframe", "chart");
+    f.title = `${desk}: live prices and charts`; f.style.height = height + "px";
+    f.src = frame("market-overview", { dateRange: "12M", showChart: true, width: "100%", height, tabs: [{ title: desk, symbols: Object.entries(symbols).map(([s, d]) => ({ s, d })) }] });
+    $("prices").replaceChildren(f, el("p", "hint", "Prices and charts by TradingView."));
+  }
+  $("prices").dataset.desk = symbols ? desk : "";
+  const shown = inDesk(desk).filter(i => fits(i, $("money-q").value));
+  $("money-status").textContent = plural(shown.length, "story", "stories") + checked() + "." + missing();
+  $("money-out").replaceChildren(...(shown.length ? shown.slice(0, moneyLimit).map(i => story(i, { tags: [...i.regions.slice(0, 2), ...i.sectors.slice(0, 1)] })) : [el("p", "empty", "No stories match.")]));
+  if (shown.length > moneyLimit) $("money-out").append(moreButton(shown.length - moneyLimit, 25, () => { moneyLimit += 25; drawMoney(); }));
+}
+$("money-q").oninput = () => { moneyLimit = 25; drawMoney(); };
+
+let place = load("world-place", "Geopolitics"), worldLimit = 30;
+$("theme").append(new Option("All themes", ""), ...news.world.map(w => new Option(w, w)));
+function drawWorld() {
+  const places = ["Geopolitics", ...news.regions, "Everything"];
+  if (!places.includes(place)) place = "Geopolitics";
+  const theme = $("theme").value;
+  const pool = news.items.filter(i => (i.regions.length || i.world.length) && (!theme || i.world.includes(theme)) && fits(i, $("world-q").value));
+  const within = p => p === "Everything" ? pool : p === "Geopolitics" ? pool.filter(i => i.world.length) : pool.filter(i => i.regions.includes(p));
+  tabs($("world-tabs"), places, place, p => within(p).length, p => { place = p; worldLimit = 30; store("world-place", p); drawWorld(); });
+  const shown = within(place);
+  $("world-status").textContent = plural(shown.length, "story", "stories") + checked() + "." + missing();
+  $("world-out").replaceChildren(...(shown.length ? shown.slice(0, worldLimit).map(i => story(i, { tags: i.world.length ? i.world : i.sectors.slice(0, 2), touches: i.world.length ? [...i.money, ...i.sectors.filter(s => s === "Semiconductors")] : [] })) : [el("p", "empty", "No stories match. Try another region or theme.")]));
+  if (shown.length > worldLimit) $("world-out").append(moreButton(shown.length - worldLimit, 30, () => { worldLimit += 30; drawWorld(); }));
+}
+$("theme").onchange = $("world-q").oninput = () => { worldLimit = 30; drawWorld(); };
+
+/* ---------- today ---------- */
+const five = daily.items.map(tidy);
+function progress() {
+  const done = five.filter(i => opened.has(i.link)).length;
+  $("greeting").textContent = !five.length ? "Run the bot once to fill your Daily Five."
+    : done === five.length ? "Daily Five finished. Nice work." : done ? `${done} of ${five.length} read from today's Daily Five.` : "Five papers worth your time, then the headlines.";
+}
+function today() {
+  $("date").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  progress();
+  if (!$("strip").src && markets.strip?.length)
+    $("strip").src = frame("ticker-tape", { displayMode: "compact", symbols: markets.strip.map(s => ({ proName: s, title: symbolNames[s] || s })) });
+  $("five").replaceChildren(five.length ? listOf(five, { brief: true }) : empty("Nothing collected yet."));
+  $("top-world").replaceChildren(...leading(news.items.filter(i => i.world.length), 5).map(i => story(i, { tags: i.world, brief: true })));
+  $("top-money").replaceChildren(...leading(news.items.filter(i => i.money.length && !i.world.length), 5).map(i => story(i, { tags: i.money.slice(0, 2), brief: true })));
+  readout(); if (booted) sweep(); else paint();
+}
+
+/* ---------- me ---------- */
+const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
+const STAGES = ["Idea", "Preparing", "Applied", "Interview", "Offer", "Closed"], READING = ["To read", "Reading", "Done"];
+const field = (label, input) => { const w = el("div"), l = el("label", "label", label); input.id ||= "f" + newId(); l.htmlFor = input.id; w.append(l, input); return w; };
+const input = (value = "", type = "text") => { const n = el("input"); n.type = type; n.value = value || ""; n.autocomplete = "off"; return n; };
+const area = (value, rows = 3) => { const n = el("textarea"); n.value = value || ""; n.rows = rows; return n; };
+const pickOne = (options, value) => { const n = el("select"); n.append(...options.map(o => new Option(o, o, false, o === value))); return n; };
+let meTab = "Habits";
+
+function drawMe() {
+  const page = $("me-page");
+  page.replaceChildren(el("h2", "page-title", "Me"));
+  if (!sync.link) return page.append(lockScreen());
+  const state = el("div", "state"), text = el("span", "", sync.state || "Connecting\u2026"); text.id = "sync-state"; text.setAttribute("role", "status");
+  state.append(text, button("Sync now", "", () => { sync.dirty = true; sync.say("Syncing\u2026"); sync.run(); }), button("Disconnect this device", "", () => leave(state)));
+  const nav = el("div", "regions"), box = el("div"), names = ["Habits", "Reading", "Notes", "Applications"];
+  const amount = { Habits: live("habits").length, Reading: live("saved").length, Notes: live("notes").length, Applications: live("jobs").length };
+  tabs(nav, names, meTab, n => amount[n], n => { meTab = n; drawMe(); });
+  page.append(state, nav, box);
+  ({ Habits: habits, Reading: reading, Notes: notes, Applications: jobs })[meTab](box);
+}
+function leave(state) {
+  const ask = el("span", "", sync.dirty ? "Some changes haven't synced and would be lost. " : "This removes your key and private data from this device. Your private repository keeps everything. ");
+  state.replaceChildren(ask, button("Disconnect", "danger", () => {
+    clearTimeout(sync.timer); sync.link = null; sync.dirty = false;
+    for (const k of KINDS) me[k] = {};
+    for (const k of ["me-link", "me-data", "me-dirty", "digest-saved", "digest-hidden", "opened"]) try { localStorage.removeItem(k); } catch {}
+    opened.clear(); drawMe();
+  }), button("Cancel", "", drawMe));
+}
+function lockScreen() {
+  const box = el("div", "lock"), steps = el("ol"), form = el("form"), note = el("p", "status"); note.setAttribute("role", "alert");
+  box.append(el("p", "lede", "This part is private. Habits, reading list, notes and applications live in your own private GitHub repository, and open only with your key."));
+  for (const [words, name, url] of [["Create a private repository called research-private", "Create it", "https://github.com/new?name=research-private&visibility=private"],
+    ["Create a key that opens only that repository, with Contents set to Read and write", "Create the key", "https://github.com/settings/personal-access-tokens/new"], ["Paste both here. You do this once on each device"]]) {
+    const li = el("li", "", words + ". "); if (url) li.append(anchor(name, url)); steps.append(li);
+  }
+  const repo = input(owner ? owner + "/research-private" : ""), key = input("", "password"); repo.id = "me-repo"; key.id = "me-key"; repo.spellcheck = false;
+  const go = el("button", "go", "Connect");
+  form.append(field("Private repository", repo), field("Key", key), go, note);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const name = repo.value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/(\.git)?\/?$/, "");
+    if (!/^[\w.-]+\/[\w.-]+$/.test(name)) { note.textContent = "Write the repository as name/repository."; return repo.focus(); }
+    if (!key.value.trim()) { note.textContent = "Paste your key first."; return key.focus(); }
+    go.disabled = true; note.textContent = "Connecting\u2026";
+    try { await sync.connect(name, key.value.trim()); key.value = ""; drawMe(); }
+    catch (err) { note.textContent = err.message + "."; go.disabled = false; }
+  };
+  box.append(steps, form);
+  return box;
+}
+
+const dayBack = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d; };
+/* A streak survives single missed days. Two in a row end it. */
+function streak(id) {
+  let n = 0, missed = 0;
+  for (let back = 0; back < 800; back++) {
+    if (has("ticks", `${isoDay(dayBack(back))}|${id}`)) { n++; missed = 0; }
+    else if (back > 0 && ++missed > 1) break;
+  }
+  return n;
+}
+function habits(box) {
+  const grid = el("div", "me-grid"), left = el("div"), list = live("habits").sort((a, b) => a[1].made - b[1].made);
+  for (const [id, h] of list) {
+    const row = el("div", "habit"), week = el("div", "week"), run = streak(id);
+    row.append(el("b", "", h.name), el("small", "", (run ? `${plural(run, "day")} going` : "Not started yet") + (h.auto ? ". Ticks itself when you open a paper" : "")));
+    for (let back = 6; back >= 0; back--) {
+      const d = dayBack(back), k = `${isoDay(d)}|${id}`, b = button(d.toLocaleDateString("en-GB", { weekday: "narrow" }), "", () => { has("ticks", k) ? drop("ticks", k) : put("ticks", k, {}); drawMe(); });
+      b.append(el("i")); b.setAttribute("aria-pressed", has("ticks", k));
+      b.setAttribute("aria-label", `${h.name}, ${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}`);
+      week.append(b);
+    }
+    const remove = button("Remove", "quiet danger", () => { remove.replaceWith(button("Tap again to remove it", "quiet danger", () => { drop("habits", id); drawMe(); })); });
+    remove.setAttribute("aria-label", "Remove " + h.name); remove.style.justifySelf = "start";
+    row.append(week, remove); left.append(row);
+  }
+  if (!list.length) left.append(el("p", "empty", "Add your first habit. Small ones you can do every day work best."));
+  const form = el("form"), name = input(), auto = input("", "checkbox"), tick = el("label", "toggle"); name.id = "habit-name"; name.maxLength = 60;
+  tick.append(auto, "Tick it for me when I open a paper");
+  const add = el("div", "add"), go = el("button", "go", "Add habit"); add.append(field("New habit", name), go); add.style.alignItems = "end";
+  form.append(add, tick);
+  form.onsubmit = e => { e.preventDefault(); if (!name.value.trim()) return name.focus(); put("habits", newId(), { name: name.value.trim(), auto: auto.checked, made: Date.now() }); drawMe(); };
+  left.append(form); grid.append(left, yearRing(list.map(h => h[0]))); box.append(grid);
+}
+/* The year as a ring: one line per day, longer when more habits were done. */
+function yearRing(ids) {
+  const fig = el("figure", "ring"), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), year = new Date().getFullYear();
+  svg.setAttribute("viewBox", "-110 -110 220 220"); svg.setAttribute("aria-hidden", "true");
+  const total = Math.round((new Date(year + 1, 0, 1) - new Date(year, 0, 1)) / 864e5), now = isoDay();
+  let active = 0;
+  for (let n = 0; n < total; n++) {
+    const d = new Date(year, 0, 1 + n, 12), k = isoDay(d), done = ids.filter(id => has("ticks", `${k}|${id}`)).length;
+    if (done) active++;
+    const a = n / total * 2 * Math.PI - Math.PI / 2, from = 66, to = done ? 74 + 28 * done / ids.length : 70, line = document.createElementNS(NS, "line");
+    for (const [key, v] of [["x1", Math.cos(a) * from], ["y1", Math.sin(a) * from], ["x2", Math.cos(a) * to], ["y2", Math.sin(a) * to],
+      ["stroke", k === now ? "#ffd84d" : done ? "#62dcff" : k < now ? "#3b4354" : "#1c212b"], ["stroke-width", done || k === now ? 1.5 : 1]]) line.setAttribute(key, v);
+    svg.append(line);
+  }
+  for (const [y, size, text] of [[6, 34, active], [24, 11, active === 1 ? "active day" : "active days"]]) {
+    const t = document.createElementNS(NS, "text"); t.setAttribute("text-anchor", "middle"); t.setAttribute("y", y); t.setAttribute("font-size", size);
+    t.setAttribute("fill", size > 20 ? "#f2f5fa" : "#a6afc2"); t.style.fontFamily = "var(--tech)"; t.style.fontWeight = 600; t.textContent = text; svg.append(t);
+  }
+  fig.append(svg, el("figcaption", "", `Your ${year}, starting at the top. ${plural(active, "active day")} so far.`));
+  return fig;
+}
+const saveOn = (node, kind, id, name) => { node.onchange = () => put(kind, id, { [name]: node.value }); };
+function reading(box) {
+  const list = live("saved").sort((a, b) => READING.indexOf(a[1].status || "To read") - READING.indexOf(b[1].status || "To read") || b[1].at - a[1].at);
+  if (!list.length) return box.append(el("p", "empty", "Nothing saved yet. Press Save on any paper and it appears here, on all your devices."));
+  for (const [link, r] of list) {
+    const i = r.item || byLink.get(link) || { title: link, link }, e = el("div", "entry"), h = el("h3"), head = el("div"), row = el("div", "trio");
+    const status = pickOne(READING, r.status || "To read"), note = area(r.note, 2);
+    const a = anchor(i.title, i.link); a.addEventListener("click", () => markRead(i)); h.append(a);
+    if (i.topic) head.append(colour(el("p", "tag", i.topic), i.topic));
+    head.append(h, el("p", "meta", [i.source, i.date && day(i.date)].filter(Boolean).join(", ")));
+    status.onchange = () => { put("saved", link, { status: status.value, item: r.item || compact(i) }); };
+    note.onchange = () => put("saved", link, { note: note.value, item: r.item || compact(i) });
+    row.append(field("Status", status)); e.append(head, row, field("Your notes", note), button("Remove from saved", "quiet", () => { drop("saved", link); drawMe(); }));
+    e.lastChild.style.justifySelf = "start"; box.append(e);
+  }
+}
+function notes(box) {
+  const seek = input("", "search"), list = el("div");
+  const paintNotes = () => {
+    const rows = live("notes").filter(([, n]) => `${n.title} ${n.body}`.toLowerCase().includes(seek.value.toLowerCase())).sort((a, b) => b[1].made - a[1].made);
+    list.replaceChildren(...rows.map(([id, n]) => {
+      const e = el("div", "entry"), title = input(n.title), body = area(n.body, 5); saveOn(title, "notes", id, "title"); saveOn(body, "notes", id, "body");
+      e.append(field("Title", title), field("Note", body), removal("notes", id, "Delete note")); return e;
+    }));
+    if (!rows.length) list.append(el("p", "empty", seek.value ? "No notes match." : "No notes yet. Ideas, questions, things to look up: they all sync."));
+  };
+  seek.oninput = paintNotes;
+  box.append(button("New note", "go", () => { const id = newId(); put("notes", id, { title: "", body: "", made: Date.now() }); drawMe(); box.isConnected; $("me-page").querySelector(".entry input")?.focus(); }));
+  if (live("notes").length > 3) { const w = field("Search notes", seek); w.style.marginTop = "18px"; box.append(w); }
+  box.append(list); paintNotes();
+}
+function removal(kind, id, text) {
+  const b = button(text, "quiet danger", () => { const sure = button("Tap again to delete for good", "quiet danger", () => { drop(kind, id); drawMe(); }); sure.style.justifySelf = "start"; b.replaceWith(sure); sure.focus(); });
+  b.style.justifySelf = "start"; return b;
+}
+function jobs(box) {
+  box.append(button("New application", "go", () => { put("jobs", newId(), { org: "", role: "", stage: "Idea", due: "", link: "", prep: "", made: Date.now() }); drawMe(); $("me-page").querySelector(".entry input")?.focus(); }));
+  const open = j => j.stage !== "Closed", rank = j => (open(j) ? "0" : "1") + (j.due || "9999") + (9e15 - j.made);
+  const list = live("jobs").sort((a, b) => rank(a[1]) < rank(b[1]) ? -1 : 1);
+  if (!list.length) return box.append(el("p", "empty", "Track universities and jobs here: stage, deadline and your preparation notes. Name the organisation and its latest news appears underneath."));
+  for (const [id, j] of list) {
+    const e = el("div", "entry"), org = input(j.org), role = input(j.role), stage = pickOne(STAGES, j.stage), due = input(j.due, "date"), link = input(j.link, "url"), prep = area(j.prep, 4);
+    const top = el("div", "trio"), low = el("div", "trio");
+    for (const [node, name] of [[org, "org"], [role, "role"], [stage, "stage"], [due, "due"], [link, "link"], [prep, "prep"]]) saveOn(node, "jobs", id, name);
+    top.append(field("Organisation", org), field("Role or course", role), field("Stage", stage)); low.append(field("Website", link), field("Deadline", due));
+    e.append(top, low);
+    if (j.due && open(j)) { const left = Math.round((new Date(j.due + "T12:00") - dayBack(0)) / 864e5); e.append(el("p", "meta" + (left < 7 ? " danger" : ""), left < 0 ? `Deadline passed ${plural(-left, "day")} ago` : left ? `${plural(left, "day")} left` : "Due today")); }
+    e.append(field("Preparation notes", prep));
+    const name = (j.org || "").trim().toLowerCase();
+    if (name.length > 2) {
+      const stories = news.items.filter(i => `${i.title} ${i.summary}`.toLowerCase().includes(name)).slice(0, 3);
+      const papers = all.filter(i => haystack(i).includes(name)).sort((a, b) => worth(b) - worth(a)).slice(0, 3);
+      if (stories.length + papers.length) { const d = el("details"), found = el("div"); d.append(el("summary", "", `Mentions of ${j.org.trim()} on your site`), found);
+        found.append(...stories.map(i => story(i, { brief: true })), ...papers.map(i => { const p = el("div", "brief"), h = el("h3"); h.append(anchor(i.title, i.link)); p.append(h, el("p", "meta", i.source)); return p; })); e.append(d); }
+    }
+    e.append(removal("jobs", id, "Delete application")); box.append(e);
+  }
+}
+
+/* ---------- moving between pages ---------- */
+const PAGES = { today: ["today", today], research: ["research", research], library: ["research", library], shortlist: ["research", shortlist],
+  find: ["research", () => { if (matchMedia("(hover:hover)").matches) $("want").focus(); }], money: ["money", drawMoney], world: ["world", drawWorld], me: ["me", drawMe] };
+const OLD = { overview: "today", news: "world" };
+function page(jump = true) {
+  const asked = location.hash.slice(1), name = PAGES[asked] ? asked : OLD[asked] || "today", [tab, draw] = PAGES[name];
+  $("today-page").hidden = tab !== "today"; $("research-area").hidden = tab !== "research"; $("money-page").hidden = tab !== "money";
+  $("world-page").hidden = tab !== "world"; $("me-page").hidden = tab !== "me"; $("topics").hidden = name !== "library";
+  for (const n of ["research", "library", "shortlist", "find"]) $(n + "-page").hidden = n !== name;
+  document.querySelectorAll(".nav a").forEach(a => a.hash === "#" + tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll(".sub-nav a").forEach(a => a.hash === "#" + name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  draw(); if (jump) scrollTo(0, 0);
+}
+$("order").onchange = $("trusted").onchange = $("q").oninput = () => { limit = 40; library(); };
+$("topic-select").onchange = () => { topic = $("topic-select").value; limit = 40; library(); };
+for (const k of ["focus", "size", "span"]) $(k).value = prefs[k]; if (!$("span").value) $("span").value = prefs.span = "all";
+$("sub").textContent = news.checked ? `Updated ${clock(news.checked)}` : runs.length ? `Updated ${day(runs[0])}` : "Nothing collected yet";
+addEventListener("hashchange", () => page());
+page();
+if (sync.link) sync.run();
+
+/* The library is large, so it arrives after the page is already usable. */
+const bring = name => new Promise((done, fail) => { const s = document.createElement("script"); s.src = `${name}.js?__STAMP__`; s.onload = done; s.onerror = fail; document.body.append(s); });
+bring("library").then(() => {
+  all = window.LIBRARY.items.map(tidy); landmarks = window.LIBRARY.landmarks || {};
+  for (const i of all) { byLink.set(i.link, i); (byTopic[i.topic] ??= []).push(i); }
+  for (const list of Object.values(landmarks)) for (const i of list) if (!byLink.has(i.link)) i.day = "";
+  prefs.topics = prefs.topics.filter(t => byTopic[t]);
+  $("pick").append(...topics.filter(t => byTopic[t]).map(t => {
+    const b = colour(button(t, "", () => { prefs.topics = prefs.topics.includes(t) ? prefs.topics.filter(x => x !== t) : [...prefs.topics, t]; b.setAttribute("aria-pressed", prefs.topics.includes(t)); shortlist(); }), t);
+    b.setAttribute("aria-pressed", prefs.topics.includes(t)); return b;
+  }));
+  layScope(); booted = true;
+  if (location.hash !== "#me") page(false); else refreshMe();
+  return bring("abstracts");
+}).then(() => {
+  texts = window.ABSTRACTS; ready = false; seenIn.clear();
+  for (const i of all) delete i.hay;
+  if (["#library", "#shortlist"].includes(location.hash)) page(false);
+  if (["", "#today"].includes(location.hash)) $("five").replaceChildren(five.length ? listOf(five, { brief: true }) : empty("Nothing collected yet."));
+}).catch(() => { if (!booted) for (const id of ["tiles", "out", "picks"]) $(id).replaceChildren(empty("The library didn't load. Check your connection and refresh the page.")); });
+
+</script>
+</body>
+</html>
