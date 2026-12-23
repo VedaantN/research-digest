@@ -1,6 +1,6 @@
 # News every four hours. New papers on the first run of each week.
-# "Run workflow" on the Actions tab always collects papers and news. y 
-name: Update site 
+# "Run workflow" on the Actions tab always collects papers and news.
+name: Update site
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -26,12 +26,16 @@ jobs:
       TZ: Asia/Kolkata
       PYTHONUNBUFFERED: "1"
       OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+      # Optional and free. Each one switches on its part of the site.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ADZUNA_ID: ${{ secrets.ADZUNA_ID }}
+      ADZUNA_KEY: ${{ secrets.ADZUNA_KEY }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: pip install feedparser requests pyyaml
+      - run: pip install feedparser requests pyyaml scikit-learn
       - name: Collect papers and news
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
@@ -44,15 +48,13 @@ jobs:
           if [ -n "$(git status --porcelain state.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            for f in archive.json news.json seen.db daily.json landmarks.json state.json; do
-              [ -f "$f" ] && git add -f "$f"
-            done
+            python digest.py --list saved | xargs git add -f
             git commit -m "Update library"
             git pull --rebase
             git push
           fi
       - name: Prepare the page
-        run: mkdir -p _site && cp index.html library.js abstracts.js _site/
+        run: mkdir -p _site && python digest.py --list site | xargs cp -t _site
       - uses: actions/upload-pages-artifact@v5
       - name: Publish
         id: deploy
