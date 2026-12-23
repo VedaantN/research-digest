@@ -1,9 +1,11 @@
+# News every four hours. New papers on the first run of each week.
+# "Run workflow" on the Actions tab always collects papers and news.
 name: Update site
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 1 * * *"
+    - cron: "17 1,5,9,13,17,21 * * *"
 
 permissions:
   contents: write
@@ -32,19 +34,25 @@ jobs:
       - run: pip install feedparser requests pyyaml
       - name: Collect papers and news
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date +%u)" = "1" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python digest.py
           else
-            python digest.py --news
+            python digest.py --auto
           fi
-      - name: Remember what was collected
+      - name: Save once a day
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in archive.json news.json seen.db; do [ -f "$f" ] && git add -f "$f"; done
-          git diff --cached --quiet || { git commit -m "Update library"; git pull --rebase; git push; }
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            for f in archive.json news.json seen.db daily.json landmarks.json state.json; do
+              [ -f "$f" ] && git add -f "$f"
+            done
+            git commit -m "Update library"
+            git pull --rebase
+            git push
+          fi
       - name: Prepare the page
-        run: mkdir -p _site && cp index.html _site/
+        run: mkdir -p _site && cp index.html library.js abstracts.js _site/
       - uses: actions/upload-pages-artifact@v5
       - name: Publish
         id: deploy
