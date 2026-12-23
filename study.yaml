@@ -133,6 +133,31 @@ glossary:
     Edge computing: Processing data near where it is made, not in a distant data centre.
     FPGA: A chip whose circuits can be rewired by programming after it is made.
     Federated learning: Training one model across many devices without collecting their data in one place.
+  Business and finance:
+    Revenue: All the money a company takes in from sales, before any costs.
+    Gross margin: The share of revenue left after the direct cost of making the product.
+    EBITDA: Earnings before interest, tax, depreciation and amortisation, a rough guide to profit from operations.
+    Free cash flow: Cash left after running the business and paying for equipment.
+    Break-even point: The sales level where income exactly covers costs.
+    Fixed cost: A cost that stays the same however much you produce, such as rent.
+    Variable cost: A cost that rises with each unit made, such as raw materials.
+    Capex: Capital expenditure, money spent on long-lasting things such as factories and machines.
+    Working capital: Money tied up in day-to-day running, mainly stock and unpaid bills.
+    Net present value: Today's worth of all future cash from a project, minus its cost. Above zero means it adds value.
+    Internal rate of return: The yearly return at which a project's net present value is exactly zero.
+    Payback period: How long a project takes to earn back what it cost.
+    Economies of scale: Unit cost falling as volume grows, because fixed costs are spread over more units.
+    Competitive advantage: Something that lets a company earn more than rivals and is hard to copy.
+    Porter's five forces: A way to judge an industry by rivals, new entrants, substitutes, buyers and suppliers.
+    SWOT analysis: Listing strengths, weaknesses, opportunities and threats.
+    Market segmentation: Splitting customers into groups with similar needs.
+    Price elasticity: How strongly demand changes when the price changes.
+    Customer acquisition cost: What it costs, on average, to win one new customer.
+    Customer lifetime value: Total profit expected from one customer over the whole relationship.
+    Bullwhip effect: Small changes in customer demand growing into big swings further up a supply chain.
+    Just-in-time: Receiving parts only when they are needed, to keep stock low.
+    Opportunity cost: The value of the best option you gave up.
+    Due diligence: Checking a company carefully before buying it or investing in it.
   Reading papers:
     Baseline: The existing method a new one is compared with. A weak baseline makes any result look good.
     Peer review: Other experts checking a paper before a journal accepts it.
@@ -149,144 +174,288 @@ companies:
   - name: Micron
     sector: Semiconductors
     about: Makes most of its NAND flash memory in Woodlands, and is adding advanced packaging for the high-bandwidth memory used in AI.
+    business:
+      earns: "Sells memory chips, DRAM and NAND flash, to makers of data centres, phones, PCs and cars."
+      costs: "Fabs and equipment cost billions before the first sale, so running them full matters more than almost anything."
+      rivals: "Samsung, SK Hynix, Kioxia and SanDisk."
+      watch: "Memory prices swing hard: shortages bring big profits and oversupply brings losses. AI demand for high-bandwidth memory is the current driver."
+      ask: "How does the Singapore site balance NAND output with the move into advanced packaging?"
     find: [Micron]
     papers: Micron Technology
     topics: [Semiconductor manufacturing, Chip packaging and cooling]
   - name: GlobalFoundries
     sector: Semiconductors
     about: Contract chipmaker with large 300 mm fabs in Woodlands, making chips for phones, cars and industry.
+    business:
+      earns: "Charges other companies to manufacture the chips they design, often under long-term agreements."
+      costs: "Mostly fixed: buildings, tools and depreciation. Profit depends on keeping fabs full and yields high."
+      rivals: "TSMC, UMC, SMIC, Samsung Foundry and Tower."
+      watch: "It stays out of the race for the smallest nodes and competes on specialised chips for cars, phones and industry."
+      ask: "Which specialised technologies are growing fastest at the Singapore fabs?"
     find: [GlobalFoundries]
     papers: GlobalFoundries
     topics: [Semiconductor manufacturing, Chips and semiconductors]
   - name: UMC
     sector: Semiconductors
     about: Taiwanese contract chipmaker with an expanded 300 mm fab in Pasir Ris.
+    business:
+      earns: "Makes chips designed by others, mainly on mature nodes such as 22 and 28 nm."
+      costs: "Depreciation, electricity, chemicals and skilled staff. New fabs weigh on profit until they fill up."
+      rivals: "GlobalFoundries, SMIC, TSMC and Vanguard."
+      watch: "Chinese makers are adding a lot of mature-node capacity, which pushes prices down."
+      ask: "How does the Pasir Ris fab win customers who want supply outside Taiwan and China?"
     find: [UMC, United Microelectronics]
     papers: United Microelectronics
     topics: [Semiconductor manufacturing, Chips and semiconductors]
   - name: VSMC
     sector: Semiconductors
     about: Joint venture of Vanguard and NXP with a new 300 mm fab in Tampines, aiming for volume production in 2027.
+    business:
+      earns: "Will make chips for others, with its parent companies Vanguard and NXP as anchor partners."
+      costs: "Building and equipping the fab comes first, and revenue follows only as customers approve the process."
+      rivals: "GlobalFoundries, UMC and other makers of power and analogue chips."
+      watch: "Ramp-up speed: how quickly yield rises and customers qualify the fab."
+      ask: "What are the biggest hurdles between risk production and volume production?"
     find: [VSMC, VisionPower]
     papers: VisionPower Semiconductor
     topics: [Semiconductor manufacturing]
   - name: STMicroelectronics
     sector: Semiconductors
     about: European chipmaker with a large wafer fab campus in Ang Mo Kio.
+    business:
+      earns: "Designs and makes its own chips for cars, factories, phones and power systems."
+      costs: "Its own fabs, plus research. It is moving older production to larger wafers to cut unit cost."
+      rivals: "Infineon, NXP, Texas Instruments, onsemi and Renesas."
+      watch: "Car and factory demand moves in cycles, and silicon carbide power chips are becoming crowded."
+      ask: "What role does Ang Mo Kio play as production moves between sites?"
     find: [STMicroelectronics]
     papers: STMicroelectronics
     topics: [Semiconductor manufacturing, Chips and semiconductors]
   - name: Infineon
     sector: Semiconductors
     about: German maker of power and automotive chips, with its Asia Pacific base, testing and development in Singapore.
+    business:
+      earns: "Sells power chips, microcontrollers and sensors, with cars as its largest market."
+      costs: "Fabs in Europe and Asia, and research. Larger wafers help spread the cost."
+      rivals: "STMicroelectronics, NXP, onsemi and Texas Instruments."
+      watch: "Electric car sales growth, power supplies for AI data centres, and Chinese rivals."
+      ask: "What is developed in Singapore, and what is only tested or distributed here?"
     find: [Infineon]
     papers: Infineon Technologies Asia Pacific
     topics: [Chips and semiconductors, Chip packaging and cooling]
   - name: Applied Materials
     sector: Semiconductors
     about: Builds the machines that fabs run on, with a large equipment factory in Singapore. A natural fit for mechanical engineers.
+    business:
+      earns: "Sells the machines that deposit, etch and polish wafers, then earns steady income from parts and service."
+      costs: "Research, precision components and a worldwide supplier network."
+      rivals: "Lam Research, Tokyo Electron, ASML and KLA."
+      watch: "Its sales follow how much chipmakers spend on new fabs, and export controls limit sales to China."
+      ask: "How does the Singapore factory manage quality across so many component suppliers?"
     find: [Applied Materials]
     papers: Applied Materials Singapore
     topics: [Semiconductor manufacturing, Precision and smart manufacturing]
   - name: Siltronic
     sector: Semiconductors
     about: Makes the blank silicon wafers that chips start from, in Tampines.
+    business:
+      earns: "Sells polished silicon wafers to chipmakers, often on long contracts."
+      costs: "Energy, very pure silicon and expensive new plants."
+      rivals: "Shin-Etsu, SUMCO, GlobalWafers and SK Siltron."
+      watch: "Customers run down stock before ordering more, so wafer demand recovers later than chip demand."
+      ask: "How is the new Tampines plant changing the cost per wafer?"
     find: [Siltronic]
     papers: Siltronic
     topics: [Semiconductor manufacturing]
   - name: ST Engineering
     sector: Aerospace and defence
     about: Singapore's largest engineering group, covering aircraft maintenance, defence systems, satellites and smart cities.
+    business:
+      earns: "Three income streams: aircraft maintenance, defence and public security, and smart city and satellite systems."
+      costs: "Skilled labour, parts and project delivery. Long contracts give a steady order book."
+      rivals: "Lufthansa Technik, HAECO and SIA Engineering in maintenance, and global defence groups elsewhere."
+      watch: "Defence budgets, airline traffic and how well it runs fixed-price projects."
+      ask: "Which skills move most easily between the aerospace and defence sides?"
     find: [ST Engineering]
     papers: ST Engineering
     topics: [Aircraft engines and maintenance, Defence technology, Autonomous robotics and drones]
   - name: Rolls-Royce
     sector: Aerospace and defence
     about: Assembles Trent engines and makes hollow titanium fan blades at Seletar, with research links to local universities.
+    business:
+      earns: "Sells large aircraft engines, then earns for decades from service paid by the hours each engine flies."
+      costs: "Engine development takes years and huge sums, recovered slowly through servicing."
+      rivals: "GE Aerospace, Pratt & Whitney and Safran."
+      watch: "Flying hours of long-haul jets, and how long engines last between overhauls."
+      ask: "How do lessons from engines in service reach the Seletar production line?"
     find: [Rolls-Royce]
     papers: Rolls-Royce Singapore
     topics: [Aircraft engines and maintenance, Heat transfer and fluids]
   - name: SIA Engineering
     sector: Aerospace and defence
     about: Maintains and overhauls aircraft at Changi for Singapore Airlines and many others.
+    business:
+      earns: "Charges airlines for line checks at Changi, heavy maintenance, and shares in joint ventures with engine and parts makers."
+      costs: "Mostly skilled labour and hangar space."
+      rivals: "ST Engineering, HAECO, Lufthansa Technik and GMF AeroAsia."
+      watch: "Flight numbers at Changi, and shortages of technicians and parts."
+      ask: "How is the company raising output per technician?"
     find: [SIA Engineering]
     papers: SIA Engineering
     topics: [Aircraft engines and maintenance]
   - name: Pratt & Whitney
     sector: Aerospace and defence
     about: Overhauls engines and makes engine parts in Singapore.
+    business:
+      earns: "Sells jet engines, mostly for single-aisle aircraft, and earns more from parts and overhauls over their life."
+      costs: "Precision parts, special materials and shop labour."
+      rivals: "CFM, which is GE and Safran together, and Rolls-Royce."
+      watch: "Clearing the backlog of engine inspections linked to a powder-metal defect."
+      ask: "What limits how fast an engine moves through the shop?"
     find: [Pratt & Whitney, "Pratt and Whitney", RTX]
     papers: Pratt & Whitney
     topics: [Aircraft engines and maintenance, Materials and structures]
   - name: GE Aerospace
     sector: Aerospace and defence
     about: Runs one of its largest engine component repair operations in Singapore.
+    business:
+      earns: "Most profit comes from servicing its very large base of engines, not from selling new ones."
+      costs: "Parts supply, shop labour and research on new engines."
+      rivals: "Pratt & Whitney and Rolls-Royce."
+      watch: "Supplier bottlenecks, and demand for repairs while new aircraft are delayed."
+      ask: "Which repairs are done in Singapore and nowhere else in the network?"
     find: [GE Aerospace]
     papers: GE Aerospace
     topics: [Aircraft engines and maintenance, Precision and smart manufacturing]
   - name: DSO National Laboratories
     sector: Aerospace and defence
     about: Singapore's national defence research organisation. Many roles are only open to citizens, so check first.
+    business:
+      earns: "Funded by the government to do defence research, so it is not run for profit."
+      costs: "Researchers and specialised facilities."
+      rivals: "No direct rivals. It works alongside DSTA, universities and industry."
+      watch: "National defence priorities, such as drones, sensing and AI."
+      ask: "How does research move from the lab into service?"
     find: [DSO National]
     papers: DSO National Laboratories
     topics: [Defence technology, "Radar, sensing and navigation", Autonomous robotics and drones]
   - name: Seatrium
     sector: Marine and offshore
     about: Builds offshore platforms, production vessels and offshore wind structures. Formed from Sembcorp Marine and Keppel's offshore arm.
+    business:
+      earns: "Builds and repairs offshore platforms, production ships and wind structures under large fixed-price contracts."
+      costs: "Steel, equipment and a very large workforce. A single late project can wipe out profit."
+      rivals: "Yards in South Korea and China, such as Hanwha Ocean, Samsung Heavy and CIMC Raffles."
+      watch: "Oil prices and offshore wind policy decide which projects go ahead."
+      ask: "How does the company price risk in a contract that takes three years?"
     find: [Seatrium]
     papers: Seatrium
     topics: [Marine and offshore, Materials and structures]
   - name: Sembcorp Industries
     sector: Energy
     about: Power and renewables company with solar, wind and gas plants in Singapore, India and beyond.
+    business:
+      earns: "Sells electricity and steam, much of it under long contracts, and develops industrial parks."
+      costs: "Fuel, interest on borrowed money and building new plants."
+      rivals: "Keppel, Tuas Power, Senoko and renewable developers in India and China."
+      watch: "Power prices, interest rates, and growth in Indian renewables."
+      ask: "How does it decide between a new solar project in India and one elsewhere?"
     find: [Sembcorp]
     papers: Sembcorp Industries
     topics: [Power grids and storage, Energy and batteries]
   - name: Keppel
     sector: Energy
     about: Manages and operates infrastructure including power, data centres and cooling.
+    business:
+      earns: "Earns fees by managing infrastructure and property funds for investors, and income from running power, cooling and data centres."
+      costs: "People and financing. It has been moving away from owning heavy assets itself."
+      rivals: "Global fund managers such as Brookfield and Macquarie, and local energy firms."
+      watch: "How much new investor money it attracts, and demand for efficient data centres."
+      ask: "What does an engineer do in a company that is now mainly an asset manager?"
     find: [Keppel]
-    papers: Keppel
+    papers: Keppel-NUS
     topics: [Cooling and energy efficiency, Power grids and storage]
   - name: SP Group
     sector: Energy
     about: Runs Singapore's electricity and gas networks, and district cooling including at Marina Bay.
+    business:
+      earns: "Earns regulated charges for carrying electricity and gas, plus newer income from cooling, solar and vehicle charging."
+      costs: "Cables, substations and maintenance, spread over decades."
+      rivals: "None in the grid itself. It competes in cooling, solar and charging."
+      watch: "What the regulator allows it to charge, and rising demand from data centres."
+      ask: "How does the grid keep its reliability while more solar connects?"
     find: [SP Group]
     papers: SP Group Singapore
     topics: [Power grids and storage, Cooling and energy efficiency]
   - name: ExxonMobil
     sector: Energy
     about: Runs a major refinery and chemical complex on and around Jurong Island.
+    business:
+      earns: "Produces oil and gas, and turns crude into fuels, lubricants and chemicals. Singapore is on the refining and chemicals side."
+      costs: "Crude oil, energy and maintenance. Profit is the gap between crude and product prices."
+      rivals: "Shell, Chevron, Sinopec and Middle Eastern producers."
+      watch: "Too much chemical capacity in Asia, mostly in China, squeezes margins."
+      ask: "How does the Singapore site stay competitive with newer plants in China?"
     find: [ExxonMobil, Exxon]
     papers: ExxonMobil Asia Pacific
     topics: [Chemicals and process engineering, Hydrogen and low-carbon fuels]
   - name: Aster
     sector: Energy
     about: Runs the former Shell refinery and chemical plants on Pulau Bukom and Jurong Island, taken over in 2025.
+    business:
+      earns: "Turns crude and naphtha into fuels and chemical building blocks such as ethylene."
+      costs: "Crude oil, energy and upgrading a complex that dates from the 1960s."
+      rivals: "ExxonMobil, Petronas, Sinopec and other Asian refiners."
+      watch: "Weak chemical margins, and how quickly upgrades raise capacity and lower crude costs."
+      ask: "What changed in how the site is run after the handover from Shell?"
     find: [Aster Chemicals, Bukom]
     papers: Aster Chemicals and Energy
     topics: [Chemicals and process engineering, Hydrogen and low-carbon fuels]
   - name: Dyson
     sector: Manufacturing and robotics
     about: Has its global headquarters in Singapore, with research in motors, airflow and robotics.
+    business:
+      earns: "Sells premium vacuum cleaners, hair care, air purifiers and lighting directly and through shops."
+      costs: "Research, marketing and contract manufacturing in South East Asia."
+      rivals: "SharkNinja, Samsung, LG, Roborock and Dreame."
+      watch: "Cheaper rivals are closing the technology gap, so it must keep justifying high prices."
+      ask: "How does the team decide an idea is worth turning into a product?"
     find: [Dyson]
     papers: Dyson Singapore
     topics: [Precision and smart manufacturing, Heat transfer and fluids]
   - name: Hyundai (HMGICS)
     sector: Manufacturing and robotics
     about: Its innovation centre in Jurong builds electric cars in robot-run cells instead of a conveyor line.
+    business:
+      earns: "The wider group sells cars. This centre mainly tests new ways of making them."
+      costs: "Robots, software and engineers. It is a small plant, so cost per car is not the point."
+      rivals: "Tesla and BYD in electric cars, and Toyota and Volkswagen overall."
+      watch: "Whether cell-based production works well enough to copy to bigger factories."
+      ask: "Which ideas from Singapore have already moved to larger plants?"
     find: [HMGICS, Hyundai]
     papers: Hyundai Motor Group Innovation Center Singapore
     topics: [Precision and smart manufacturing, Self-driving vehicles]
   - name: A*STAR
     sector: Research
     about: Singapore's public research agency. Its manufacturing institutes, ARTC and SIMTech, work directly with companies.
+    business:
+      earns: "Funded mainly by the government, with some income from projects with companies."
+      costs: "Researchers, labs and equipment."
+      rivals: "No direct rivals. NTU, NUS and company labs compete for the same talent."
+      watch: "National research plans and what industry wants, especially chips and manufacturing."
+      ask: "How do projects with companies start, and who owns the results?"
     find: ["A*STAR"]
     papers: "Agency for Science, Technology and Research"
     topics: [Precision and smart manufacturing, Semiconductor manufacturing]
   - name: PUB
     sector: Water
     about: The national water agency, known for recycled NEWater, desalination and the Tuas water plant.
+    business:
+      earns: "Collects water charges, with government support for large projects."
+      costs: "Pumping, treatment and energy, because desalination uses a lot of electricity."
+      rivals: "None. It is the national water agency."
+      watch: "Cutting the energy needed for each litre, and coastal protection."
+      ask: "Where could a small process change save the most energy?"
     find: [national water agency, NEWater]
     papers: PUB Singapore
     topics: [Water and agritech, Chemicals and process engineering]
@@ -351,6 +520,19 @@ interview:
       points: [Low volume or frequent change, Tasks needing judgement or fine touch, When the process itself is unstable, Compare the full cost and payback, Suggest a collaborative robot as a middle way]
     - q: How would you make a robot cell safe?
       points: [Start with a risk assessment, Remove the hazard before guarding it, Interlocks and emergency stops that fail safe, Speed and force limits if people share the space, Lockout during maintenance]
+  Business cases:
+    - q: A machine maker's profit fell 20 percent while sales stayed flat. Why?
+      points: [Profit is revenue minus cost so split it, Flat sales can hide lower prices and higher volume, Check the mix of products sold, Then fixed against variable costs, Compare with rivals to see if it is the whole industry, Recommend one action and say what you would check next]
+    - q: Should a chip equipment firm open a second factory in Singapore or in Malaysia?
+      points: [Clarify the goal and time frame, "Compare demand, labour, land, energy and incentives", Weigh cost against speed and reliability, Consider spreading risk, Give a recommendation with the biggest risk]
+    - q: How many commercial drones will India need for farming in five years?
+      points: [State your assumptions aloud, Start from farmland and split by crop and farm size, Estimate how many hectares one drone covers in a day and a season, Apply a realistic adoption rate, Check that the answer is sensible]
+    - q: Your company can automate a line for 2 million dollars and save 500,000 a year. Do it?
+      points: [Simple payback is four years, Ask how long the line will run, Discount the future savings, Include training and downtime and maintenance, Look at quality and safety gains, Say what would change your mind]
+    - q: A client's delivery times doubled. How would you find out why?
+      points: [Map the steps from order to delivery, Measure where time is spent waiting, Look for the bottleneck, Ask what changed, Test a fix on a small scale, Track one clear measure]
+    - q: Why an MBA or a management role after engineering?
+      points: [Say what you have learned from engineering first, Name the gap you want to fill, Connect it to a specific goal, Show you have already tried leading something]
   Quality and manufacturing:
     - q: Your process has a Cpk of 0.9. What does that mean and what would you do?
       points: [Some output falls outside limits, Check centring first because it is cheap to fix, Then reduce variation, 1.33 is a common target, Contain and inspect until it is fixed]
@@ -369,3 +551,87 @@ skills:
   Plant and energy: [HVAC, heat transfer, energy efficiency, preventive maintenance, commissioning, pressure vessel, project management]
 
 roles: [mechanical engineer, process engineer, equipment engineer, manufacturing engineer, aerospace engineer, robotics engineer, automation engineer, energy engineer]
+
+# Case of the week: standard questions for each kind of news, used when no AI key is set.
+cases:
+  Merger or takeover:
+    role: You advise the buyer's board. Should it go ahead, and on what terms?
+    questions:
+      - q: What does the buyer get that it could not build itself?
+        points: [Customers or technology or licences or capacity, How long building it would take, Whether a partnership would do instead]
+      - q: Where could the two companies save money or earn more together?
+        points: [Overlapping sites and staff, Buying in larger volume, Selling to each other's customers, Be sceptical because savings are often overestimated]
+      - q: What could go wrong after signing?
+        points: [Key people leave, Regulators object, Systems and cultures clash, The price assumed good times would last]
+      - q: Why is the seller selling now?
+        points: [Needs cash or wants to focus, Expects the business to weaken, Got a price above its own valuation]
+      - q: What is your recommendation?
+        points: [Say yes or no first, Give two reasons, Name the biggest risk and how to limit it, Say what fact would change your mind]
+  New plant or project:
+    role: You are the project's lead engineer. The board wants to know if the money is well spent.
+    questions:
+      - q: Why build here and not somewhere else?
+        points: [Customers and suppliers nearby, Skills and labour cost, Power and water and land, Incentives and political risk]
+      - q: What must be true for the project to pay back?
+        points: [How full it runs, Price per unit, Time to reach full output, Cost of borrowing]
+      - q: What are the main engineering risks?
+        points: [Equipment delivery, Ramp-up and yield, Safety and permits, Shortage of trained staff]
+      - q: How might rivals respond?
+        points: [Add capacity too, Cut prices, Lock in customers with long contracts, Do nothing if the niche is small]
+      - q: Which three numbers would you track in the first year?
+        points: [Output against plan, Cost per unit, Quality or yield, Safety incidents]
+  Joint venture:
+    role: You represent one partner in the negotiation.
+    questions:
+      - q: What does each side bring that the other lacks?
+        points: [Technology or money or market access or licences, Whether the contributions stay valuable over time]
+      - q: Where are the partners' interests likely to clash?
+        points: [Sharing technology, Who sells to which customers, Reinvesting profit or paying it out]
+      - q: How would you split control and profit?
+        points: [Match control to who carries the risk, Agree how to break a deadlock, Plan the exit before you start]
+      - q: What would make this fail?
+        points: [One partner learns enough to leave, Slow decisions, A change in strategy at either parent]
+  Stake:
+    role: You manage the fund that is buying, or decide for the owner that is selling.
+    questions:
+      - q: Why buy or sell a part and not the whole?
+        points: [Keeps cash or spreads risk, Influence without full responsibility, A step towards a later takeover]
+      - q: What would you check before agreeing a price?
+        points: [Cash flow and debt, Quality of contracts, Comparable deals, Rights that come with the stake]
+      - q: Who gains and who loses?
+        points: [Existing shareholders, Management, Customers and staff]
+      - q: What is your recommendation?
+        points: [Say yes or no first, Two reasons, The biggest risk]
+  Funding:
+    role: You are an investor deciding whether to join this round.
+    questions:
+      - q: What problem does the company solve, and for whom?
+        points: [Who pays, How they manage today, How painful the problem is]
+      - q: What will the new money be spent on?
+        points: [Growth or product or survival, Whether that is the real bottleneck, How long the money lasts]
+      - q: What stops a bigger rival copying it?
+        points: [Patents or data or approvals, Customers who are costly to win over, Speed is weak protection on its own]
+      - q: What would you ask the founders?
+        points: [Profit per customer, How many customers stay, Biggest technical risk, What they would do with half the money]
+  Listing:
+    role: You advise a long-term investor who is considering the shares.
+    questions:
+      - q: Why is the company listing now?
+        points: [Raise money to grow, Let early investors sell, Good market conditions]
+      - q: Which parts of the business would you study first?
+        points: [Growth and where it comes from, Profit and cash flow, Dependence on a few customers]
+      - q: What are the main risks?
+        points: [Price based on hope, Large holders selling later, Competition and regulation]
+      - q: How would you judge success in three years?
+        points: [Revenue and profit against what was promised, Market share, Cash generated]
+  Big contract:
+    role: You run operations at the company that won the order.
+    questions:
+      - q: Can you deliver on time with what you have today?
+        points: [Capacity and suppliers and people, The first bottleneck, What to buy and what to outsource]
+      - q: What could turn a big order into a loss?
+        points: [Fixed price with rising costs, Late penalties, Changes requested midway, Relying on one supplier]
+      - q: Does this depend too much on one customer?
+        points: [Share of total sales, What happens if they cancel, How to use it to win others]
+      - q: What would you do in the first 30 days?
+        points: [Agree scope and milestones, Order long lead-time items, Assign one owner, Set up weekly risk reviews]
