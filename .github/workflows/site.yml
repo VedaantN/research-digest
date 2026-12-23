@@ -1,6 +1,6 @@
 # News every four hours. New papers on the first run of each week.
-# "Run workflow" on the Actions tab always collects papers and news.
-name: Update site
+# "Run workflow" on the Actions tab always collects papers and news. y 
+name: Update site 
 
 on:
   workflow_dispatch:
