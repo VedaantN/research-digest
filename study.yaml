@@ -1,0 +1,371 @@
+# What the Learn and Singapore pages teach. Edit or add freely, keeping the same spacing.
+
+# Flashcards, quizzes and the glossary all come from here: "term: plain meaning".
+glossary:
+  Semiconductors:
+    Wafer: A thin, round slice of very pure silicon that hundreds of chips are built on at once.
+    Fab: Short for fabrication plant, the factory where wafers become chips.
+    Cleanroom: A factory space with filtered air, because one speck of dust can ruin a chip.
+    Photolithography: Printing a chip's pattern by shining light through a mask onto a light-sensitive layer.
+    EUV lithography: Photolithography using extreme ultraviolet light with a 13.5 nanometre wavelength, for the smallest features.
+    Photoresist: The light-sensitive coating that hardens or dissolves where light hits it, leaving a pattern.
+    Etching: Removing material from the unprotected parts of a wafer, with chemicals or plasma.
+    Plasma: A gas energised until its atoms split into ions and electrons, used in fabs to etch and deposit thin films.
+    Chemical vapour deposition: Growing a thin solid film on a wafer from gases that react at its surface.
+    Atomic layer deposition: Building a film one atomic layer at a time, for very even coatings on tiny features.
+    Ion implantation: Firing charged atoms into silicon to change how well it conducts.
+    Chemical mechanical polishing: Flattening a wafer with a slurry and a pad, so the next layer starts level.
+    Yield: The share of chips on a wafer that work. A small gain is worth a great deal of money.
+    Metrology: Measuring features and films precisely, to catch a process that is drifting.
+    Node: A name for a generation of chip technology, such as 5 nm. It is a label now, not a real measurement.
+    Chiplet: A small chip designed to be joined with others in one package, instead of making one large chip.
+    Advanced packaging: Joining several chips closely in one package so they act almost like a single chip.
+    Through-silicon via: A vertical electrical connection that passes straight through a chip, used when stacking chips.
+    High-bandwidth memory: Memory chips stacked vertically and placed beside a processor, to move data much faster.
+    Thermal interface material: The paste or pad that fills tiny gaps between a chip and its cooler, so heat can cross.
+    Wire bonding: Connecting a chip to its package with very fine metal wires.
+    Overlay: How accurately each printed layer lines up with the layer beneath it.
+  Heat and fluids:
+    Conduction: Heat moving through a material from hot to cold, without the material itself moving.
+    Convection: Heat carried away by a moving fluid such as air or water.
+    Radiation: Heat carried by electromagnetic waves, which needs no material in between.
+    Boundary layer: The thin layer of fluid slowed down by a surface. It controls drag and heat transfer.
+    Laminar flow: Smooth flow where layers of fluid slide past each other without mixing.
+    Turbulent flow: Chaotic, swirling flow that mixes strongly, raising both drag and heat transfer.
+    Reynolds number: The ratio of a flow's inertia to its viscosity. High values mean the flow tends to be turbulent.
+    Nusselt number: How much better a moving fluid transfers heat than the same fluid standing still.
+    Prandtl number: How fast momentum spreads through a fluid compared with heat.
+    Mach number: Speed divided by the local speed of sound.
+    Computational fluid dynamics: Predicting flow by splitting space into small cells and solving the equations of motion in each.
+    Two-phase flow: Liquid and gas flowing together, as in boiling or condensing.
+    Heat exchanger: A device that moves heat between two fluids without mixing them.
+    Heat pipe: A sealed tube that moves heat quickly by evaporating a liquid at one end and condensing it at the other.
+    Heat pump: A machine that uses work to move heat from a cooler place to a warmer one.
+    Coefficient of performance: Useful heating or cooling delivered per unit of work put in. Above 1 is normal for heat pumps.
+    Cavitation: Bubbles forming in a liquid where pressure drops, then collapsing and damaging pumps and propellers.
+    Head loss: Pressure a fluid loses to friction and fittings as it moves through pipes.
+  Materials and structures:
+    Stress: Internal force per unit area inside a loaded material.
+    Strain: How much a material deforms, as a fraction of its original size.
+    Young's modulus: Stiffness, meaning how much stress is needed for a given elastic strain.
+    Yield strength: The stress at which a material starts to deform permanently.
+    Fatigue: Cracks growing under repeated loads that would be harmless if applied once.
+    Creep: Slow permanent stretching under a steady load, mostly at high temperature. Critical in turbine blades.
+    Fracture toughness: A material's resistance to a crack that is already there.
+    Stress concentration: Stress rising sharply near a hole, notch or corner.
+    Finite element analysis: Predicting stress, heat or vibration by splitting a part into many small connected pieces.
+    Topology optimisation: Letting a computer remove material a part doesn't need, to make it light but strong.
+    Composite: Two materials combined for properties neither has alone, such as carbon fibre in epoxy.
+    Delamination: Layers of a composite peeling apart, often hidden inside.
+    Residual stress: Stress left locked in a part after making it, for example by welding or 3D printing.
+    Non-destructive testing: Finding flaws without damaging the part, for example with ultrasound or X-rays.
+    Metamaterial: A material whose unusual behaviour comes from its tiny repeating structure, not its chemistry.
+  Manufacturing and quality:
+    Additive manufacturing: Building a part layer by layer, also called 3D printing.
+    CNC machining: Cutting material with tools moved by a computer along a programmed path.
+    Tolerance: How far a dimension may differ from its target and still be acceptable.
+    GD&T: Geometric dimensioning and tolerancing, a drawing language that says how much shape and position may vary.
+    Statistical process control: Watching measurements on a chart to tell normal variation from a real problem.
+    Process capability: How well a process fits inside its limits, given as Cp and Cpk. 1.33 is a common minimum target.
+    Six Sigma: A method for cutting defects by measuring a process and removing causes of variation.
+    Lean manufacturing: Removing anything that uses time or money without adding value for the customer.
+    Design of experiments: Changing several factors in a planned way to learn which matter, with few trials.
+    FMEA: Failure mode and effects analysis, which lists how something could fail and ranks what to fix first.
+    Root cause analysis: Working back from a problem to what really caused it, not only the symptom.
+    Overall equipment effectiveness: Availability times performance times quality, the share of time a machine makes good parts.
+    Predictive maintenance: Using sensor data to service a machine just before it would fail.
+    Digital twin: A live computer model of a real machine, kept in step with it by sensor data.
+    PLC: Programmable logic controller, the rugged computer that runs machines on a factory floor.
+  Energy:
+    Energy density: Energy stored per kilogram or per litre. It limits how far a battery vehicle can go.
+    Power density: How quickly stored energy can be delivered, per kilogram or per litre.
+    State of charge: How full a battery is, as a percentage.
+    Solid-state battery: A battery with a solid electrolyte instead of a liquid one, aiming for safety and higher energy.
+    Thermal runaway: A battery fault where heat causes reactions that make more heat, until it burns.
+    Electrolyser: A device that splits water into hydrogen and oxygen using electricity.
+    Fuel cell: A device that turns hydrogen and oxygen into electricity and water, without burning.
+    Green hydrogen: Hydrogen made by splitting water with renewable electricity.
+    Carbon capture: Trapping carbon dioxide from exhaust gas or air so it can be stored or used.
+    Sustainable aviation fuel: Jet fuel made from waste, plants or captured carbon that works in today's engines.
+    Capacity factor: Energy a plant really produces, divided by what it could at full power all the time.
+    Microgrid: A small local grid that can run alone when the main grid fails.
+    Inverter: Electronics that turn direct current, as from solar panels, into alternating current.
+    Combined cycle: A gas turbine whose hot exhaust also makes steam for a second turbine, for high efficiency.
+    District cooling: One central plant sending chilled water to many buildings, instead of each having its own chillers.
+  Aerospace and defence:
+    Lift-to-drag ratio: Lift divided by drag. Higher means flying farther on the same fuel.
+    Angle of attack: The angle between a wing and the oncoming air.
+    Stall: Sudden loss of lift when the angle of attack is too high and air no longer follows the wing.
+    Turbofan: A jet engine whose large front fan pushes most of the air around the core, for efficiency.
+    Bypass ratio: Air flowing around an engine's core compared with air through it.
+    Turbine inlet temperature: Gas temperature entering the turbine. Hotter is more efficient but harder on the blades.
+    Film cooling: Bleeding cool air through tiny holes to protect turbine blades from hot gas.
+    MRO: Maintenance, repair and overhaul, the business of keeping aircraft and engines airworthy.
+    Hypersonic: Faster than about five times the speed of sound.
+    Radar cross-section: How large an object looks to a radar, which can differ greatly from its real size.
+    Inertial navigation: Tracking position by adding up measured accelerations and rotations, with no outside signal.
+    CubeSat: A small satellite built from 10 cm cubes.
+    Low Earth orbit: Orbits below about 2,000 km, home to the space station and most new satellites.
+    Electronic warfare: Using or blocking radio signals to gain an advantage, for example jamming a drone's control link.
+  Robotics and control:
+    Degrees of freedom: The number of independent ways something can move. A free object in space has six.
+    End effector: The tool at the end of a robot arm, such as a gripper.
+    Inverse kinematics: Working out the joint angles that put a robot's hand where you want it.
+    SLAM: Simultaneous localisation and mapping, building a map while working out where you are in it.
+    Sensor fusion: Combining several sensors to get a better estimate than any one gives.
+    Kalman filter: A method that blends a prediction with noisy measurements, weighting each by how much it is trusted.
+    PID controller: A controller that reacts to the present error, its build-up over time and its rate of change.
+    Model predictive control: Planning the best next few moves with a model, doing the first, then planning again.
+    Reinforcement learning: Learning by trial and error, guided by rewards.
+    Sim-to-real gap: The drop in performance when something trained in simulation meets the real world.
+    LiDAR: Measuring distance by timing reflected laser light.
+    ROS 2: Open-source software that lets the parts of a robot exchange messages.
+    Actuator: Anything that turns energy into motion, such as a motor or a hydraulic cylinder.
+    Swarm robotics: Many simple robots that follow local rules and achieve something together.
+  AI and computing:
+    Neural network: Layers of simple connected calculations whose strengths are learned from examples.
+    Large language model: A neural network trained on huge amounts of text to predict what comes next.
+    Overfitting: Learning the training examples so closely that performance on new data is poor.
+    Transformer: A neural network design that lets every part of the input look at every other part.
+    Fine-tuning: Training an existing model a little more on a specific task.
+    Retrieval-augmented generation: Looking up relevant documents first, then having the model answer from them.
+    Ablation study: Removing one part of a system at a time to see how much each part contributes.
+    Edge computing: Processing data near where it is made, not in a distant data centre.
+    FPGA: A chip whose circuits can be rewired by programming after it is made.
+    Federated learning: Training one model across many devices without collecting their data in one place.
+  Reading papers:
+    Baseline: The existing method a new one is compared with. A weak baseline makes any result look good.
+    Peer review: Other experts checking a paper before a journal accepts it.
+    Preprint: A paper shared publicly before peer review.
+    Statistical significance: A result unlikely to appear by chance alone. It says nothing about how large the effect is.
+    Confidence interval: A range that shows how uncertain a measured value is.
+    h-index: A researcher has an h-index of 20 if 20 of their papers have at least 20 citations each.
+    Meta-analysis: A study that combines the results of many earlier studies.
+    State of the art: The best published result so far on a given problem.
+
+# Employers in Singapore. "find" is what to look for in news and papers.
+# "topics" must match topics in config.yaml.
+companies:
+  - name: Micron
+    sector: Semiconductors
+    about: Makes most of its NAND flash memory in Woodlands, and is adding advanced packaging for the high-bandwidth memory used in AI.
+    find: [Micron]
+    papers: Micron Technology
+    topics: [Semiconductor manufacturing, Chip packaging and cooling]
+  - name: GlobalFoundries
+    sector: Semiconductors
+    about: Contract chipmaker with large 300 mm fabs in Woodlands, making chips for phones, cars and industry.
+    find: [GlobalFoundries]
+    papers: GlobalFoundries
+    topics: [Semiconductor manufacturing, Chips and semiconductors]
+  - name: UMC
+    sector: Semiconductors
+    about: Taiwanese contract chipmaker with an expanded 300 mm fab in Pasir Ris.
+    find: [UMC, United Microelectronics]
+    papers: United Microelectronics
+    topics: [Semiconductor manufacturing, Chips and semiconductors]
+  - name: VSMC
+    sector: Semiconductors
+    about: Joint venture of Vanguard and NXP with a new 300 mm fab in Tampines, aiming for volume production in 2027.
+    find: [VSMC, VisionPower]
+    papers: VisionPower Semiconductor
+    topics: [Semiconductor manufacturing]
+  - name: STMicroelectronics
+    sector: Semiconductors
+    about: European chipmaker with a large wafer fab campus in Ang Mo Kio.
+    find: [STMicroelectronics]
+    papers: STMicroelectronics
+    topics: [Semiconductor manufacturing, Chips and semiconductors]
+  - name: Infineon
+    sector: Semiconductors
+    about: German maker of power and automotive chips, with its Asia Pacific base, testing and development in Singapore.
+    find: [Infineon]
+    papers: Infineon Technologies Asia Pacific
+    topics: [Chips and semiconductors, Chip packaging and cooling]
+  - name: Applied Materials
+    sector: Semiconductors
+    about: Builds the machines that fabs run on, with a large equipment factory in Singapore. A natural fit for mechanical engineers.
+    find: [Applied Materials]
+    papers: Applied Materials Singapore
+    topics: [Semiconductor manufacturing, Precision and smart manufacturing]
+  - name: Siltronic
+    sector: Semiconductors
+    about: Makes the blank silicon wafers that chips start from, in Tampines.
+    find: [Siltronic]
+    papers: Siltronic
+    topics: [Semiconductor manufacturing]
+  - name: ST Engineering
+    sector: Aerospace and defence
+    about: Singapore's largest engineering group, covering aircraft maintenance, defence systems, satellites and smart cities.
+    find: [ST Engineering]
+    papers: ST Engineering
+    topics: [Aircraft engines and maintenance, Defence technology, Autonomous robotics and drones]
+  - name: Rolls-Royce
+    sector: Aerospace and defence
+    about: Assembles Trent engines and makes hollow titanium fan blades at Seletar, with research links to local universities.
+    find: [Rolls-Royce]
+    papers: Rolls-Royce Singapore
+    topics: [Aircraft engines and maintenance, Heat transfer and fluids]
+  - name: SIA Engineering
+    sector: Aerospace and defence
+    about: Maintains and overhauls aircraft at Changi for Singapore Airlines and many others.
+    find: [SIA Engineering]
+    papers: SIA Engineering
+    topics: [Aircraft engines and maintenance]
+  - name: Pratt & Whitney
+    sector: Aerospace and defence
+    about: Overhauls engines and makes engine parts in Singapore.
+    find: [Pratt & Whitney, "Pratt and Whitney", RTX]
+    papers: Pratt & Whitney
+    topics: [Aircraft engines and maintenance, Materials and structures]
+  - name: GE Aerospace
+    sector: Aerospace and defence
+    about: Runs one of its largest engine component repair operations in Singapore.
+    find: [GE Aerospace]
+    papers: GE Aerospace
+    topics: [Aircraft engines and maintenance, Precision and smart manufacturing]
+  - name: DSO National Laboratories
+    sector: Aerospace and defence
+    about: Singapore's national defence research organisation. Many roles are only open to citizens, so check first.
+    find: [DSO National]
+    papers: DSO National Laboratories
+    topics: [Defence technology, "Radar, sensing and navigation", Autonomous robotics and drones]
+  - name: Seatrium
+    sector: Marine and offshore
+    about: Builds offshore platforms, production vessels and offshore wind structures. Formed from Sembcorp Marine and Keppel's offshore arm.
+    find: [Seatrium]
+    papers: Seatrium
+    topics: [Marine and offshore, Materials and structures]
+  - name: Sembcorp Industries
+    sector: Energy
+    about: Power and renewables company with solar, wind and gas plants in Singapore, India and beyond.
+    find: [Sembcorp]
+    papers: Sembcorp Industries
+    topics: [Power grids and storage, Energy and batteries]
+  - name: Keppel
+    sector: Energy
+    about: Manages and operates infrastructure including power, data centres and cooling.
+    find: [Keppel]
+    papers: Keppel
+    topics: [Cooling and energy efficiency, Power grids and storage]
+  - name: SP Group
+    sector: Energy
+    about: Runs Singapore's electricity and gas networks, and district cooling including at Marina Bay.
+    find: [SP Group]
+    papers: SP Group Singapore
+    topics: [Power grids and storage, Cooling and energy efficiency]
+  - name: ExxonMobil
+    sector: Energy
+    about: Runs a major refinery and chemical complex on and around Jurong Island.
+    find: [ExxonMobil, Exxon]
+    papers: ExxonMobil Asia Pacific
+    topics: [Chemicals and process engineering, Hydrogen and low-carbon fuels]
+  - name: Aster
+    sector: Energy
+    about: Runs the former Shell refinery and chemical plants on Pulau Bukom and Jurong Island, taken over in 2025.
+    find: [Aster Chemicals, Bukom]
+    papers: Aster Chemicals and Energy
+    topics: [Chemicals and process engineering, Hydrogen and low-carbon fuels]
+  - name: Dyson
+    sector: Manufacturing and robotics
+    about: Has its global headquarters in Singapore, with research in motors, airflow and robotics.
+    find: [Dyson]
+    papers: Dyson Singapore
+    topics: [Precision and smart manufacturing, Heat transfer and fluids]
+  - name: Hyundai (HMGICS)
+    sector: Manufacturing and robotics
+    about: Its innovation centre in Jurong builds electric cars in robot-run cells instead of a conveyor line.
+    find: [HMGICS, Hyundai]
+    papers: Hyundai Motor Group Innovation Center Singapore
+    topics: [Precision and smart manufacturing, Self-driving vehicles]
+  - name: A*STAR
+    sector: Research
+    about: Singapore's public research agency. Its manufacturing institutes, ARTC and SIMTech, work directly with companies.
+    find: ["A*STAR"]
+    papers: "Agency for Science, Technology and Research"
+    topics: [Precision and smart manufacturing, Semiconductor manufacturing]
+  - name: PUB
+    sector: Water
+    about: The national water agency, known for recycled NEWater, desalination and the Tuas water plant.
+    find: [national water agency, NEWater]
+    papers: PUB Singapore
+    topics: [Water and agritech, Chemicals and process engineering]
+
+# Interview practice. "points" are what a strong answer covers.
+interview:
+  About you:
+    - q: Tell me about yourself.
+      points: [Keep it under 90 seconds, "Present, past, future: what you do now, what led there, why this role", Mention one result with a number]
+    - q: Describe a project that went wrong. What did you do?
+      points: [Say what was at stake in one sentence, Own your part plainly, Explain how you found the cause, End with what you do differently now]
+    - q: Why Singapore, and why this company?
+      points: [Name something specific the company does here, Link it to your skills, Show you know the industry's situation, Be honest about how long you plan to stay]
+    - q: Tell me about a disagreement in a team.
+      points: [Describe the other view fairly, Say what evidence settled it, Show the relationship survived]
+    - q: Explain your most technical project to someone outside your field.
+      points: [Start with the problem not the technology, Use one comparison from daily life, Say what changed because of your work, Stop before the detail]
+  Semiconductors:
+    - q: Walk me through how a chip is made.
+      points: [Start from a polished silicon wafer, "Repeat the loop: deposit, pattern with lithography, etch, clean", Implant to form transistors, Add metal layers and polish between them, "Test, cut and package"]
+    - q: Yield dropped from 92 to 85 percent overnight. What do you do?
+      points: [Contain it by holding affected lots, Ask what changed in the last day, Compare good and bad wafers by tool and chamber and time, Look at the defect pattern on the wafer, Confirm the cause with a controlled test before fixing, Update controls so it is caught earlier]
+    - q: How would you tell a tool problem from a process problem?
+      points: [Check whether one tool or chamber is worse than its twins, Run a monitor wafer, Compare sensor traces with a good run, Check recent maintenance and recipe changes]
+    - q: Why does wafer temperature uniformity matter in etching?
+      points: [Reaction rate depends strongly on temperature, Uneven temperature gives uneven depth and width, Mention backside helium and the electrostatic chuck, Link it to yield at the wafer edge]
+    - q: Why is cooling so hard in advanced packaging?
+      points: [Heat per area is very high, Stacked chips trap heat in the lower layers, Every interface adds thermal resistance, Materials expand differently and warp, "Options: better interface material, thinner dies, liquid cooling"]
+  Thermal and fluids:
+    - q: How would you size a heat exchanger?
+      points: [Start with the heat duty from flow and temperatures, Choose counterflow unless there is a reason not to, "Use Q = U A times the log mean temperature difference", Check pressure drop, Add a fouling allowance and say why]
+    - q: Your CFD result disagrees with the experiment. What now?
+      points: [Check units and boundary conditions first, Do a mesh independence study, Question the turbulence model, Question the measurement too, Compare a simple hand calculation]
+    - q: What is the difference between laminar and turbulent flow, and why does it matter?
+      points: [Order against mixing, Reynolds number and rough limits of about 2300 to 4000 in a pipe, Turbulence raises heat transfer and drag together, Give an example where each is wanted]
+    - q: Why can a heat pump deliver more heat than the electricity it uses?
+      points: [It moves heat and does not create it, Energy is still conserved, Performance falls as the temperature gap grows, Give a typical value of about 3 to 4]
+  Aerospace and MRO:
+    - q: How do turbine blades survive gas hotter than their melting point?
+      points: [Internal cooling passages, Film cooling through small holes, Ceramic thermal barrier coating, Single-crystal nickel alloys that resist creep]
+    - q: You find a crack during an inspection. What happens next?
+      points: [Do not release the aircraft, Record its size and location, Compare with the limits in the approved manual, Escalate if it is outside limits, Never improvise a repair, Mention safety reporting]
+    - q: Which non-destructive test would you use for a composite wing skin?
+      points: [Ultrasound for hidden delamination, Thermography for large areas, Dye penetrant only finds surface-breaking flaws, Eddy current needs a conductive material]
+    - q: What is the difference between damage tolerance and safe life?
+      points: [Safe life retires a part before cracks are expected, Damage tolerance assumes a crack exists, Inspections are timed to find it before it is critical, Give an example of each]
+  Energy and process:
+    - q: Why is the last part of decarbonising a power grid the hardest?
+      points: [Sun and wind vary, Storage for days is costly, Grids need inertia and backup, "Singapore's limits: little land and modest wind", "Options: imports, storage, hydrogen, nuclear under study"]
+    - q: A pump is noisy and losing flow. Diagnose it.
+      points: [Suspect cavitation, Compare available and required suction head, Check the inlet strainer and valves, Check fluid temperature, Then look at impeller and bearings]
+    - q: How would you cut a data centre's cooling energy in a hot, humid climate?
+      points: [Separate hot and cold air, Raise the supply temperature safely, Use liquid cooling for dense racks, Improve chillers and part-load control, Measure with power usage effectiveness]
+    - q: Lithium-ion or hydrogen for a harbour ferry?
+      points: [Start with route energy and time in port, Batteries win on efficiency for short routes, Hydrogen saves weight on longer ones, Compare safety and charging or bunkering, State what data would change your mind]
+  Robotics and automation:
+    - q: How does a PID controller work, and how would you tune one?
+      points: [Say what each term does, Raise proportional gain until it responds well, Add integral to remove steady error, Add derivative to damp, Mention integral windup and noisy derivative]
+    - q: A drone must fly without GPS. How does it know where it is?
+      points: [Inertial sensors drift with time, Correct them with cameras or LiDAR, Explain visual-inertial odometry or SLAM, Fuse with a Kalman filter, Say what happens in the dark or with no features]
+    - q: When should a factory not automate a task?
+      points: [Low volume or frequent change, Tasks needing judgement or fine touch, When the process itself is unstable, Compare the full cost and payback, Suggest a collaborative robot as a middle way]
+    - q: How would you make a robot cell safe?
+      points: [Start with a risk assessment, Remove the hazard before guarding it, Interlocks and emergency stops that fail safe, Speed and force limits if people share the space, Lockout during maintenance]
+  Quality and manufacturing:
+    - q: Your process has a Cpk of 0.9. What does that mean and what would you do?
+      points: [Some output falls outside limits, Check centring first because it is cheap to fix, Then reduce variation, 1.33 is a common target, Contain and inspect until it is fixed]
+    - q: Explain a control chart to an operator.
+      points: [It separates normal noise from a real change, Points inside the limits mean leave it alone, One point outside or a clear run means stop and check, Control limits are not the customer's limits]
+    - q: When would you 3D print a metal part, and when not?
+      points: [Good for complex shapes and low volumes and spares, Combines several parts into one, Poor for large simple parts at volume, "Watch for residual stress, porosity and surface finish", Qualification costs time]
+
+# Skills to count in job ads (needs the free Adzuna key) and in your library.
+skills:
+  Design and simulation: [SolidWorks, AutoCAD, CATIA, Siemens NX, Creo, ANSYS, Abaqus, COMSOL, MATLAB, Simulink, finite element, computational fluid dynamics]
+  Code and data: [Python, "C++", SQL, LabVIEW, machine learning, data analysis, Power BI, computer vision]
+  Automation: [PLC, SCADA, robotics, PID, digital twin, predictive maintenance]
+  Chip making: [lithography, etching, thin film, metrology, cleanroom, advanced packaging, yield]
+  Quality: [Six Sigma, statistical process control, FMEA, "GD&T", ISO 9001, lean manufacturing, root cause, design of experiments]
+  Plant and energy: [HVAC, heat transfer, energy efficiency, preventive maintenance, commissioning, pressure vessel, project management]
+
+roles: [mechanical engineer, process engineer, equipment engineer, manufacturing engineer, aerospace engineer, robotics engineer, automation engineer, energy engineer]
