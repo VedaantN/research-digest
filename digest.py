@@ -921,7 +921,7 @@ def daily_jobs(cfg):
     has_key = os.environ.get("OPENALEX_API_KEY")
     for name, job in (("Atlas", lambda: has_key and fetch_atlas(cfg)), ("Companies", lambda: fetch_companies(cfg)),
                       ("Job ads", lambda: fetch_jobs(cfg)), ("Internships", lambda: fetch_internships(cfg)), ("Deals", lambda: find_deals(cfg)),
-                      ("Paper map", lambda: draw_map(load_archive())),
+                      ("Paper map", lambda: draw_map(visible(load_archive(), cfg))),
                       ("Plain-English versions", lambda: write_simple(cfg))):
         print(f"{name}...", flush=True)
         try:
@@ -1157,7 +1157,7 @@ def write_simple(cfg):
     if not online_ai():
         print("Plain-English versions: no AI key is set, so none were written")
         return
-    archive, saved = load_archive(), read_json("simple.json")
+    archive, saved = visible(load_archive(), cfg), read_json("simple.json")
     everything = {i["link"]: i for day in archive.values() for i in day}
     first = pick_daily(archive, cfg)["items"]
     marks = [i for v in read_json("landmarks.json").values() for i in v["items"][:2]]
@@ -1293,6 +1293,12 @@ def load_archive():
     return {day: items for day, items in archive.items() if items}
 
 
+def visible(archive, cfg):
+    """The archive without the topics you stopped following."""
+    gone = set(cfg.get("hidden_topics") or [])
+    return {day: [i for i in items if i["topic"] not in gone] for day, items in archive.items()}
+
+
 FIELDS = ("title", "link", "source", "date", "topic", "basis", "summary", "why", "score", "ai",
           "authors", "key", "text", "kind", "cites", "pdf", "quality")
 
@@ -1362,6 +1368,7 @@ def update_site(items, cfg):
         today += [public(i) for i in items if i["link"] not in have]
         today.sort(key=lambda i: order.index(i["topic"]) if i["topic"] in order else len(order))
     (HERE / "archive.json").write_text(json.dumps(archive, ensure_ascii=False, indent=1), encoding="utf-8")
+    archive = visible(archive, cfg)   # already saved in full, so nothing hidden is lost
     old = {i["topic"] for day in archive.values() for i in day} - set(order)
     days = sorted(archive, reverse=True)
     marks = HERE / "landmarks.json"

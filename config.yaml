@@ -36,11 +36,17 @@ groups:
   Mechanical engineering core:
     - Heat transfer and fluids
     - Materials and structures
+    - Dynamics and vibration
+    - Mechanical design
+    - Tribology and wear
   Business and MBA:
     - Strategy and management
     - Operations and supply chain
     - Innovation and entrepreneurship
     - Marketing and consumers
+# Topics you stopped following. Their papers stay saved but are hidden from the site.
+# To bring one back, remove it here and add its phrases under "topics".
+hidden_topics: [Speech and language, Recommenders and search]
 priority_weight: 3      # picks per round, against 1 for other topics
 
 # Items are matched against these phrases. Specific beats general.
@@ -145,6 +151,30 @@ topics:
     - metamaterial
     - composite material
     - fracture mechanics
+  Dynamics and vibration:
+    - structural dynamics
+    - vibration control
+    - vibration isolation
+    - modal analysis
+    - rotor dynamics
+    - vibration analysis
+    - nonlinear vibration
+  Mechanical design:
+    - mechanical design
+    - engineering design
+    - compliant mechanism
+    - gear transmission
+    - generative design
+    - structural optimization
+    - design for manufacturing
+  Tribology and wear:
+    - tribology
+    - tribological
+    - wear resistance
+    - friction coefficient
+    - lubrication
+    - lubricant
+    - rolling bearing
   Aircraft and flight:
     - aerospace
     - aircraft
@@ -217,21 +247,11 @@ topics:
     - text-to-image
     - video generation
     - world model
-  Speech and language:
-    - speech recognition
-    - machine translation
-    - text-to-speech
-    - sentiment analysis
   Reinforcement learning and control:
     - reinforcement learning
     - model predictive control
     - sim-to-real
     - imitation learning
-  Recommenders and search:
-    - recommender system
-    - information retrieval
-    - search engine
-    - knowledge graph
   Autonomous robotics and drones:
     - drone swarm
     - UAV swarm
