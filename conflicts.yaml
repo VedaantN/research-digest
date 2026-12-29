@@ -1,0 +1,201 @@
+# The conflict map. You can edit this file on GitHub. Every line needs a source.
+#   attacks: from and to are names in "places"; weapon is missile, jet, drone, tank or ship
+#   weapons with only "at" are drawn at one spot instead of along a line
+#   words:   headlines that match every row are listed under the conflict
+written: 2026-12-29
+
+places:                        # longitude, latitude, label, side of the label
+  texas:    [-92, 36, United States, left]
+  havana:   [-82.4, 23.1, Cuba, right]
+  moscow:   [53, 57, Russia, right]
+  kyiv:     [30.5, 50.4, Ukraine, left]
+  front:    [38.5, 46.8]
+  israel:   [34.8, 31.5, Israel, bottom]
+  gaza:     [34.4, 31.4, Gaza, left]
+  bekaa:    [36.2, 34.0, Lebanon, right]
+  sanaa:    [44.2, 15.4, Yemen, bottom]
+  riyadh:   [46.7, 24.7, Saudi Arabia, left]
+  iran:     [54.0, 31.0, Iran, left]
+  hormuz:   [57.2, 25.6, Strait of Hormuz, right]
+  gulfsea:  [61.5, 20.6, US Navy, right]
+  islamabad: [72.6, 33.4, Pakistan, bottom]
+  paktika:  [68.7, 32.5, Afghanistan, left]
+  gedaref:  [35.4, 14.0, Sudan, left]
+
+conflicts:
+  - id: iran
+    name: US and Iran
+    line: Attacks on ships in the Strait of Hormuz
+    title: The US and Iran are fighting over the Strait of Hormuz
+    when: "Two tankers were hit on 28 December. The UK's shipping agency didn't say by whom."
+    countries: [IR]
+    last: 2026-12-28
+    attacks: [{from: iran, to: hormuz, weapon: drone}, {at: gulfsea, weapon: ship}]
+    words: [[Iran, Iranian, Tehran, Hormuz]]
+    began: {text: "The US and Israel began bombing Iran on 28 February 2026. A June agreement was meant to end the war, but the US brought back its naval blockade in July after ships were attacked.", source: Wikipedia, link: "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_campaign"}
+    why:
+      - who: Why, according to the US
+        text: President Trump said the war was needed to stop Iran getting a nuclear weapon and long-range missiles. US intelligence reports didn't back his claim that those missiles could soon reach America.
+        sources: [[Reuters, "https://www.odt.co.nz/news/world/us-took-last-best-chance-hit-iran-trump"], [NPR, "https://www.npr.org/2026/03/07/nx-s1-5734381/white-house-messaging-iran-us-israel-war"]]
+      - who: What Iran says
+        text: It denies seeking a nuclear weapon. It refuses talks until sanctions are lifted, the US blockade ends and the fighting stops on every front.
+        sources: [[Reuters, "https://www.yahoo.com/news/articles/iran-says-no-talks-us-102211908.html"], [The Guardian, "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks"]]
+    effects:
+      - {kind: Prices, text: "Oil costs almost 50% more than at the start of the year. Brent was near $91 a barrel on 29 December.", source: Business Recorder, date: 2026-12-29, link: "https://www.brecorder.com/news/40455779/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concerns"}
+      - {kind: Prices, text: "Workers inside Iran are living with runaway inflation.", source: Al Jazeera, date: 2026-12-27, link: "https://www.aljazeera.com/economy/2026/12/27/wartime-budget-leaves-iranian-workers-facing-runaway-inflation"}
+      - {kind: India, text: "Petrol was ₹102.12 a litre on 21 December. State fuel companies lost ₹88,153 crore on petrol and diesel from April to November.", source: Discovery Alert, date: 2026-12-25, link: "https://discoveryalert.com/news/strait-hormuz-attacks-india-fuel-costs-december-2026/"}
+      - {kind: India, text: "Close to 90% of the cooking gas India imported used to come through this strait, so supplies were squeezed in April and May.", source: Groww, date: 2026-12-27, link: "https://digest.groww.in/p/what-was-2026-all-about"}
+      - {kind: People, text: "Three Indian sailors were hurt and two went missing when the tanker Al Tarf was hit off Oman on 24 December.", source: Discovery Alert, date: 2026-12-25, link: "https://discoveryalert.com/news/strait-hormuz-attacks-india-fuel-costs-december-2026/"}
+      - {kind: Trade and travel, text: "OilPrice reports that Iran has stepped up attacks on ships in the region.", source: OilPrice, date: 2026-12-28, link: "https://oilprice.com/Energy/Energy-General/Iran-Steps-Up-Attacks-on-Ships-in-the-Middle-East.html"}
+      - {kind: Trade and travel, text: "The US says it destroyed an Iranian sea drone that it suspected of laying mines in the strait.", source: CNBC, date: 2026-12-28, link: "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html"}
+
+  - id: cuba
+    name: US and Cuba
+    line: US strikes on Havana
+    title: The US struck Cuba
+    when: Monday 28 December 2026. Both governments confirm the strikes.
+    countries: [CU]
+    last: 2026-12-28
+    attacks: [{from: texas, to: havana, weapon: jet}]
+    words: [[Cuba, Cuban, Havana]]
+    began: {text: "The US has blocked oil shipments to Cuba since January 2026 and says it wants a change of government there.", source: Council on Foreign Relations, link: "https://cfr.org/global-conflict-tracker/conflict/u-s-confrontation-with-cuba"}
+    why:
+      - who: Why, according to the US
+        text: President Trump says the strikes destroyed a site in Havana's port where Cuba built attack drones that could threaten America. France 24 reports that his stated reasons have shifted.
+        sources: [[The Jerusalem Post, "https://www.jpost.com/international/article-919554"], [France 24, "https://www.france24.com/en/americas/20261228-trump-gives-shifting-justifications-for-cuba-strikes"], [The Guardian, "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis"]]
+      - who: What Cuba says
+        text: It says it has no weapons meant for attacking the US and is no threat to anyone. It wants to avoid a wider war but says its military is ready to respond.
+        sources: [[NBC News, "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709"], [ABC News, "https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908"]]
+    effects:
+      - {kind: Prices, text: "Oil jumped briefly on Monday, then fell back as traders judged the effect on supply to be small.", source: HDFC Sky, date: 2026-12-29, link: "https://hdfcsky.com/news/brent-crude-oil-price-today-december-29-2026-brent-rises-1percent-to-91-1-on-hormuz-attacks"}
+      - {kind: Prices, text: "Traders in natural gas are nervous about the strikes.", source: MarketWatch, date: 2026-12-28, link: "https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd"}
+      - {kind: People, text: "Cuba's president says one person was injured.", source: HuffPost, date: 2026-12-28, link: "https://www.huffpost.com/entry/us-attacks-cuba_n_6b3211c3e4b08ac84095df87"}
+      - {kind: People, text: "The oil blockade had already caused repeated nationwide blackouts and disrupted food supplies.", source: Council on Foreign Relations, date: 2026-12-29, link: "https://cfr.org/global-conflict-tracker/conflict/u-s-confrontation-with-cuba"}
+      - {kind: Trade and travel, text: "American Airlines cancelled its Cuba flights until 1 January, and other airlines are flying around the island.", source: The Independent, date: 2026-12-29, link: "https://uk.news.yahoo.com/major-airlines-cancel-flights-reroute-110937264.html"}
+      - {kind: Politics, text: "Cuba cut diplomatic ties with the US.", source: Al Jazeera, date: 2026-12-28, link: "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us"}
+      - {kind: Politics, text: "Cuba asked for an emergency meeting of the UN Security Council.", source: CNA, date: 2026-12-28, link: "https://www.channelnewsasia.com/world/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-6740096"}
+      - {kind: Politics, text: "Brazil and other left-wing governments in Latin America condemned the attack.", source: The Guardian, date: 2026-12-28, link: "https://www.theguardian.com/world/2026/dec/28/brazil-leftwing-latin-america-denounce-trump-cuba-attack"}
+
+  - id: ukraine
+    name: Russia and Ukraine
+    line: Strikes both ways, before a truce
+    title: Russia and Ukraine are striking each other
+    when: Russian strikes killed eight people in Ukraine on 28 December. A New Year ceasefire is planned.
+    countries: [RU, UA]
+    last: 2026-12-28
+    attacks: [{from: moscow, to: kyiv, weapon: missile}, {from: kyiv, to: moscow, weapon: drone}, {at: front, weapon: tank}]
+    words: [[Ukraine, Ukrainian, Kyiv, Zelensky, Zelenskyy]]
+    began: {text: "Russia launched a full-scale invasion of Ukraine in February 2022. It now holds about a fifth of the country, according to President Zelenskyy.", source: The Korea Times, link: "https://www.koreatimes.co.kr/world/20261216/zelenskyy-says-he-would-step-down-if-it-meant-russia-would-end-the-war"}
+    why:
+      - who: Why, according to Russia
+        text: President Putin says Russia is freeing Donbas, which he claims is no longer Ukrainian. He wants Ukrainians to vote on giving up territory, and "security zones" elsewhere in the country.
+        sources: [[h.ua, "https://en.h.ua/2026/12/25/putin-ukraine-peace-conditions-ceasefires"], [Censor.net, "https://censor.net/en/news/4040453/russia-wants-eternal-peace-with-ukraine-putin-makes-cynical-statements-about-donbas-referendum-and"]]
+      - who: What Ukraine says
+        text: It says Russia started the war and Putin can stop it. It hits Russian refineries to cut the money and fuel behind the invasion.
+        sources: [[The Korea Times, "https://www.koreatimes.co.kr/world/20261216/zelenskyy-says-he-would-step-down-if-it-meant-russia-would-end-the-war"], [Kyiv Post, "https://www.kyivpost.com/analysis/93100"]]
+    effects:
+      - {kind: Prices, text: "Petrol in Russia rose 17.5% and diesel 16.5% between January and early December.", source: The Moscow Times, date: 2026-12-25, link: "https://www.themoscowtimes.com/2026/12/25/how-russias-wartime-economic-boom-ran-out-of-steam-in-2026-a812615"}
+      - {kind: Prices, text: "Russian refineries may run about 30% below pre-war levels well into 2027 if the strikes go on. World wheat prices have barely moved, because stocks are high.", source: Bloomberg, date: 2026-10-26, link: "https://www.bloomberg.com/graphics/2026-ukraine-russia-strikes-exports/"}
+      - {kind: People, text: "Eight people were killed in Ukraine on 28 December.", source: Al Jazeera, date: 2026-12-28, link: "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"}
+      - {kind: People, text: "The strikes cut power in Kyiv.", source: France 24, date: 2026-12-28, link: "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire"}
+      - {kind: Trade and travel, text: "Exports of wheat, vegetable oil and steel from Odesa are paralysed, and Ukraine's economy is expected to shrink slightly.", source: Al Jazeera, date: 2026-12-28, link: "https://www.aljazeera.com/news/2026/12/28/no-joy-russia-steps-up-attacks-on-ukrainians-economy"}
+      - {kind: Politics, text: "A Russian missile entered Finland, a NATO member. Putin blamed a fault and accepted responsibility.", source: France 24, date: 2026-12-28, link: "https://www.france24.com/en/europe/20261228-putin-blames-technical-malfunction-russian-missile-finland-airspace-president-says"}
+
+  - id: israel
+    name: Israel, Lebanon and Gaza
+    line: Air strikes despite ceasefires
+    title: Israel is striking Lebanon and Gaza
+    when: Israel hit eastern Lebanon on 27 December, a day after killing Hezbollah's military commander.
+    countries: [LB, PS]
+    last: 2026-12-27
+    attacks: [{from: israel, to: bekaa, weapon: jet}, {at: gaza, weapon: ring}]
+    words: [[Lebanon, Lebanese, Hezbollah, Gaza, Hamas, Beirut]]
+    began: {text: "A Gaza ceasefire began in October 2025. Israeli strikes have continued, and more have followed since a new Israeli government took office on 10 December.", source: France 24, link: "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"}
+    why:
+      - who: Why, according to Israel
+        text: It says it is removing immediate threats and stopping its enemies from rebuilding. It accuses Hamas of breaking the Gaza agreement.
+        sources: [[Arab News, "https://www.arabnews.com/middle-east/israel-launches-wave-of-strikes-on-eastern-lebanon-after-killing-hezbollah-military-commander-3017973"], [Reuters, "https://www.usnews.com/news/world/articles/2026-12-26/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say"]]
+      - who: What Lebanon and Hamas say
+        text: Lebanon's president calls the strikes a violation of its sovereignty and of earlier agreements. Hamas rejects demands to disarm and says Israel is the one breaking the truce.
+        sources: [[SBS News, "https://www.sbs.com.au/news/article/israeli-strikes-in-lebanon-escalate-hezbollah-warns-of-retaliation/duue56m1h"], [World Today News, "https://www.world-today-news.com/israeli-strikes-kill-four-gaza-ceasefire-holds-hamas-rejects/"]]
+    effects:
+      - {kind: Prices, text: "Prices in Lebanon rose 82% from August 2023 to September 2026, partly because of dearer oil.", source: Devdiscourse on a World Bank report, date: 2026-12-23, link: "https://www.devdiscourse.com/article/business/4024858-rising-prices-and-regional-conflict-push-lebanons-economy-deeper-into-crisis"}
+      - {kind: Prices, text: "Prices in Gaza are about three times their pre-war level, and 59% of homes couldn't afford basic food.", source: Al-Quds, date: 2026-12-29, link: "https://alquds.com/en/posts/533568-gaza-2026-a-besieged-economy-suffering-from-unprecedented-collapse-and-paralysis"}
+      - {kind: People, text: "At least 78 Palestinians have been killed since 10 December, by AFP's count of Gaza health ministry figures.", source: France 24, date: 2026-12-26, link: "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"}
+      - {kind: People, text: "More than 300,000 people in Lebanon still can't go home.", source: Tahrir Institute, date: 2026-12-23, link: "https://timep.org/2026/12/23/beyond-security-first-reconstruction-considerations-for-a-lebanon-still-at-war/"}
+      - {kind: Trade and travel, text: "Rebuilding Lebanon will cost over $11 billion, which its government says it doesn't have.", source: Arab News, date: 2026-12-02, link: "https://www.arabnews.com/middle-east/lebanons-reconstruction-costs-top-11bn-finance-minister-3014946"}
+      - {kind: Politics, text: "Hezbollah warned that killing its commander would have dangerous consequences.", source: CNA, date: 2026-12-27, link: "https://www.channelnewsasia.com/world/hezbollah-warn-commander-killing-dangerous-consequences-6738466"}
+
+  - id: yemen
+    name: Houthis and Saudi Arabia
+    line: Missiles on Riyadh, strikes in Yemen
+    title: Yemen's Houthis and Saudi Arabia are at war again
+    when: Debris from a Houthi missile killed two women in Riyadh on 26 December.
+    countries: [YE, SA]
+    last: 2026-12-27
+    attacks: [{from: sanaa, to: riyadh, weapon: missile}, {from: riyadh, to: sanaa, weapon: jet}]
+    words: [[Houthi, Yemen, Yemeni, Riyadh]]
+    began: {text: "Saudi Arabia entered Yemen's civil war in 2015, after the Houthis drove out the recognised government. A truce had held for four years before this year's fighting.", source: The Irish Times, link: "https://www.irishtimes.com/world/middle-east/2026/11/30/how-saudi-arabias-dreams-came-under-attack/"}
+    why:
+      - who: Why, according to the Houthis
+        text: They say they are answering Saudi strikes on Yemeni islands. Analysts say they also want to raise the cost of the war until Saudi Arabia accepts their demands.
+        sources: [[Al Jazeera, "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition"], [Critical Threats, "https://www.criticalthreats.org/analysis/iran-update-december-5-2026"]]
+      - who: What Saudi Arabia says
+        text: Its coalition calls its strikes a decisive military response to Houthi attacks on the kingdom.
+        sources: [[Al Jazeera, "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition"]]
+    effects:
+      - {kind: Prices, text: "Insuring a ship through the Red Sea went from 0.1% to as much as 1% of its value, or roughly $1 million more for a round trip.", source: Africa Center, date: 2026-11-03, link: "https://africacenter.org/spotlight/2026-houthi-red-sea-threats/"}
+      - {kind: Prices, text: "Fuel arriving at Yemen's Red Sea ports has fallen about 70% in two years, and freight there costs more.", source: The Defense Post, date: 2026-12-27, link: "https://thedefensepost.com/2026/12/27/yemens-red-sea-fuel-imports-fell-70-percent-amid-houthi-shipping-war-study-says/"}
+      - {kind: People, text: "Two women were killed in Riyadh by debris from a missile that had been shot down.", source: BBC, date: 2026-12-27, link: "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o"}
+      - {kind: People, text: "The Houthis say a strike on Taiz killed 18. Yemen's government denies it was to blame.", source: CNA, date: 2026-12-27, link: "https://www.channelnewsasia.com/world/houthi-kill-strike-yemen-taiz-6738556"}
+      - {kind: Trade and travel, text: "Two power sites in the Saudi region of Jazan were hit, which caused short outages.", source: The National, date: 2026-12-20, link: "https://www.thenationalnews.com/business/energy/2026/12/20/why-have-the-houthis-turned-their-weapons-towards-saudi-power-plants/"}
+      - {kind: Trade and travel, text: "A Saudi pipeline that carries oil around the Strait of Hormuz was attacked in September.", source: Africa Center, date: 2026-11-03, link: "https://africacenter.org/spotlight/2026-houthi-red-sea-threats/"}
+
+  - id: pakistan
+    name: Pakistan and Afghanistan
+    line: Air strikes in Paktika
+    title: Pakistan struck Afghanistan
+    when: Wednesday 23 December 2026, in Paktika province.
+    countries: [AF, PK]
+    last: 2026-12-23
+    attacks: [{from: islamabad, to: paktika, weapon: jet}]
+    words: [[Afghanistan, Afghan, Taliban, Paktika, Kabul], [Pakistan, Pakistani, Islamabad]]
+    began: {text: "The two countries clashed along their border in October 2025. Pakistan declared open war in February 2026 after Taliban attacks that followed its own air strikes.", source: International Crisis Group, link: "https://www.crisisgroup.org/sco/global/our-radar"}
+    why:
+      - who: Why, according to Pakistan
+        text: It says it hit hideouts of the Pakistani Taliban and killed 19 fighters. It accuses Afghanistan of sheltering militants who attack Pakistan.
+        sources: [[The Defense Post, "https://thedefensepost.com/2026/12/24/pakistan-militant-hideouts-paktika/"], [AFP, "https://thesun.my/news/deadly-pakistani-air-strikes-hit-eastern-afghanistan/"]]
+      - who: What Afghanistan says
+        text: The Taliban government says 12 civilians were killed, most of the victims being women and children. It denies sheltering militants.
+        sources: [[Amu TV, "https://amu.tv/259423/"], [Kandahar.net, "https://kandahar.net/economy/trade/"]]
+    effects:
+      - {kind: Prices, text: "Afghan growers were getting 50% to 70% less for grapes and pomegranates, with their main market shut.", source: Kandahar.net, date: 2026-12-22, link: "https://kandahar.net/economy/trade/"}
+      - {kind: Prices, text: "Fruit and vegetables jumped in price in Pakistan after the border first closed.", source: All India Radio, date: 2025-11-24, link: "https://www.newsonair.gov.in/tag/afghanistan"}
+      - {kind: People, text: "The UN confirmed at least eight civilians killed and 19 injured, children among them.", source: KabulNow, date: 2026-12-24, link: "https://kabulnow.com/2026/12/unama-confirms-eight-civilian-deaths-in-paktika-airstrike-as-international-and-former-afghan-officials-condemn-attack/"}
+      - {kind: Trade and travel, text: "The border has been closed to trade since October 2025. Pakistan lost $1.3 billion of exports in the first year.", source: The Express Tribune, date: 2026-12-12, link: "https://tribune.com.pk/story/2645195/pak-wont-reopen-afghan-border-despite-13b-trade-hit"}
+      - {kind: Trade and travel, text: "Several factories in Balochistan have shut.", source: ANI, date: 2026-12-23, link: "https://www.aninews.in/news/world/asia/pakistan-hit-by-usd-15-billion-trade-loss-from-afghan-border-closure16020261223063037/"}
+
+  - id: sudan
+    name: Sudan
+    line: The army against the RSF
+    title: Sudan's war has reached the Ethiopian border
+    when: The army and the paramilitary Rapid Support Forces (RSF) fought near Gallabat on 25 December.
+    countries: [SD]
+    last: 2026-12-27
+    attacks: [{at: gedaref, weapon: tank}]
+    words: [[Sudan, Sudanese, RSF, Gedaref]]
+    skip: [South Sudan, South Sudanese]
+    began: {text: "The army and the RSF have fought for control of Sudan since April 2023. More than 200,000 people have been killed, by one estimate.", source: Al Jazeera, link: "https://www.aljazeera.com/news/2026/12/26/declaration-of-war-whats-happening-along-the-sudan-ethiopia-border"}
+    why:
+      - who: What the army says
+        text: It says RSF fighters crossed from Ethiopia to attack it, and accuses Ethiopia of helping them.
+        sources: [[Sudan Tribune, "https://sudantribune.com/article/322720"], [Al Jazeera, "https://www.aljazeera.com/news/2026/12/29/why-has-sudans-army-accused-ethiopia-of-supporting-rebel-rsf"]]
+      - who: What the RSF and Ethiopia say
+        text: The RSF says it captured Gallabat and is advancing. Ethiopia denies any part in the attack and wants a ceasefire.
+        sources: [[Dawan Africa, "https://www.dawan.africa/news/ethiopia-denies-links-to-rsf-attacks-in-eastern-sudan"]]
+    effects:
+      - {kind: Prices, text: "Basic food is out of reach for many people in Omdurman. The Sudanese pound has lost value, so imports cost more.", source: Matrix News, date: 2026-12-03, link: "https://web.matrixnews.in/news/qohkrwuy5lcwq/war-and-global-supply-shocks-push-sudan-food-prices-beyond-reach"}
+      - {kind: People, text: "Nearly 20 million people are going hungry, more than 40% of the population.", source: AP, date: 2026-12-16, link: "https://www.arabnews.com/middle-east/sudanese-mothers-despair-as-hungry-children-die-in-a-country-upended-by-war-and-drought-3016673"}
+      - {kind: People, text: "More than 11.5 million people had been forced from their homes by 21 December.", source: Al Jazeera, date: 2026-12-28, link: "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027"}
+      - {kind: Trade and travel, text: "Sudan shut the Gallabat crossing to Ethiopia with no reopening date.", source: Sudan Tribune, date: 2026-12-25, link: "https://sudantribune.com/article/322720"}
+      - {kind: Politics, text: "Sudan declared Ethiopia an aggressor state.", source: Al Jazeera, date: 2026-12-27, link: "https://www.aljazeera.com/video/newsfeed/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-attacks"}

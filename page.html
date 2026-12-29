@@ -186,6 +186,20 @@ textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11p
 .marks li a:hover { color:var(--signal); }
 .marks li span { grid-column:1; color:var(--soft); font-size:14px; }
 .marks li b { grid-row:1; grid-column:2; font:600 18px var(--tech); color:var(--c); font-variant-numeric:tabular-nums; }
+/* conflict map */
+.arms button { display:inline-flex; align-items:center; gap:9px; } .arm { flex:none; width:26px; height:19px; } .arms { margin-bottom:14px; }
+.battle { position:relative; border:1px solid var(--line); } .battle svg { display:block; width:100%; height:auto; } .fight { cursor:pointer; } .place { font-family:var(--tech); font-weight:600; fill:var(--ink); stroke:#000; paint-order:stroke; pointer-events:none; }
+.near { position:absolute; left:12px; bottom:12px; background:#000; border:1px solid var(--soft); } .near b { position:absolute; left:12px; top:8px; font:600 14px var(--tech); text-shadow:0 0 4px #000,0 0 4px #000; }
+.war-low { display:grid; grid-template-columns:292px minmax(0,1fr); gap:32px; margin-top:24px; align-items:start; }
+.wars button { display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; align-items:center; width:100%; min-height:64px; padding:10px 10px 10px 8px; text-align:left; background:none; border:0; border-left:4px solid transparent; border-bottom:1px solid var(--line); } .wars .arm { width:34px; height:25px; } .wars b { display:block; font:600 16px/1.25 var(--tech); } .wars small { display:block; font-size:14px; line-height:1.35; color:var(--soft); } @media (hover:hover) { .wars button:hover b { color:var(--signal); } } .wars button[aria-pressed=true] { background:var(--raise); border-left-color:#ff7d70; }
+.war { min-width:0; padding:24px 28px 26px; background:var(--raise); border-left:4px solid #ff7d70; } .war h2 { font:600 28px/1.2 var(--tech); margin:0; text-wrap:balance; } .war .meta { margin:6px 0 0; } .war h3 { font:600 18px/1.3 var(--tech); margin:0 0 6px; } .war p { max-width:66ch; }
+.war-tabs { display:flex; gap:24px; margin:18px 0 20px; border-bottom:1px solid var(--line); } .war-tabs button { min-height:46px; padding:0; background:none; border:0; border-bottom:2px solid transparent; color:var(--soft); font:600 17px var(--tech); } .war-tabs button[aria-selected=true] { color:var(--ink); border-color:var(--signal); }
+.sides { display:grid; grid-template-columns:1fr 1fr; gap:28px; } .sides p, .began p { margin:0; } .war .from { margin-top:8px; font-size:14px; } .began { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+.effects + .effects { margin-top:24px; } .effects ul { list-style:none; margin:0; padding:0; } .effects li { display:grid; grid-template-columns:minmax(0,1fr) 170px; gap:4px 24px; padding:10px 0; border-top:1px solid var(--line); } .effects .by { font-size:14px; line-height:1.45; color:var(--soft); text-align:right; overflow-wrap:anywhere; } .effects .by span { display:block; }
+.war .gap { margin-top:26px; } .links { margin:0; padding-left:18px; columns:2; column-gap:28px; } .links li { margin:0 0 7px; break-inside:avoid; }
+.watch { margin-top:44px; } .prices-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:28px; margin:16px 0 10px; } .price h3 { font:600 16px var(--tech); margin:0; } .price b { display:block; font:600 28px/1.2 var(--tech); margin-top:4px; } .price span { font-size:14px; color:var(--soft); } .price svg { display:block; width:100%; height:auto; margin:10px 0 0; } .price .hint { margin:6px 0 0; font-size:14px; }
+@media (max-width:900px) { .battle { margin:0 -18px; border-width:1px 0; } .war-low { display:block; margin:0; } .wars { display:flex; overflow-x:auto; margin:0 -18px; padding:0 18px; scrollbar-width:none; border-bottom:1px solid var(--line); } .wars button { flex:none; display:flex; width:auto; min-height:52px; padding:8px 14px 8px 10px; border-left:0; border-bottom:3px solid transparent; } .wars small { display:none; } .wars .arm { width:28px; height:20px; } .wars b { white-space:nowrap; } .wars button[aria-pressed=true] { border-bottom-color:#ff7d70; }
+  .war { margin:0 -18px; padding:20px 18px 24px; border-left:0; } .war h2 { font-size:24px; } .sides, .effects li { grid-template-columns:minmax(0,1fr); } .sides { gap:22px; } .effects .by { text-align:left; } .effects .by span { display:inline; } .effects .by span::before { content:", "; } .links { columns:1; } .prices-row { grid-template-columns:1fr 1fr; gap:24px 18px; } }
 .deal { display:grid; grid-template-columns:150px minmax(0,1fr); gap:4px 24px; padding:16px 0; border-bottom:1px solid var(--line); } .deal > b { font:600 19px/1.3 var(--tech); color:var(--signal); overflow-wrap:anywhere; } .deal > b.none { font-size:14px; font-weight:500; color:var(--soft); padding-top:3px; } .deal h3 { font:600 17px/1.35 var(--text); margin:0; overflow-wrap:anywhere; } .deal h3 a { color:var(--ink); text-decoration:none; } .deal h3 a:hover { color:var(--signal); }
 .case { margin:20px 0 10px; padding:22px 24px; background:var(--raise); border-left:4px solid var(--signal); } .case h3 { font:600 22px/1.3 var(--tech); margin:6px 0 0; } .case h3 a { color:var(--ink); } .role { margin:16px 0 0; max-width:68ch; } .role b { display:block; font:600 15px var(--tech); color:var(--signal); }
 .breakdown { margin:0; } .breakdown div { display:grid; grid-template-columns:200px minmax(0,1fr); gap:2px 24px; padding:13px 0; border-bottom:1px solid var(--line); } .breakdown dt { font:600 16px var(--tech); } .breakdown dd { margin:0; max-width:64ch; } #companies-page .head { margin-top:34px; } .sub-title { font:600 17px var(--tech); margin:24px 0 0; }
@@ -374,7 +388,7 @@ textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11p
     </div></div>
   </main>
 
-  <main id="world-tab"><div id="world-page">
+  <main id="world-tab"><nav class="sub-nav" aria-label="World pages"><a href="#world">News</a><a href="#conflicts">Conflict map</a></nav><div id="conflicts-page"></div><div id="world-page">
     <h2 class="page-title">World</h2>
     <p class="lede">Reports of the same event are grouped, so you can compare how outlets cover it.</p>
     <div class="regions" id="world-tabs" role="group" aria-label="Regions"></div>
@@ -1760,7 +1774,7 @@ function weekPage() {
 /* ---------- phone menu ---------- */
 function morePage() {
   const page = $("more-page"), list = el("div", "menu"); page.replaceChildren(heading("More"));
-  for (const [hash, name, about] of [["trends", "Explore", "Trends, world map, time machine and paper map"], ["internships", "Careers", "Internships, companies, NTU researchers, skills and interviews"], ["money", "Money", "Prices, financial and business news"], ["world", "World", "Geopolitics and news by region"], ["deals", "Deals", "Takeovers, funding and new plants in your industries"], ["case", "Case of the week", "Practise on a real company decision"], ["week", "This week", "Your week in one page"], ["ask", "Ask your library", "Answers from your own papers"]]) { const a = el("a"); a.href = "#" + hash; a.append(el("b", "", name), el("span", "", about)); list.append(a); }
+  for (const [hash, name, about] of [["trends", "Explore", "Trends, world map, time machine and paper map"], ["internships", "Careers", "Internships, companies, NTU researchers, skills and interviews"], ["money", "Money", "Prices, financial and business news"], ["world", "World", "Geopolitics and news by region"], ["conflicts", "Conflict map", "Who is attacking whom, why, and what it has caused"], ["deals", "Deals", "Takeovers, funding and new plants in your industries"], ["case", "Case of the week", "Practise on a real company decision"], ["week", "This week", "Your week in one page"], ["ask", "Ask your library", "Answers from your own papers"]]) { const a = el("a"); a.href = "#" + hash; a.append(el("b", "", name), el("span", "", about)); list.append(a); }
   page.append(list, el("p", "hint", "To put this site on your home screen, open your browser's menu and choose Add to Home screen or Install app. It then opens without a connection too."));
 }
 
@@ -1831,13 +1845,133 @@ function breakdown(c) {
   box.append(el("h2", "section", "How the business works"), dl); if (deals.length) box.append(el("h3", "sub-title", "Recent deals"), ...deals.map(d => story({ ...d, also: [] }, { brief: true, tags: [d.kind, d.amount].filter(Boolean) }))); box.append(p); return box;
 }
 
+/* ---------- world: conflict map ---------- */
+const WEAPONS = {   /* drawn pointing right, about 48 wide */
+  missile: "M24 0C20-3.500 15-4.500 9-4.500H-10L-18-12H-23L-19-4.500V4.500L-23 12H-18L-10 4.500H9C15 4.500 20 3.500 24 0Z",
+  jet: "M23 0C17-2.500 11-3 7-3L-6-17H-11L-5-3H-13L-18-9H-22L-19 0-22 9H-18L-13 3H-5L-11 17H-6L7 3C11 3 17 2.500 23 0Z",
+  drone: "M19 0C15-3 10-3 7-3L-12-17V-10L-6-2.500H-14V2.500H-6L-12 10V17L7 3C10 3 15 3 19 0Z",
+  tank: "M-10-10H4L7-7H23V-4H8L9-1H-13ZM-20 0H17L21 5 16 12H-16L-22 6Z",
+  ship: "M-24 2H-12V-6H-7V-14H-3V-6H4V-2H12L14-6H20V-4H15L16 2H24L18 11H-19Z" };
+const ARMS = [["missile", "Missiles"], ["jet", "Air strikes"], ["drone", "Drones"], ["tank", "Ground"], ["ship", "Navy"]], CORAL = "#ff7d70", YELLOW = "#ffd84d";
+const EFFECTS = ["Prices", "India", "People", "Trade and travel", "Politics"];
+let war = load("war", ""), warTab = load("war-tab", "Why"), arm = "", closeReady = null, warMoved = "";
+const still = matchMedia("(prefers-reduced-motion:reduce)");
+const weapon = (kind, size, fill) => svg("path", { d: WEAPONS[kind], transform: `scale(${size / 48})`, fill, stroke: "#000", "stroke-width": 2.5 * 48 / size, "paint-order": "stroke" });
+const badge = (kind, fill) => { const s = svg("svg", { viewBox: "-25 -18 50 36", class: "arm", "aria-hidden": "true" }); s.append(svg("path", { d: WEAPONS[kind] || WEAPONS.jet, fill })); return s; };
+/* Longitude and latitude to a place on the page's world map (Natural Earth projection). */
+function spot([lon, lat]) {
+  const [k, x, y] = CLOSE.proj, l = lon * Math.PI / 180, p = lat * Math.PI / 180, a = p * p, b = a * a;
+  return [x + k * l * (.8707 - .131979 * a + b * (-.013791 + b * (.003971 * a - .001529 * b))), y - k * p * (1.007226 + a * (.015085 + b * (-.044475 + .028874 * a - .005916 * b)))];
+}
+const nearby = ([x, y]) => { const b = CLOSE.box; return x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]; };
+const quiet = c => Date.now() - new Date(c.last + "T12:00") > 21 * 864e5;
+const main = c => (c.attacks.find(a => a.from) || c.attacks[0]).weapon;
+const kinds = c => c.attacks.map(a => a.weapon);
+/* view: the part of the map to show. scale: map units for one pixel on screen. */
+function battle(view, px, list, places, close) {
+  const u = view[2] / px, s = svg("svg", { viewBox: view.join(" "), role: "img", "aria-label": "Map of attacks. The buttons beside it list the same conflicts." }), hit = new Set(list.filter(c => !quiet(c)).flatMap(c => c.countries)), chosen = list.find(c => c.id === war);
+  const land = (cc, d) => svg("path", { d, fill: chosen?.countries.includes(cc) ? "#7d3029" : hit.has(cc) ? "#4a201d" : "#1a202c", stroke: "#000", "stroke-width": .8 * u });
+  s.append(...(close ? CLOSE.shapes.map(([cc, d]) => land(cc, d)) : [svg("path", { d: WORLD.extra || "", fill: "#1a202c" }), ...Object.entries(WORLD.shapes).map(([cc, d]) => land(cc, d))]));
+  const at = n => spot(places[n]), inside = ([x, y]) => x > view[0] && x < view[0] + view[2] && y > view[1] && y < view[1] + view[3], names = new Map(), marks = new Set(list.flatMap(c => c.attacks.filter(a => WEAPONS[a.weapon] && a.at).map(a => a.at)));
+  const boxed = c => c.attacks.every(a => [a.at || a.from, a.at || a.to].every(n => nearby(at(n))));
+  if (!close && view[2] > 500) { const [x, y, w, h] = CLOSE.box; s.append(svg("rect", { x, y, width: w, height: h, fill: "none", stroke: "#a6afc2", "stroke-width": u })); }
+  for (const c of [...list].sort((a, b) => (a.id === war) - (b.id === war))) {
+    if (!close && boxed(c)) continue;
+    const on = c.id === war, tone = on ? "#fff" : quiet(c) ? "#7c869b" : CORAL, g = svg("g", { class: "fight" }); g.onclick = () => chooseWar(c.id);
+    g.onpointermove = e => showTip(e, c.name, c.line); g.onpointerleave = hideTip;
+    for (const a of c.attacks.filter(a => !arm || a.weapon === arm || a.weapon === "ring")) {
+      if (a.at) {
+        const p = at(a.at); if (!inside(p)) continue; names.set(a.at, on || names.get(a.at));
+        if (a.weapon === "ring") { g.append(svg("circle", { cx: p[0], cy: p[1], r: 4 * u, fill: tone }), svg("circle", { cx: p[0], cy: p[1], r: 9 * u, fill: "none", stroke: tone, "stroke-width": 1.5 * u })); continue; }
+        const m = svg("g", { transform: `translate(${p})` }); m.append(weapon(a.weapon, 34 * u, on ? "#fff" : quiet(c) ? tone : a.weapon === "tank" ? YELLOW : CORAL)); g.append(m); continue;
+      }
+      const p = at(a.from), q = at(a.to); if (!inside(p) && !inside(q)) continue;
+      names.set(a.from, on || names.get(a.from)); names.set(a.to, on || names.get(a.to));
+      const dx = q[0] - p[0], dy = q[1] - p[1], far = Math.hypot(dx, dy) / u, bend = far < 60 ? .55 : .34, cx = (p[0] + q[0]) / 2 - dy * bend, cy = (p[1] + q[1]) / 2 + dx * bend, d = `M${p}Q${cx} ${cy} ${q}`;
+      g.append(svg("path", { d, fill: "none", stroke: "transparent", "stroke-width": 22 * u }), svg("path", { d, fill: "none", stroke: tone, "stroke-width": (on ? 3 : 2) * u, "stroke-linecap": "round" }), svg("circle", { cx: p[0], cy: p[1], r: 3 * u, fill: tone }), svg("circle", { cx: q[0], cy: q[1], r: 5 * u, fill: tone }), svg("circle", { cx: q[0], cy: q[1], r: 10 * u, fill: "none", stroke: tone, "stroke-width": 1.5 * u }));
+      const fly = svg("g"), place = t => { const x = (1 - t) ** 2 * p[0] + 2 * t * (1 - t) * cx + t * t * q[0], y = (1 - t) ** 2 * p[1] + 2 * t * (1 - t) * cy + t * t * q[1], tx = (1 - t) * (cx - p[0]) + t * (q[0] - cx), ty = (1 - t) * (cy - p[1]) + t * (q[1] - cy); fly.setAttribute("transform", `translate(${x} ${y}) rotate(${Math.atan2(ty, tx) * 180 / Math.PI})`); };
+      fly.append(weapon(a.weapon, Math.min(36, Math.max(20, far * .5)) * u, tone)); place(.48); g.append(fly);
+      /* The attack you choose flies once from start to target, then rests. */
+      if (on && warMoved === c.id && !still.matches) { const began = performance.now(), step = now => { const t = Math.min(1, (now - began) / 1500); place(t < 1 ? .05 + .85 * t : .48); if (t < 1 && fly.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+    }
+    s.append(g);
+  }
+  for (const [n, on] of names) {
+    const [, , name, side] = places[n]; if (!name) continue;
+    const [x, y] = at(n), gap = (marks.has(n) ? 21 : 15) * u, t = svg("text", { x: x + (side === "left" ? -gap : side === "right" ? gap : 0), y: y + (side === "top" ? -gap : side === "bottom" ? 25 * u : 5 * u), "text-anchor": side === "left" ? "end" : side === "right" ? "start" : "middle", class: "place", "font-size": (on ? 15 : 13) * u, "stroke-width": 4 * u }, name);
+    s.append(t);
+  }
+  return s;
+}
+function chooseWar(id) { war = id; warMoved = id; store("war", id); hideTip(); conflictsPage(); }
+const cited = list => { const p = el("p", "hint from"); p.append(list.length > 1 ? "Sources: " : "Source: "); list.forEach(([n, l], i) => p.append(i ? ", " : "", anchor(n, l))); return p; };
+function why(c) {
+  const two = el("div", "sides"); two.append(...c.why.map(w => { const d = el("div"); d.append(el("h3", "", w.who), el("p", "", w.text), cited(w.sources)); return d; }));
+  const b = el("div", "began"); b.append(el("h3", "", "How it began"), el("p", "", c.began.text), cited([[c.began.source, c.began.link]])); return [two, b];
+}
+const effect = e => { const li = el("li"), by = el("span", "by"); by.append(anchor(e.source, e.link), el("span", "", new Date(e.date + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))); li.append(el("span", "", e.text), by); return li; };
+function consequences(c) {
+  const out = EFFECTS.map(k => [k, c.effects.filter(e => e.kind === k)]).filter(r => r[1].length).map(([k, list]) => { const s = el("section", "effects"), ul = el("ul"); ul.append(...list.map(effect)); s.append(el("h3", "", k === "India" ? "What it means for India" : k), ul); return s; });
+  if (c.fresh?.length) { const s = el("section", "effects"), ul = el("ul"); ul.append(...c.fresh.map(effect)); s.append(el("h3", "", "New from the headlines"), ul, el("p", "hint", "Written by AI from the linked story's headline and summary. Open the story before relying on it.")); out.unshift(s); }
+  return out;
+}
+function sources(c) {
+  const seen = new Map(); for (const [n, l] of [...c.why.flatMap(w => w.sources), [c.began.source, c.began.link], ...c.effects.map(e => [e.source, e.link])]) seen.set(l, n);
+  const names = [...seen.values()], count = {}, ul = el("ul", "links"); ul.append(...[...seen].map(([l, n]) => { const li = el("li"); count[n] = (count[n] || 0) + 1; li.append(anchor(names.filter(x => x === n).length > 1 ? `${n}, story ${count[n]}` : n, l)); return li; }));
+  const news = c.news.length ? c.news.map(i => story(i, { brief: true })) : [el("p", "empty", "No headlines about this in the last two weeks.")];
+  return [el("h3", "", "Latest headlines"), ...news, el("h3", "gap", "Behind the reasons and consequences"), ul];
+}
+/* How a price has moved over the last year, with the start of the Iran war marked. */
+function priceLine(p) {
+  const box = el("div", "price"), W = 300, H = 84, vals = p.points.map(x => x[1]), lo = Math.min(...vals), hi = Math.max(...vals), x = n => 4 + n * (W - 8) / (vals.length - 1), y = v => H - 6 - (v - lo) / (hi - lo || 1) * (H - 14), date = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${p.name}: from ${vals[0]} to ${vals.at(-1)} over the last year` }), began = p.points.findIndex(q => q[0] >= "2026-02-28");
+  if (began > 0) s.append(svg("path", { d: `M${x(began)} 0V${H}`, stroke: "#a6afc2", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+  s.append(svg("path", { d: "M" + vals.map((v, n) => `${x(n).toFixed(1)} ${y(v).toFixed(1)}`).join("L"), fill: "none", stroke: "#62dcff", "stroke-width": 2, "stroke-linejoin": "round" }), svg("circle", { cx: x(vals.length - 1), cy: y(vals.at(-1)), r: 4, fill: "#62dcff" }));
+  s.onpointermove = e => { const r = s.getBoundingClientRect(), n = Math.max(0, Math.min(vals.length - 1, Math.round((e.clientX - r.left) / r.width * (vals.length - 1)))); showTip(e, `${p.sign}${vals[n].toLocaleString("en")}`, date(p.points[n][0])); }; s.onpointerleave = hideTip;
+  const change = Math.round((vals.at(-1) / vals[0] - 1) * 100), b = el("b", "", `${p.sign}${vals.at(-1).toLocaleString("en")}`), k = el("span", "", change ? `${change > 0 ? "Up" : "Down"} ${Math.abs(change)}% in a year` : "Level over a year");
+  box.append(el("h3", "", p.name), b, k, s, el("p", "hint", `${p.unit}, ${date(p.points.at(-1)[0])}`)); return box;
+}
+function conflictsPage() {
+  const page = $("conflicts-page"); if (!extra) return page.replaceChildren(waiting());
+  const data = extra.conflicts; if (!data?.conflicts?.length) return page.replaceChildren(empty("The conflict map arrives with the next site update."));
+  if (!window.WORLD || !window.CLOSE) { page.replaceChildren(waiting()); closeReady ??= Promise.all([window.WORLD || bring("map"), bring("close")]); return closeReady.then(() => { if (location.hash === "#conflicts") conflictsPage(); }, () => { closeReady = null; page.replaceChildren(empty("The map didn't load. Check your connection and refresh.")); }); }
+  const all = data.conflicts, list = all.filter(c => !arm || kinds(c).includes(arm)); if (!list.some(c => c.id === war)) war = list[0].id;
+  const c = list.find(c => c.id === war), held = document.activeElement?.dataset?.keep, keep = (n, k) => { n.dataset.keep = k; return n; }, slid = page.querySelector(".wars")?.scrollLeft || 0;
+  const chips = el("div", "regions arms"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Type of attack");
+  for (const [k, name] of [["", "All"], ...ARMS.filter(a => all.some(c => kinds(c).includes(a[0])))]) { const b = keep(button(name, "", () => { arm = k; warMoved = ""; conflictsPage(); }), "arm" + k); if (k) b.prepend(badge(k, k === "tank" ? YELLOW : CORAL)); b.setAttribute("aria-pressed", arm === k); chips.append(b); }
+  const field = el("div", "battle"), wars = el("div", "wars"); wars.setAttribute("role", "group"); wars.setAttribute("aria-label", "Conflicts");
+  for (const w of list) { const b = keep(button("", "", () => chooseWar(w.id)), "war" + w.id), t = el("span"), on = w.id === war; b.setAttribute("aria-pressed", on); t.append(el("b", "", w.name), el("small", "", quiet(w) ? "No new attacks in our news for three weeks" : w.line)); b.append(badge(arm || main(w), on ? "#fff" : quiet(w) ? "#7c869b" : main(w) === "tank" ? YELLOW : CORAL), t); wars.append(b); }
+  const card = el("section", "war"), bar = el("div", "war-tabs"), panel = el("div", "war-panel"), names = ["Why", "Consequences", "Sources"]; if (!names.includes(warTab)) warTab = "Why";
+  bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", c.name); panel.setAttribute("role", "tabpanel"); panel.id = "war-panel";
+  names.forEach((n, i) => { const b = keep(button(n, "", () => { warTab = n; warMoved = ""; store("war-tab", n); conflictsPage(); }), "tab" + n); b.id = "war-tab-" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", n === warTab); b.setAttribute("aria-controls", "war-panel"); b.tabIndex = n === warTab ? 0 : -1; if (n === warTab) panel.setAttribute("aria-labelledby", b.id); b.onkeydown = e => { const m = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (m) { e.preventDefault(); const next = bar.children[(i + m + 3) % 3]; next.focus(); next.click(); } }; bar.append(b); });
+  panel.append(...{ Why: why, Consequences: consequences, Sources: sources }[warTab](c));
+  card.append(el("h2", "", c.title), el("p", "meta", c.when), bar, panel);
+  const low = el("div", "war-low"); low.append(wars, card);
+  const more = [];
+  if (data.prices?.length) { const s = el("section", "watch"), row = el("div", "prices-row"); row.append(...data.prices.map(priceLine)); s.append(el("h2", "section", "Prices to watch"), row, el("p", "hint", "The dashed line marks 28 February 2026, when the Iran war began. Prices move for many reasons, not only war. Data from FRED, the St. Louis Fed's public database.")); more.push(s); }
+  if (data.others?.length) { const s = el("section", "watch"); s.append(el("h2", "section", "Other fighting in the news"), ...data.others.map(i => story(i, { brief: true }))); more.push(s); }
+  page.replaceChildren(el("h2", "page-title", "Who is attacking whom"), el("p", "lede", "Tap a conflict to see each side's reasons and what the fighting has caused."), chips, field, low, ...more,
+    el("p", "hint", `Reasons are each side's own claims, not facts we have checked. Reasons and consequences were written on ${day(data.written)} from the linked reports. Headlines refresh with the site. Lines join countries, not launch sites. The map covers wars between countries and Sudan, so civil wars such as Myanmar's are missing. Borders follow Natural Earth, which draws disputed places such as Kashmir and Crimea by who controls them, and isn't a view on who owns them.`));
+  const wide = field.clientWidth || 340, places = data.places;
+  if (innerWidth > 900) {
+    const box = CLOSE.box, near = el("div", "near"), w = Math.round(wide * .385); field.append(battle([95, 14, 890, 480], wide, list, places, false), near); near.style.width = w + "px"; near.append(battle(box, w, list, places, true), el("b", "", "Middle East and South Asia"));
+  } else {
+    const pts = c.attacks.flatMap(a => a.at ? [a.at] : [a.from, a.to]).map(n => spot(places[n])), mid = n => pts.reduce((s, p) => s + p[n], 0) / pts.length, close = pts.every(nearby);
+    field.append(battle(close ? CLOSE.box : [mid(0) - 85, mid(1) - 58, 170, 116.7], wide, list, places, close));
+  }
+  wars.scrollLeft = slid; const now = wars.querySelector("[aria-pressed=true]"); if (warMoved === war && now && wars.scrollWidth > wars.clientWidth) wars.scrollLeft = now.offsetLeft - wars.offsetLeft - 18;
+  if (held) page.querySelector(`[data-keep="${held}"]`)?.focus({ preventScroll: true });
+  warMoved = "";
+}
+let warWidth = innerWidth; addEventListener("resize", () => { if (innerWidth !== warWidth) { warWidth = innerWidth; if (location.hash === "#conflicts") conflictsPage(); } });
+
 /* ---------- moving between pages ---------- */
 const PAGES = { today: ["today", today], week: ["today", weekPage], research: ["research", research], library: ["research", library], shortlist: ["research", shortlist],
   find: ["research", () => { if (matchMedia("(hover:hover)").matches) $("want").focus(); }], ask: ["research", askPage],
   trends: ["explore", trendsPage], map: ["explore", mapPage], time: ["explore", timePage], papers: ["explore", papersPage],
   cards: ["learn", cardsPage], quiz: ["learn", quizPage], glossary: ["learn", glossaryPage],
   internships: ["careers", internshipsPage], companies: ["careers", companiesPage], ntu: ["careers", ntuPage], skills: ["careers", skillsPage], interview: ["careers", interviewPage],
-  money: ["money", drawMoney], deals: ["money", dealsPage], case: ["money", casePage], world: ["world", drawWorld], me: ["me", drawMe], more: ["more", morePage] };
+  money: ["money", drawMoney], deals: ["money", dealsPage], case: ["money", casePage], world: ["world", drawWorld], conflicts: ["world", conflictsPage], me: ["me", drawMe], more: ["more", morePage] };
 const OLD = { overview: "today", news: "world", explore: "trends", learn: "cards", singapore: "companies", careers: "internships" }, PHONE = ["today", "research", "learn", "me"];
 const TABS = new Set(Object.values(PAGES).map(p => p[0]));
 function page(jump = true) {
@@ -1877,7 +2011,7 @@ bring("library").then(() => {
   return Promise.all([bring("extra").then(() => { extra = window.EXTRA; }, () => { extra = false; }), bring("simple").then(() => { simple = window.SIMPLE; }, () => {})]);
 }).then(() => {
   const name = location.hash.slice(1), tab = (PAGES[name] || PAGES[OLD[name]] || PAGES.today)[0];
-  if (["explore", "learn", "careers", "today", "money"].includes(tab)) page(false);
+  if (["explore", "learn", "careers", "today", "money", "world"].includes(tab)) page(false);
   return bring("abstracts");
 }).then(() => {
   texts = window.ABSTRACTS; ready = false; seenIn.clear();
