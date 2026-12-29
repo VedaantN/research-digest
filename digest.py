@@ -918,10 +918,10 @@ def draw_map(archive):
 
 FIGHTING = ["airstrike", "air strike", "missile", "missile strike", "missile attack", "shelling", "drone strike", "drone attack", "rebel",
             "militant", "insurgent", "junta", "paramilitary", "border clash"]
-PRICES = [("DCOILBRENTEU", "Brent oil", "$", "Dollars a barrel"),
-          ("DEXINUS", "One US dollar", "₹", "Rupees for a dollar"),
-          ("PNGASEUUSDM", "Gas in Europe", "$", "Dollars per million BTU, monthly"),
-          ("PWHEAMTUSDM", "Wheat", "$", "Dollars a tonne, monthly")]
+OPEN_DATA = "https://raw.githubusercontent.com/datasets/{}/main/data/{}.csv"
+PRICES = [("Brent oil", "$", "Dollars a barrel", OPEN_DATA.format("oil-prices", "brent-daily")),
+          ("Natural gas in the US", "$", "Dollars per million BTU", OPEN_DATA.format("natural-gas", "daily")),
+          ("One US dollar", "₹", "Rupees for a dollar", "https://api.frankfurter.dev/v1/{}..?base=USD&symbols=INR")]
 
 
 def load_conflicts():
@@ -963,16 +963,18 @@ def conflicts_data(stories):
 
 
 def fetch_prices():
-    """A year of prices from FRED. A series that fails keeps its last saved copy."""
+    """A year of prices from open data on GitHub and Frankfurter. A series that fails keeps its last saved copy."""
     saved = read_json("conflicts.json")
     kept, out = {p["name"]: p for p in saved.get("prices", [])}, []
-    for code, name, sign, unit in PRICES:
+    for name, sign, unit, url in PRICES:
         try:
-            r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", timeout=40, headers=AGENT,
-                             params={"id": code, "cosd": f"{NOW - timedelta(days=430):%Y-%m-%d}"})
+            r = requests.get(url.format(f"{NOW - timedelta(days=380):%Y-%m-%d}"), timeout=40, headers=AGENT)
             r.raise_for_status()
-            rows = [line.split(",") for line in r.text.strip().splitlines()[1:]]
-            points = [[d, round(float(v), 2)] for d, v in rows if v not in ("", ".")]
+            if url.endswith(".csv"):
+                rows = [line.split(",") for line in r.text.strip().splitlines()[1:]]
+            else:
+                rows = [(d, v["INR"]) for d, v in sorted(r.json()["rates"].items())]
+            points = [[d, round(float(v), 2)] for d, v in rows if v != ""]
             start = f"{datetime.fromisoformat(points[-1][0]) - timedelta(days=367):%Y-%m-%d}"
             points = [p for p in points if p[0] >= start]
             step = max(1, len(points) // 90)              # about 90 points draw the line well
