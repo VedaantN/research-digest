@@ -10,29 +10,38 @@ max_per_source: 150     # most items from any one source
 # Topics in these groups get more slots in every run, come first on the site and
 # rank higher on the Shortlist page. Names must match a topic below exactly.
 groups:
-  Main:                 # always first: at the top of Topics, and in every Daily Five
-    - Autonomous robotics and drones
-    - Humanoids and manipulation
-    - Robot learning and perception
-    - Defence technology
-    - Radar, sensing and navigation
+  Semiconductors:       # the first five groups are your main topics: they lead the
+    - Semiconductor manufacturing        # Research page and fill the Daily Five
+    - Chip packaging and cooling
+    - Chips and semiconductors
+  Aerospace:
     - Aircraft and flight
     - Aircraft engines and maintenance
     - Space systems
-  Singapore industries:
-    - Semiconductor manufacturing
-    - Chip packaging and cooling
-    - Chips and semiconductors
+    - Defence technology
+    - Radar, sensing and navigation
+  Robotics:
+    - Autonomous robotics and drones
+    - Humanoids and manipulation
+    - Robot learning and perception
+  Energy:
+    - Energy and batteries
+    - Hydrogen and low-carbon fuels
+    - Power grids and storage
+    - Cooling and energy efficiency
+  AI:
+    - Agentic and multi-agent AI
+    - Large language models
+    - AI safety and alignment
+    - Computer vision
+    - Generative media
+    - Reinforcement learning and control
+  Other industries:
     - Precision and smart manufacturing
     - Marine and offshore
     - Medical devices
     - Chemicals and process engineering
     - Water and agritech
-  Energy industries:
-    - Energy and batteries
-    - Hydrogen and low-carbon fuels
-    - Power grids and storage
-    - Cooling and energy efficiency
   Mechanical engineering core:
     - Heat transfer and fluids
     - Materials and structures
@@ -44,6 +53,28 @@ groups:
     - Operations and supply chain
     - Innovation and entrepreneurship
     - Marketing and consumers
+# How the remaining topics are grouped on the Browse page.
+shelves:
+  Computing and networks:
+    - Self-driving vehicles
+    - Human-machine interaction
+    - Virtual and augmented reality
+    - Distributed systems
+    - Cloud and data engineering
+    - AI for software engineering
+    - Cybersecurity
+    - Privacy and cryptography
+    - IoT and edge
+    - Wireless and networks
+    - Embedded systems and hardware
+    - Quantum computing
+  Science and health:
+    - Space and astronomy
+    - Climate and environment
+    - Biology and drug discovery
+    - Health technology
+    - Neuroscience and the mind
+    - Mathematics and algorithms
 # Topics you stopped following. Their papers stay saved but are hidden from the site.
 # To bring one back, remove it here and add its phrases under "topics".
 hidden_topics: [Speech and language, Recommenders and search]
@@ -70,6 +101,7 @@ topics:
     - electronics cooling
     - thermal interface material
   Precision and smart manufacturing:
+    - digital twin
     - additive manufacturing
     - smart manufacturing
     - precision machining
@@ -212,6 +244,7 @@ topics:
     - inertial navigation
     - sonar
   Robot learning and perception:
+    - world model
     - robot learning
     - vision-language-action
     - robot perception
@@ -245,7 +278,6 @@ topics:
     - diffusion model
     - text-to-image
     - video generation
-    - world model
   Reinforcement learning and control:
     - reinforcement learning
     - model predictive control
@@ -279,7 +311,6 @@ topics:
     - virtual reality
     - augmented reality
     - mixed reality
-    - digital twin
   Distributed systems:
     - distributed system
     - consensus protocol

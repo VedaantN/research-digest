@@ -1415,6 +1415,26 @@ def visible(archive, cfg):
     return {day: [i for i in items if i["topic"] not in gone] for day, items in archive.items()}
 
 
+def refile(archive, cfg):
+    """Put each paper under the topic it is most about. A title match counts 3 and a mention 1.
+    "fit" says how well it belongs, so the front page can leave out passing mentions."""
+    rules = [(t, p, " " + re.sub(r"[\s-]+", " ", p.lower())) for t, ps in cfg["topics"].items() for p in ps]
+    out = {}
+    for day, items in archive.items():
+        out[day] = []
+        for i in items:
+            body = i["title"] + " " + (i.get("text") or i.get("summary") or "")
+            flat, points = " " + re.sub(r"[^\w]+", " ", body.lower()), {}
+            for topic, phrase, quick in rules:
+                if (quick in flat or not quick.replace(" ", "").isalnum()) and hits(phrase, body):
+                    points[topic] = points.get(topic, 0) + (3 if hits(phrase, i["title"]) else 1)
+            own, best = points.get(i["topic"], 0), max(points, key=points.get, default="")
+            if i["topic"] in cfg["topics"] and i.get("kind") and points and points[best] >= max(3, 2 * own):
+                i = {**i, "topic": best}
+            out[day].append({**i, "fit": points.get(i["topic"], 0)})
+    return out
+
+
 FIELDS = ("title", "link", "source", "date", "topic", "basis", "summary", "why", "score", "ai",
           "authors", "key", "text", "kind", "cites", "pdf", "quality")
 
@@ -1431,9 +1451,7 @@ def pick_daily(archive, cfg):
     everything = {i["link"]: i for day in archive.values() for i in day}
     if today not in past and everything:
         used = {link for links in past.values() for link in links}
-        groups = list((cfg.get("groups") or {}).values())
-        first = [t for ts in groups for t in ts]
-        groups.append([t for t in cfg["topics"] if t not in first])
+        groups = list((cfg.get("groups") or {}).values())[:5]     # one from each main topic
         turn, picks = NOW_().astimezone().toordinal(), []
 
         def worth(i):
@@ -1445,9 +1463,7 @@ def pick_daily(archive, cfg):
             group = groups[(turn + n) % len(groups)] if groups else list(cfg["topics"])
             taken = {everything[p]["topic"] for p in picks}
             pool = [i for i in everything.values() if i["link"] not in used and i["link"] not in picks
-                    and i["topic"] not in taken and i.get("text")]
-            if not picks and groups:      # the first group, Main, is in every Daily Five
-                group = groups[0]
+                    and i["topic"] not in taken and i.get("text") and i.get("fit", 3) >= 3]
             pool = [i for i in pool if i["topic"] in group] or pool
             if pool:
                 picks.append(max(pool, key=worth)["link"])
@@ -1484,13 +1500,14 @@ def update_site(items, cfg):
         today += [public(i) for i in items if i["link"] not in have]
         today.sort(key=lambda i: order.index(i["topic"]) if i["topic"] in order else len(order))
     (HERE / "archive.json").write_text(json.dumps(archive, ensure_ascii=False, indent=1), encoding="utf-8")
-    archive = visible(archive, cfg)   # already saved in full, so nothing hidden is lost
+    archive = visible(refile(archive, cfg), cfg)   # already saved in full, so nothing is lost
     old = {i["topic"] for day in archive.values() for i in day} - set(order)
     days = sorted(archive, reverse=True)
     marks = HERE / "landmarks.json"
     core = {"days": days, "count": sum(map(len, archive.values())),
             "topics": order + sorted(old), "priority": cfg.get("priority") or [],
             "groups": cfg.get("groups") or {"Your priority topics": cfg.get("priority") or []},
+            "shelves": cfg.get("shelves") or {},
             "daily": pick_daily(archive, cfg), "news": news_data(cfg), "markets": cfg.get("markets") or {}}
     landmarks = json.loads(marks.read_text(encoding="utf-8")) if marks.exists() else {}
     shelf = [{**i, "day": d} for d in days for i in archive[d]]
@@ -1529,7 +1546,11 @@ def update_site(items, cfg):
         return text
     write("sw.js", stamped(OFFLINE))
     write("app.webmanifest", json.dumps({
-        "name": "Research digest", "short_name": "Research", "start_url": "./", "display": "standalone",
+        "id": "./", "name": "Research digest", "short_name": "Digest", "start_url": "./", "scope": "./",
+        "display": "standalone", "description": "Your papers, tasks, applications and news.",
+        "shortcuts": [{"name": n, "url": "./#" + u, "icons": [{"src": "icon.png", "sizes": "512x512"}]}
+                      for n, u in (("Add task", "add-task"), ("Add application", "add-application"),
+                                   ("Papers for you", "research"))],
         "background_color": "#000000", "theme_color": "#000000",
         "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}))
     page = (HERE / "page.html").read_text(encoding="utf-8")

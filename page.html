@@ -186,6 +186,26 @@ textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11p
 .marks li a:hover { color:var(--signal); }
 .marks li span { grid-column:1; color:var(--soft); font-size:14px; }
 .marks li b { grid-row:1; grid-column:2; font:600 18px var(--tech); color:var(--c); font-variant-numeric:tabular-nums; }
+/* research */
+.seek { display:flex; gap:12px; align-items:end; } .seek > div { flex:1; min-width:0; } .seek .save { min-height:48px; } .filters { display:flex; flex-wrap:wrap; gap:8px 28px; align-items:end; margin:14px 0 0; } .filters select { width:190px; }
+.areas { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:18px 0 30px; } .areas button { text-align:left; padding:11px 13px; min-height:64px; background:none; border:1px solid var(--line); border-radius:3px; } .areas b { display:block; font:600 17px/1.3 var(--tech); } .areas span { font-size:14px; color:var(--soft); } .areas button:hover { border-color:var(--c); } .areas button[aria-pressed=true] { background:var(--raise); border-color:var(--c); } .areas button[aria-pressed=true] b { color:var(--c); }
+.count-title { font-size:22px; font-weight:600; margin:0 0 14px; } .found { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px; margin:0 0 12px; } .found h2 { font-size:24px; font-weight:600; margin:0; } .found .quiet { margin-left:auto; } .marks summary { font-weight:600; }
+article.slim { position:relative; padding:15px 48px 16px 0; } .slim h3 { max-width:none; margin:0; } .slim h3 button { display:block; width:100%; padding:0; background:none; border:0; font:inherit; text-align:left; text-wrap:pretty; overflow-wrap:anywhere; } .slim h3 button:hover { color:var(--signal); } .slim > .line { margin:3px 0 0; color:#d5dae6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .slim.open > .line { display:none; } .slim .in { color:var(--c); }
+.mark { position:absolute; right:0; top:6px; width:44px; height:44px; padding:0; display:grid; place-content:center; background:none; border:0; } .mark svg { width:20px; height:24px; fill:none; stroke:var(--soft); stroke-width:2; } .mark:hover svg { stroke:var(--ink); } .mark.on svg { fill:var(--signal); stroke:var(--signal); }
+.more-about { margin:10px -48px 4px 0; padding:4px 0 6px; } .mine { display:grid; grid-template-columns:180px minmax(0,1fr); gap:14px; margin-top:18px; } .mine textarea { min-height:70px; }
+.shelf { margin:0; border-top:1px solid var(--line); font-size:16px; } .shelf summary { width:100%; display:flex; align-items:baseline; gap:12px; padding:15px 0; color:var(--ink); list-style:none; } .shelf summary::-webkit-details-marker { display:none; } .shelf summary::before { content:""; width:8px; height:8px; border:solid var(--c); border-width:0 2px 2px 0; transform:rotate(-45deg); flex:none; transition:transform .15s; } .shelf[open] summary::before { transform:rotate(45deg); } .shelf summary b { font:600 19px var(--tech); } .shelf summary span { margin-left:auto; font-size:14px; color:var(--soft); }
+.shelf-rows { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); column-gap:32px; padding:0 0 16px 20px; } .shelf-rows button { display:flex; justify-content:space-between; gap:12px; min-height:46px; align-items:center; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:0; } .shelf-rows button:hover { color:var(--c); } .shelf-rows i { font:600 16px var(--tech); color:var(--c); }
+/* planner */
+#planner-tab .notice, #saved-page .notice { margin:0 0 20px; } .add { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:start; } .add > .go { margin-top:27px; } #todo-page .regions { margin:20px 0 8px; } .plan-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 20px; } .plan-bar .regions { margin:0; } .plan-bar > div:not(.regions) { flex:1; min-width:220px; }
+.tasks { margin:24px 0 0; } .tasks h2 { font-size:19px; font-weight:600; margin:0 0 8px; } .now { color:var(--signal); } .warn { color:#ffd84d; } .good { color:#7ff0b8; } .danger { color:#ff9a90; }
+.task { display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:0 12px; padding:10px 0; border-top:1px solid var(--line); align-items:start; } .task > input, .check-row input { width:22px; height:22px; min-height:0; margin:2px 0 0; accent-color:#7ff0b8; } .what { padding:0; background:none; border:0; text-align:left; min-height:28px; overflow-wrap:anywhere; } button.what:hover b { color:var(--signal); } .what b { display:block; font-weight:400; } .what small { display:block; font-size:14px; color:var(--soft); } .when { font-size:14px; color:var(--soft); padding-top:3px; } .when.danger { color:#ff9a90; } .task.done b { color:var(--soft); text-decoration:line-through; }
+.edit { grid-column:1 / -1; display:grid; gap:14px; margin:12px 0 6px; padding:18px; background:var(--raise); } .edit .hint { margin:0; } .edit .tools { margin:0; } .edit input, .edit select, .edit textarea, .job-detail input, .job-detail select, .job-detail textarea { background:#000; } .edit textarea { min-height:70px; }
+.board { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:18px 0 0; align-items:start; } .board h3 { font-size:17px; font-weight:600; margin:0; padding:0 0 9px; border-bottom:2px solid var(--line); } .board h3 span { color:var(--soft); } .job { display:block; width:100%; margin:10px 0 0; padding:12px 14px; text-align:left; background:var(--raise); border:2px solid transparent; border-radius:3px; } .job:hover { border-color:var(--line); } .job[aria-pressed=true] { border-color:var(--signal); } .job b { display:block; font:600 17px/1.3 var(--tech); overflow-wrap:anywhere; } .job span { display:block; font-size:15px; line-height:1.4; overflow-wrap:anywhere; } .job span { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; } .job small { display:block; font-size:14px; margin-top:3px; } .job small:not([class]) { color:var(--soft); }
+.job-detail { margin:26px 0 0; padding:22px 26px; background:var(--raise); border-left:4px solid var(--signal); scroll-margin:20px 0 90px; } .job-detail h3 { font-size:18px; font-weight:600; margin:0 0 8px; } .four { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0 0 14px; } .four > *, .trio > * { min-width:0; } .four input, .trio input { min-width:0; } .job-detail .sides { margin:24px 0 16px; } .job-detail .sides .task { border-color:#39415180; } .job-detail textarea { min-height:90px; } .add-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin:10px 0 18px; }
+.check-row { display:flex; align-items:center; gap:0 12px; min-height:46px; border-top:1px solid #394151; } .check-row label { flex:1; display:flex; align-items:center; gap:12px; min-height:44px; min-width:0; } .check-row:has(.wide) { flex-wrap:wrap; } .check-row input[type=checkbox], .check-row .quiet { flex:none; } .check-row .x { width:32px; min-height:44px; background:none; border:0; color:var(--soft); font-size:19px; } .slot { display:flex; align-items:center; gap:12px; min-width:0; } .slot.wide { flex-basis:100%; order:3; padding-bottom:12px; } .file { background:none; border:0; padding:0; min-height:44px; text-align:left; color:var(--signal); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; } .slot .file { max-width:230px; font-size:15px; } .choose { display:flex; flex-wrap:wrap; gap:8px; width:100%; } .choose select { flex:1; min-width:160px; } .choose .hint { flex-basis:100%; margin:0; } .attached .label { margin:0; }
+.file-row { display:grid; grid-template-columns:minmax(0,1fr) 190px auto; gap:6px 18px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); } .file-row small { display:block; font-size:14px; color:var(--soft); overflow-wrap:anywhere; } #files-page .regions { margin:14px 0; } .link-go { display:inline-flex; align-items:center; text-decoration:none; } .app-box { margin:20px 0 28px; padding:18px 22px 20px; background:var(--raise); border-left:4px solid var(--signal); } .app-box p { margin:0 0 14px; } .app-box p:last-child { margin:0; }
+@media (max-width:900px) { .areas { display:flex; overflow-x:auto; margin:16px -18px 24px; padding:2px 18px; scrollbar-width:none; } .areas button { flex:none; min-height:46px; padding:0 14px; } .areas b { font-size:16px; } .areas span { display:none; } .mine { grid-template-columns:1fr; } .shelf-rows { padding-left:0; } .shelf summary b { font-size:18px; }
+  .board { display:block; } .board section.none { display:none; } .board section { margin:0 0 22px; } .job-detail { margin:20px -18px 0; padding:20px 18px; } .four { grid-template-columns:1fr 1fr; } .plan-bar .regions { margin:0 -18px; max-width:none; } #todo-page .regions, #files-page .regions { margin:16px -18px 8px; } .slim > .line { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; } .plan-bar > .go { width:100%; } .file-row { grid-template-columns:minmax(0,1fr) auto; } .file-row > div { grid-column:1 / -1; } .seek { flex-wrap:wrap; } .seek .go { order:3; flex-basis:100%; } }
 /* conflict map */
 .arms button { display:inline-flex; align-items:center; gap:9px; } .arm { flex:none; width:26px; height:19px; } .arms { margin-bottom:14px; }
 .battle { position:relative; border:1px solid var(--line); } .battle svg { display:block; width:100%; height:auto; } .fight { cursor:pointer; } .place { font-family:var(--tech); font-weight:600; fill:var(--ink); stroke:#000; paint-order:stroke; pointer-events:none; }
@@ -286,15 +306,15 @@ textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11p
     <nav class="nav" aria-label="Pages">
       <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>Today</a>
       <a href="#research" data-tab="research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18.4 5.6"/></svg>Research</a>
+      <a href="#todo" data-tab="planner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8.500 14.500l2.500 2.500 4.500-4.500"/></svg>Planner</a>
       <a href="#trends" data-tab="explore" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/></svg>Explore</a>
       <a href="#cards" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9zM6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6"/></svg>Learn</a>
       <a href="#internships" data-tab="careers" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l6-3v16M10 21V10l10 3v8M2 21h20M7 10v0M7 14v0M14 15v0M17 16v0"/></svg>Careers</a>
       <a href="#money" data-tab="money" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15l5-6 4 4 7-9M15 4h5v5"/></svg>Money</a>
       <a href="#world" data-tab="world" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.600 6 3.600 9s-.6 6-3.600 9c-3-3-3.600-6-3.600-9S9 6 12 3"/></svg>World</a>
-      <a href="#me" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.500 4-7 8-7s7.200 2.500 8 7"/></svg>Me</a>
+      <a href="#me" data-tab="me" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.500 4-7 8-7s7.200 2.500 8 7"/></svg>Me</a>
       <a href="#more" data-tab="more" class="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</a>
     </nav>
-    <div class="topics" id="topics" role="group" aria-label="Filter by topic"></div>
   </aside>
 
   <main id="today-tab">
@@ -304,6 +324,7 @@ textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11p
     <p class="lede" id="greeting"></p>
     <div class="listen"><div id="listen"></div><a class="link" href="#week">This week in one page</a></div>
     <iframe class="strip" id="strip" title="Live market prices" loading="lazy"></iframe>
+    <section class="head" id="today-tasks" hidden></section>
     <section class="head"><h2 class="section">Daily Five</h2><div id="five"></div></section>
     <div class="split">
       <section><h2 class="section">Around the world</h2><div id="top-world"></div><a class="link" href="#world">All world news</a></section>
@@ -319,46 +340,28 @@ textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11p
 
   <main id="research-tab">
     <nav class="sub-nav" aria-label="Research pages">
-      <a href="#research">Topics</a><a href="#library">Library</a><a href="#shortlist">Shortlist</a><a href="#find">Find</a><a href="#ask">Ask</a>
+      <a href="#research">For you</a><a href="#browse">Browse</a><a href="#saved">Saved</a>
     </nav>
-    <div id="research-page"><div id="tiles"></div></div>
-    <div id="library-page">
-      <div class="controls">
-        <div><label class="label" for="q">Search titles, abstracts and authors</label><input id="q" type="search" autocomplete="off"></div>
-        <div id="topic-pick"><label class="label" for="topic-select">Topic</label><select id="topic-select"></select></div>
-        <div><label class="label" for="order">Order</label><select id="order"><option value="best">Best first</option><option value="new">Newest first</option><option value="cited">Most cited</option></select></div>
-      </div>
-      <label class="toggle"><input type="checkbox" id="trusted">Trusted journals and conferences only</label>
-      <div class="marks" id="marks"></div>
-      <p class="status" id="status" role="status"></p>
-      <div id="out"></div>
-    </div>
-    <div id="shortlist-page">
-      <div class="field">
-        <label class="label" for="focus">What are you looking for right now?</label>
-        <input id="focus" type="search" autocomplete="off" aria-describedby="focus-hint">
-        <p class="hint" id="focus-hint">For example: drone navigation without GPS. Leave it empty to rank everything. Saving a paper brings up more like it, and hiding one does the opposite.</p>
-      </div>
-      <details class="field"><summary id="pick-label">Choose topics</summary><div class="chips" id="pick" role="group" aria-label="Only these topics"></div></details>
-      <div class="two">
-        <div><label class="label" for="size">Shortlist size</label><select id="size"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></div>
-        <div><label class="label" for="span">Collected</label><select id="span"><option value="1">In the latest run</option><option value="4">In the last 4 runs</option><option value="all" selected>Any time</option></select></div>
-      </div>
-      <div class="bar"><h2 id="count" role="status"></h2>
-        <button class="save" type="button" id="unhide"></button><button class="save" type="button" id="copy">Copy list</button></div>
-      <div id="picks"></div>
-    </div>
-    <div id="find-page">
-      <p class="lede">Search arXiv live for any topic, not only the ones you follow.</p>
-      <form class="ask" id="ask">
-        <div><label class="label" for="want">Enter any topic</label><input id="want" type="search" autocomplete="off" maxlength="200"></div>
-        <div><label class="label" for="sort">Sort by</label><select id="sort"><option value="">Best match</option><option value="1">Newest</option></select></div>
-        <button class="go" id="go">Find papers</button>
+    <div id="research-page">
+      <form class="seek" id="seek" role="search">
+        <div><label class="label" for="q">Search papers or ask a question</label><input id="q" type="search" autocomplete="off" maxlength="300"></div>
+        <button class="go" type="button" id="ask-it" hidden>Ask this</button>
+        <button class="save" type="button" id="filter" aria-expanded="false" aria-controls="filters" hidden>Filter</button>
       </form>
-      <p class="status" id="find-status" role="status"></p>
-      <div id="found"></div>
+      <div class="filters" id="filters" hidden>
+        <div><label class="label" for="order">Order</label><select id="order"><option value="best">Best first</option><option value="new">Newest first</option><option value="cited">Most cited</option></select></div>
+        <label class="toggle"><input type="checkbox" id="trusted">Trusted journals and conferences only</label>
+      </div>
+      <div class="areas" id="areas" role="group" aria-label="Main topics"></div>
+      <div id="out" aria-live="polite"></div>
     </div>
+    <div id="browse-page"></div><div id="saved-page"></div>
     <div id="ask-page"></div>
+  </main>
+
+  <main id="planner-tab">
+    <nav class="sub-nav" aria-label="Planner pages"><a href="#todo">To-do</a><a href="#applications">Applications</a><a href="#files">Files</a></nav>
+    <div id="todo-page"></div><div id="applications-page"></div><div id="files-page"></div>
   </main>
 
   <main id="explore-tab">
@@ -407,7 +410,7 @@ textarea { font:inherit; color:inherit; width:100%; min-height:96px; padding:11p
 <script>
 "use strict";
 const core = JSON.parse(document.getElementById("data").textContent);
-const { topics, priority, groups, news, markets, daily, days: runs } = core;
+const { topics, priority, groups, news, markets, daily, days: runs } = core, MAIN = Object.keys(groups).slice(0, 5);
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 const button = (text, cls, act) => { const b = el("button", cls, text); b.type = "button"; b.onclick = act; return b; };
@@ -423,7 +426,7 @@ const helped = ["localhost", "127.0.0.1"].includes(location.hostname);
 /* One colour per group of topics, used on the scope, tags and counts. */
 const HUES = ["#62dcff", "#ff7d70", "#ffd84d", "#ffffff", "#7ff0b8"], REST = "#8f9ef0";
 const hue = {};
-Object.values(groups).forEach((ts, n) => ts.forEach(t => hue[t] ??= HUES[n % HUES.length]));
+Object.values(groups).forEach((ts, n) => ts.forEach(t => hue[t] ??= HUES[n] || REST));
 const colour = (node, t) => { node.style.setProperty("--c", hue[t] || REST); return node; };
 
 /* arXiv text can contain maths code. Show it as plain characters. */
@@ -438,7 +441,7 @@ const plain = s => (s || "").replace(/\$([^$]{1,120})\$/g, (_, m) => m
 
 /* ---------- your data: kept on this device, and in your private repository once connected ----------
    Every record carries the time it changed, so two devices merge by keeping the newer one. */
-const KINDS = ["saved", "hidden", "habits", "ticks", "notes", "jobs", "cards", "answers"];
+const KINDS = ["saved", "hidden", "habits", "ticks", "notes", "jobs", "cards", "answers", "tasks", "files"];
 const me = { v: 1 };
 {
   const kept = load("me-data", {});
@@ -463,7 +466,7 @@ const sync = {
     let r;
     try {
       r = await fetch(`https://api.github.com/repos/${this.link.repo}${path}`, { ...options, cache: "no-store",
-        headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${this.link.key}`, "X-GitHub-Api-Version": "2022-11-28" } });
+        headers: { Accept: "application/vnd.github+json", ...options.headers, Authorization: `Bearer ${this.link.key}`, "X-GitHub-Api-Version": "2022-11-28" } });
     } catch { throw new Error("You're offline. Changes are safe on this device and will sync later"); }
     if (r.status === 401) throw new Error("GitHub rejected the key. It may have expired or been copied incompletely");
     if (r.status === 403) throw new Error("The key doesn't have permission. It needs Contents set to Read and write");
@@ -494,6 +497,8 @@ const sync = {
     this.sha = file.sha;
     for (const k of KINDS) for (const [id, r] of Object.entries(there[k] || {}))
       if (!me[k][id] || r.at > me[k][id].at) me[k][id] = r;
+    /* An older copy of the page on another device can leave newer kinds of record behind. Send them again. */
+    if (KINDS.some(k => Object.entries(me[k]).some(([id, r]) => !(there[k]?.[id]?.at >= r.at)))) this.dirty = true;
     store("me-data", me);
   },
   async push() {
@@ -528,7 +533,9 @@ const sync = {
 /* Redraw after a sync, unless you are in the middle of typing. */
 function refreshMe() {
   if (["#cards", "#quiz", "#interview"].includes(location.hash)) return;
-  if (location.hash === "#me" && !$("me-page").contains(document.activeElement?.closest?.("input,textarea,select"))) drawMe();
+  const name = location.hash.slice(1) || "today", box = { me: "me-page", todo: "todo-page", applications: "applications-page", files: "files-page", saved: "saved-page" }[name];
+  if (name === "today") return todayTasks();
+  if (box && !$(box).contains(document.activeElement?.closest?.("input,textarea,select"))) PAGES[name][1]();
 }
 addEventListener("visibilitychange", () => {
   if (document.hidden ? sync.dirty : Date.now() - sync.checked > 60000) sync.run();
@@ -550,37 +557,29 @@ function markRead(i) {
 }
 const compact = i => Object.fromEntries(["title", "link", "source", "date", "topic", "kind", "authors", "pdf"].filter(k => i[k]).map(k => [k, i[k]]));
 
-function card(i, { reasons, redraw, brief } = {}) {
-  const a = el("article"), h = el("h3"), link = anchor(i.title, i.link), facts = el("p", "facts");
-  link.addEventListener("click", () => markRead(i));
-  h.append(link);
-  if (KIND[i.kind]) facts.append(el("span", "badge " + i.kind, KIND[i.kind]));
-  facts.append(el("span", "", `${i.source}, ${i.date ? day(i.date) : "undated"}`));
-  if (i.cites) facts.append(el("span", "", `Cited ${plural(i.cites, "time")}`));
-  a.append(colour(el("p", "tag", i.topic), i.topic), h, facts);
-  if (i.authors) a.append(el("p", "meta", i.authors));
-  const line = brief && simple[i.link]?.sections[0]?.[1];
-  if (line) a.append(el("p", "sum", line));
-  else if (i.summary && !(brief && i.key)) a.append(el("p", "sum", i.summary));
-  if (i.key && !line) { const k = el("p", "key"); k.append(el("b", "", "Key sentence"), i.key); a.append(k); }
-  if (!brief && textOf(i).length > (i.summary || "").length + 20) {
-    const d = el("details"); d.append(el("summary", "", "Full abstract"), el("p", "", textOf(i))); a.append(d);
-  }
-  const why = reasons ? reasons.join(". ") : brief ? "" : i.why;
-  if (why) a.append(el("p", "why", why));
-  const save = button("", "save", () => {
-    has("saved", i.link) ? drop("saved", i.link) : put("saved", i.link, { item: compact(i), status: "To read" });
-    mark(); if (redraw) redraw();
-  });
-  const mark = () => { const on = has("saved", i.link); save.textContent = on ? "Saved" : "Save"; save.setAttribute("aria-pressed", on); };
-  mark(); save.setAttribute("aria-label", "Save " + i.title);
-  const last = tools(i);
-  last.firstChild.append(save);
-  if (reasons) {
-    const x = button("Hide", "save", () => { put("hidden", i.link, {}); if (has("saved", i.link)) drop("saved", i.link); shortlist(); });
-    x.setAttribute("aria-label", "Hide " + i.title); last.firstChild.append(x);
-  }
-  a.append(last);
+/* One paper: title, one line, where it appeared. Tap the title for everything else. */
+function card(i, { extra: more, redraw } = {}) {
+  const a = el("article", "slim"), h = el("h3"), open = button(i.title, "", () => { const shut = body.hidden; body.hidden = !shut; a.classList.toggle("open", shut); open.setAttribute("aria-expanded", shut); if (shut && !body.children.length) fill(); });
+  const body = el("div", "more-about"), line = simple[i.link]?.sections[0]?.[1] || i.key || i.summary, facts = el("p", "meta");
+  body.hidden = true; open.setAttribute("aria-expanded", "false"); h.append(open);
+  facts.append(colour(el("span", "in", i.topic || "Paper"), i.topic), `, ${i.source}${i.date ? ", " + i.date.slice(0, 4) : ""}`);
+  const save = button("", "mark", () => { has("saved", i.link) ? drop("saved", i.link) : put("saved", i.link, { item: compact(i), status: "To read" }); mark(); if (redraw) redraw(); });
+  const mark = () => { const on = has("saved", i.link); save.classList.toggle("on", on); save.setAttribute("aria-pressed", on); save.setAttribute("aria-label", `${on ? "Saved" : "Save"}: ${i.title}`); };
+  const flag = svg("svg", { viewBox: "0 0 22 26", "aria-hidden": "true" }); flag.append(svg("path", { d: "M3 2H19V24L11 17 3 24Z" })); save.append(flag); mark();
+  const fill = () => {
+    markRead(i);
+    const row = el("p", "facts"), words = textOf(i), last = tools(i), first = anchor("Open paper", i.link);
+    if (KIND[i.kind]) row.append(el("span", "badge " + i.kind, KIND[i.kind]));
+    if (i.date) row.append(el("span", "", day(i.date)));
+    if (i.cites) row.append(el("span", "", `Cited ${plural(i.cites, "time")}`));
+    body.append(row); if (i.authors) body.append(el("p", "meta", i.authors));
+    if (words) body.append(el("p", "sum", words));
+    first.className = "main"; first.setAttribute("aria-label", "Open paper: " + i.title); last.firstChild.prepend(first); last.firstChild.querySelector("button.main")?.classList.remove("main");
+    const add = button("Add to to-do", "", () => { put("tasks", newId(), { text: "Read: " + i.title, due: isoDay(), list: "Research", link: i.link, made: Date.now() }); add.textContent = "Added for today"; add.disabled = true; }); last.firstChild.append(add);
+    if (!has("saved", i.link)) last.firstChild.append(button("Not for me", "", () => { put("hidden", i.link, {}); a.remove(); }));
+    body.append(last); if (more) body.append(more);
+  };
+  a.append(h, save); if (line) a.append(el("p", "line", line)); a.append(facts, body);
   return a;
 }
 const listOf = (items, options) => { const box = el("div", "list"); box.append(...items.map(i => card(i, options))); return box; };
@@ -672,82 +671,87 @@ function tools(i) {
   return wrap;
 }
 
-/* ---------- library ---------- */
-let topic = "All", limit = 40;
+/* ---------- research: for you, or whatever you search and pick ---------- */
+let topic = "", area = "", limit = 20;
 const haystack = i => i.hay ??= [i.title, i.summary, texts[i.link], i.source, i.authors].join(" ").toLowerCase();
-function library() {
-  if (!booted) return $("out").replaceChildren(empty("Loading your library\u2026"));
-  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean), strict = $("trusted").checked;
-  const pool = all.filter(i => (!strict || reviewed(i)) && words.every(w => haystack(i).includes(w)));
-  const count = {}; for (const i of pool) count[i.topic] = (count[i.topic] || 0) + 1;
-  const names = ["All", ...topics.filter(t => byTopic[t])];
-  const total = t => t === "All" ? pool.length : count[t] || 0;
-  const focused = document.activeElement?.dataset?.topic;
-  $("topics").replaceChildren(...names.map(t => {
-    const b = colour(button("", "", () => { topic = t; limit = 40; library(); }), t);
-    b.dataset.topic = t; b.setAttribute("aria-pressed", t === topic);
-    b.append(el("span", "", t), el("span", "", String(total(t))));
-    return b;
-  }));
-  if (focused) [...$("topics").children].find(b => b.dataset.topic === focused)?.focus();
-  $("topic-select").replaceChildren(...names.map(t => new Option(`${t} (${total(t)})`, t, false, t === topic)));
-  const order = { best: (a, b) => worth(b) - worth(a) || (b.date || "").localeCompare(a.date || ""),
-    new: (a, b) => (b.date || "").localeCompare(a.date || ""), cited: (a, b) => (b.cites || 0) - (a.cites || 0) }[$("order").value];
-  const shown = pool.filter(i => topic === "All" || i.topic === topic).sort(order);
-  const marks = !words.length && landmarks[topic] || [];
-  $("marks").replaceChildren();
-  if (marks.length) {
-    const ol = colour(el("ol"), topic);
-    for (const i of marks) {
-      const li = el("li"), a = anchor(i.title, i.link); a.addEventListener("click", () => markRead(i));
-      li.append(a, el("b", "", (i.cites || 0).toLocaleString("en")), el("span", "", `${i.source}, ${(i.date || "").slice(0, 4)}${i.authors ? ". " + i.authors : ""}`)); ol.append(li);
-    }
-    $("marks").append(colour(el("h2", "section", "Landmark papers"), topic), el("p", "hint", "The most cited papers on this topic from the last 12 years, with their citation counts."), ol);
-  }
-  $("status").textContent = plural(shown.length, "paper or article", "papers and articles");
-  $("out").replaceChildren(shown.length ? listOf(shown.slice(0, limit)) : empty("Nothing matches. Try another topic, fewer words, or untick trusted journals."));
-  if (shown.length > limit) $("out").append(moreButton(shown.length - limit, 40, () => { limit += 40; library(); }));
+const ORDER = { best: (a, b) => worth(b) - worth(a) || (b.date || "").localeCompare(a.date || ""), new: (a, b) => (b.date || "").localeCompare(a.date || ""), cited: (a, b) => (b.cites || 0) - (a.cites || 0) };
+const shelves = () => { const named = { ...groups, ...core.shelves }, used = new Set(Object.values(named).flat()); return [...Object.entries(named), ["Everything else", topics.filter(t => !used.has(t))]].map(([g, ts]) => [g, ts.filter(t => byTopic[t])]).filter(s => s[1].length); };
+const sizeOf = ts => ts.reduce((n, t) => n + (byTopic[t]?.length || 0), 0);
+const week = () => { const d = dayBack((new Date().getDay() + 6) % 7); return isoDay(d); };
+/* Two strong papers from each main topic, new every Monday, leaning towards what you save. */
+function forYou() {
+  const kept = load("for-you", {});
+  if (kept.week === week() && kept.links?.length && kept.links.every(l => byLink.has(l))) return kept.links.map(l => byLink.get(l));
+  const past = kept.week === week() ? kept.past || [] : [...(kept.past || []), ...(kept.links || [])].slice(-400), out = [];
+  const known = kind => live(kind).map(([l]) => byLink.get(l)).filter(Boolean).slice(-40), liked = known("saved"), disliked = known("hidden");
+  if (liked.length || disliked.length) prepare();
+  const score = i => worth(i) - (Date.now() - new Date(i.date || 0)) / 864e5 / 45 + (i.vec ? 5 * nearest(i, liked).s - 5 * nearest(i, disliked).s : 0);
+  const rows = MAIN.map(m => {
+    const pool = groups[m].flatMap(t => byTopic[t] || []).filter(i => reviewed(i) && i.fit >= 3 && !past.includes(i.link) && !opened.has(i.link) && !has("saved", i.link) && !has("hidden", i.link)).map(i => [score(i), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    const first = pool[0], second = pool.find(i => i.topic !== first.topic) || pool[1]; return [first, second].filter(Boolean);
+  });
+  for (const n of [0, 1]) for (const r of rows) if (r[n]) out.push(r[n]);
+  store("for-you", { week: week(), links: out.map(i => i.link), past }); return out;
 }
-const openTopic = t => { topic = t; limit = 40; $("q").value = ""; location.hash = "#library"; if (location.hash === "#library") library(); };
-
-/* ---------- topics ---------- */
-let byTopic = {};
-const bands = () => [...Object.entries(groups), ["More topics", topics.filter(t => !priority.includes(t))]]
-  .map(([g, ts]) => [g, ts.find(t => hue[t] || g === "More topics"), ts.filter(t => byTopic[t])]).filter(b => b[2].length);
 function research() {
-  if (!booted) return $("tiles").replaceChildren(empty("Loading your library\u2026"));
-  $("tiles").replaceChildren();
-  for (const [title, first, group] of bands()) {
-    const band = colour(el("section", title === "Main" ? "band main" : "band"), first), rows = el("div", "rows");
-    for (const t of group) {
-      const r = button("", "row", () => openTopic(t)), best = byTopic[t].reduce((a, b) => worth(b) > worth(a) ? b : a);
-      r.append(el("b", "", t), el("i", "", best.title), el("span", "", String(byTopic[t].length)));
-      rows.append(r);
-    }
-    band.append(el("h2", "section", title), rows); $("tiles").append(band);
+  const out = $("out"); if (!booted) return out.replaceChildren(empty("Loading your library\u2026"));
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean), strict = $("trusted").checked;
+  $("areas").replaceChildren(...MAIN.map(m => { const b = colour(button("", "", () => { area = area === m ? "" : m; topic = ""; limit = 20; research(); }), groups[m][0]); b.setAttribute("aria-pressed", area === m); b.dataset.area = m; b.append(el("b", "", m), el("span", "", plural(sizeOf(groups[m]), "paper"))); return b; }));
+  $("ask-it").hidden = !words.length;
+  if (!words.length && !area && !topic) {
+    const list = forYou().filter(i => !has("hidden", i.link)); $("filters").hidden = true; $("filter").hidden = true;
+    return out.replaceChildren(el("h2", "count-title", `${plural(list.length, "paper")} for you this week`), listOf(list), el("p", "hint", "Two from each main topic, new every Monday. Saving a paper brings more like it, and Not for me brings fewer."));
   }
+  $("filter").hidden = false; $("filters").hidden = $("filter").getAttribute("aria-expanded") !== "true";
+  const within = topic ? [topic] : area ? groups[area] : null, seen = new Set();
+  const pool = all.filter(i => (!strict || reviewed(i)) && (!within || within.includes(i.topic)) && !has("hidden", i.link) && words.every(w => haystack(i).includes(w)) && !seen.has(i.link) && seen.add(i.link)).sort(ORDER[$("order").value]);
+  const head = el("div", "found"), title = topic || area || "Results"; head.append(el("h2", "count-title", title), el("span", "meta", plural(pool.length, "paper or article", "papers and articles")), button("Back to For you", "quiet", () => { $("q").value = topic = area = ""; limit = 20; research(); }));
+  const parts = [head];
+  if (area) { const chips = el("div", "regions"); for (const t of ["", ...groups[area].filter(t => byTopic[t])]) { const b = colour(button(t || "All of " + area, "", () => { topic = t; limit = 20; research(); }), groups[area][0]); b.setAttribute("aria-pressed", topic === t); chips.append(b); } parts.push(chips); }
+  const marks = topic && !words.length && landmarks[topic] || [];
+  if (marks.length) {
+    const d = el("details", "marks"), ol = colour(el("ol"), topic);
+    for (const i of marks) { const li = el("li"), a = anchor(i.title, i.link); a.addEventListener("click", () => markRead(i)); li.append(a, el("b", "", (i.cites || 0).toLocaleString("en")), el("span", "", `${i.source}, ${(i.date || "").slice(0, 4)}${i.authors ? ". " + i.authors : ""}`)); ol.append(li); }
+    d.append(el("summary", "", "Landmark papers, the most cited of the last 12 years"), ol); parts.push(d);
+  }
+  parts.push(pool.length ? listOf(pool.slice(0, limit)) : empty("Nothing matches. Try fewer words, another topic, or turn off trusted journals."));
+  if (pool.length > limit) parts.push(moreButton(pool.length - limit, 20, () => { limit += 20; research(); }));
+  if (words.length) { const p = el("p", "hint"); p.append("Not here? ", anchor("Search arXiv for it", "https://arxiv.org/search/?searchtype=all&query=" + encodeURIComponent($("q").value.trim())), "."); parts.push(p); }
+  out.replaceChildren(...parts);
+}
+function openTopic(t) { topic = t; area = MAIN.find(m => groups[m].includes(t)) || ""; limit = 20; $("q").value = ""; if (location.hash === "#research") { research(); scrollTo(0, 0); } else location.hash = "#research"; }
+$("q").oninput = $("order").onchange = $("trusted").onchange = () => { limit = 20; research(); };
+$("filter").onclick = () => { const on = $("filter").getAttribute("aria-expanded") !== "true"; $("filter").setAttribute("aria-expanded", on); $("filters").hidden = !on; };
+$("seek").onsubmit = e => { e.preventDefault(); if ($("q").value.trim().endsWith("?")) $("ask-it").click(); else $("q").blur(); };
+$("ask-it").onclick = () => { asked = $("q").value.trim(); askNow = true; location.hash = "#ask"; };
+
+/* ---------- browse: every topic, folded ---------- */
+let byTopic = {};
+const bands = () => shelves().map(([g, ts]) => [g, ts[0], ts]);
+const unfolded = new Set();
+function browsePage() {
+  const page = $("browse-page"); if (!booted) return page.replaceChildren(empty("Loading your library\u2026"));
+  page.replaceChildren(el("p", "lede", `${plural(all.length, "paper")} in ${plural(Object.keys(byTopic).length, "topic")}. Open a group, then pick a topic.`), ...shelves().map(([name, ts]) => {
+    const d = colour(el("details", "shelf"), ts[0]), s = el("summary"), box = el("div", "shelf-rows"); d.open = unfolded.has(name); d.ontoggle = () => { d.open ? unfolded.add(name) : unfolded.delete(name); };
+    s.append(el("b", "", name), el("span", "", `${plural(ts.length, "topic")}, ${plural(sizeOf(ts), "paper")}`));
+    box.append(...ts.map(t => { const b = button("", "", () => openTopic(t)); b.append(el("span", "", t), el("i", "", String(byTopic[t].length))); return b; })); d.append(s, box); return d;
+  }));
 }
 
-/* ---------- find ---------- */
-$("ask").onsubmit = async e => {
-  e.preventDefault();
-  const want = $("want").value.trim();
-  if (!want) { $("find-status").textContent = "Type a topic first."; return; }
-  if (!helped) {
-    const a = anchor("Open this search on arXiv", "https://arxiv.org/search/?searchtype=all&query=" + encodeURIComponent(want) + ($("sort").value ? "&order=-announced_date_first" : ""));
-    const own = all.filter(i => want.toLowerCase().split(/\s+/).every(w => haystack(i).includes(w))).sort((a, b) => worth(b) - worth(a));
-    $("find-status").replaceChildren(`${plural(own.length, "match", "matches")} in your library. Live results appear here only on your laptop. `, a);
-    $("found").replaceChildren(own.length ? listOf(own.slice(0, 30)) : "");
-    return;
+/* ---------- saved: your reading list ---------- */
+let savedTab = "All";
+function savedPage() {
+  const page = $("saved-page"), list = live("saved").sort((a, b) => b[1].at - a[1].at), status = r => r.status || "To read", nav = el("div", "regions");
+  if (!list.length) return page.replaceChildren(empty("Nothing saved yet. Tap the bookmark on any paper and it appears here."));
+  tabs(nav, ["All", ...READING], savedTab, n => n === "All" ? list.length : list.filter(x => status(x[1]) === n).length, n => { savedTab = n; savedPage(); });
+  const box = el("div", "list");
+  for (const [link, r] of list.filter(x => savedTab === "All" || status(x[1]) === savedTab)) {
+    const i = byLink.get(link) || { summary: "", ...(r.item || { title: link, link }) }, mine = el("div", "mine"), pick = pickOne(READING, status(r)), note = area_(r.note, 2);
+    pick.onchange = () => put("saved", link, { status: pick.value, item: r.item || compact(i) }); note.onchange = () => put("saved", link, { note: note.value, item: r.item || compact(i) });
+    mine.append(field("Status", pick), field("Your notes", note)); box.append(card(i, { extra: mine, redraw: savedPage }));
   }
-  $("go").disabled = true; $("find-status").textContent = "Searching arXiv\u2026"; $("found").replaceChildren();
-  try {
-    const { items } = await call("search", { topic: want, newest: !!$("sort").value });
-    $("find-status").textContent = items.length ? `${plural(items.length, "paper")} on \u201c${want}\u201d` : `Nothing found for \u201c${want}\u201d. Try fewer or broader words.`;
-    if (items.length) $("found").append(listOf(items.map(tidy)));
-  } catch (err) { $("find-status").textContent = `Search failed: ${err.message}.`; }
-  $("go").disabled = false;
-};
+  page.replaceChildren(connectNote(), nav, box.children.length ? box : empty("Nothing here yet."));
+}
 
 /* ---------- shortlist: rank by wording, no server needed ---------- */
 const STOP = new Set(("a an and are as at be been but by can could do does for from has have how i in into is it its may more most new not of on one only or our over " +
@@ -773,55 +777,6 @@ function prepare() {
 }
 const alike = (a, b) => { let s = 0; for (const [w, x] of a) s += x * (b.get(w) || 0); return s; };
 const nearest = (i, group) => group.reduce((best, g) => { const s = alike(i.vec, g.vec); return s > best.s ? { s, g } : best; }, { s: 0 });
-const prefs = { focus: "", topics: [], size: "10", span: "all", ...load("digest-prefs", {}) };
-function pickItems() {
-  prepare();
-  const recent = prefs.span === "all" ? runs : runs.slice(0, +prefs.span || 1);
-  const known = kind => live(kind).map(([link]) => byLink.get(link)).filter(Boolean).slice(-60);
-  const liked = known("saved"), disliked = known("hidden"), want = [...new Set(words(prefs.focus))];
-  const total = want.reduce((s, w) => s + rarity(w), 0) || 1;
-  let pool = unique.filter(i => !has("saved", i.link) && !has("hidden", i.link) && recent.includes(i.day) &&
-    (!prefs.topics.length || prefs.topics.includes(i.topic))).map(i => {
-    const found = want.filter(w => i.tf.has(w)), like = nearest(i, liked), why = [];
-    const focus = found.reduce((s, w) => s + rarity(w) * (i.tw.has(w) ? 1 : .6), 0) / total;
-    if (found.length) why.push("Mentions " + found.join(", "));
-    if (like.s > .12) why.push(`Similar to one you saved: ${like.g.title}`);
-    if (i.why) why.push(i.why.replace(/\.$/, ""));
-    return { i, why, found, score: 5 * focus + 4 * like.s - 4 * nearest(i, disliked).s + worth(i) / 6 +
-      (priority.includes(i.topic) ? .8 : 0) - .1 * Math.max(0, runs.indexOf(i.day)) };
-  }).filter(p => !want.length || p.found.length);
-  /* Take the best each time, marking down anything too like what is already picked. */
-  const out = [], count = {};
-  while (pool.length && out.length < +prefs.size) {
-    const value = p => p.score - 1.2 * (p.dup || 0) - (prefs.topics.length ? 0 : (priority.includes(p.i.topic) ? .12 : .25) * (count[p.i.topic] || 0));
-    const best = pool.map(p => [value(p), p]).reduce((a, b) => b[0] > a[0] ? b : a)[1];
-    out.push(best); count[best.i.topic] = (count[best.i.topic] || 0) + 1;
-    pool = pool.filter(p => p !== best);
-    for (const p of pool) p.dup = Math.max(p.dup || 0, alike(p.i.vec, best.i.vec));
-  }
-  return out;
-}
-let picks = [];
-function shortlist() {
-  if (!booted) return $("picks").replaceChildren(empty("Loading your library\u2026"));
-  store("digest-prefs", prefs);
-  picks = pickItems();
-  $("count").textContent = picks.length ? `Top ${picks.length}` : "Nothing to shortlist";
-  $("pick-label").textContent = prefs.topics.length ? `Only ${plural(prefs.topics.length, "chosen topic")}` : "Choose topics (now using all)";
-  $("unhide").hidden = !live("hidden").length; $("unhide").textContent = `Restore hidden (${live("hidden").length})`;
-  $("copy").hidden = !picks.length;
-  const box = el("div", "list");
-  box.append(...picks.map(p => card(p.i, { reasons: p.why })));
-  $("picks").replaceChildren(picks.length ? box : empty("Nothing matches. Try different words, fewer topics or any time. Papers you saved or hid are left out."));
-}
-for (const k of ["focus", "size", "span"]) $(k).oninput = () => { prefs[k] = $(k).value; shortlist(); };
-$("unhide").onclick = () => { live("hidden").forEach(([id]) => drop("hidden", id)); shortlist(); };
-$("copy").onclick = async () => {
-  try { await navigator.clipboard.writeText(picks.map((p, n) => `${n + 1}. ${p.i.title}\n${p.i.link}`).join("\n\n")); $("copy").textContent = "Copied"; }
-  catch { $("copy").textContent = "Couldn't copy"; }
-  setTimeout(() => $("copy").textContent = "Copy list", 1500);
-};
-
 /* ---------- the scope: spokes are topics, blips are papers, the rim is today ---------- */
 const spokes = [];
 let blips = [];
@@ -891,7 +846,7 @@ function readout() {
   if (!chosen) {
     box.style.removeProperty("--c");
     const key = el("div", "legend");
-    for (const [name, t] of bands()) key.append(colour(button(name, "tag", () => { location.hash = "#research"; }), t));
+    for (const [name, t] of bands().slice(0, 5)) key.append(colour(button(name, "tag", () => { unfolded.add(name); location.hash = "#browse"; }), t));
     return box.append(el("h2", "", "Your library"), el("p", "", "Every dot is a paper or article. The newest sit at the rim. Tap the scope to pick a topic."), key);
   }
   const best = items.reduce((a, b) => worth(b) > worth(a) ? b : a);
@@ -1000,7 +955,7 @@ function today() {
   progress();
   if (!$("strip").src && markets.strip?.length)
     $("strip").src = frame("ticker-tape", { displayMode: "compact", symbols: markets.strip.map(s => ({ proName: s, title: symbolNames[s] || s })) });
-  $("five").replaceChildren(five.length ? listOf(five, { brief: true }) : empty("Nothing collected yet."));
+  $("five").replaceChildren(five.length ? listOf(five, { brief: true }) : empty("Nothing collected yet.")); todayTasks();
   $("top-world").replaceChildren(...leading(news.items.filter(i => i.world.length), 5).map(i => story(i, { tags: i.world, brief: true })));
   $("top-money").replaceChildren(...leading(news.items.filter(i => i.money.length && !i.world.length), 5).map(i => story(i, { tags: i.money.slice(0, 2), brief: true })));
   if ("speechSynthesis" in window) voice.draw();
@@ -1009,10 +964,10 @@ function today() {
 
 /* ---------- me ---------- */
 const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
-const STAGES = ["Idea", "Preparing", "Applied", "Interview", "Offer", "Closed"], READING = ["To read", "Reading", "Done"];
+const READING = ["To read", "Reading", "Done"];
 const field = (label, input) => { const w = el("div"), l = el("label", "label", label); input.id ||= "f" + newId(); l.htmlFor = input.id; w.append(l, input); return w; };
 const input = (value = "", type = "text") => { const n = el("input"); n.type = type; n.value = value || ""; n.autocomplete = "off"; return n; };
-const area = (value, rows = 3) => { const n = el("textarea"); n.value = value || ""; n.rows = rows; return n; };
+const area_ = (value, rows = 3) => { const n = el("textarea"); n.value = value || ""; n.rows = rows; return n; };
 const pickOne = (options, value) => { const n = el("select"); n.append(...options.map(o => new Option(o, o, false, o === value))); return n; };
 let meTab = "Habits";
 
@@ -1022,11 +977,11 @@ function drawMe() {
   if (!sync.link) return page.append(lockScreen());
   const state = el("div", "state"), text = el("span", "", sync.state || "Connecting\u2026"); text.id = "sync-state"; text.setAttribute("role", "status");
   state.append(text, button("Sync now", "", () => { sync.dirty = true; sync.say("Syncing\u2026"); sync.run(); }), button("Disconnect this device", "", () => leave(state)));
-  const nav = el("div", "regions"), box = el("div"), names = ["Habits", "Reading", "Notes", "Applications"];
-  const amount = { Habits: live("habits").length, Reading: live("saved").length, Notes: live("notes").length, Applications: live("jobs").length };
+  const nav = el("div", "regions"), box = el("div"), names = ["Habits", "Notes"];
+  const amount = { Habits: live("habits").length, Notes: live("notes").length };
   tabs(nav, names, meTab, n => amount[n], n => { meTab = n; drawMe(); });
   page.append(state, nav, box);
-  ({ Habits: habits, Reading: reading, Notes: notes, Applications: jobs })[meTab](box);
+  ({ Habits: habits, Notes: notes })[meTab](box);
 }
 function leave(state) {
   const ask = el("span", "", sync.dirty ? "Some changes haven't synced and would be lost. " : "This removes your key and private data from this device. Your private repository keeps everything. ");
@@ -1039,7 +994,7 @@ function leave(state) {
 }
 function lockScreen() {
   const box = el("div", "lock"), steps = el("ol"), form = el("form"), note = el("p", "status"); note.setAttribute("role", "alert");
-  box.append(el("p", "lede", "This part is private. Habits, reading list, notes and applications live in your own private GitHub repository, and open only with your key."));
+  box.append(el("p", "lede", "This part is private. Habits, notes, tasks, applications and files live in your own private GitHub repository, and open only with your key."));
   for (const [words, name, url] of [["Create a private repository called research-private", "Create it", "https://github.com/new?name=research-private&visibility=private"],
     ["Create a key that opens only that repository, with Contents set to Read and write", "Create the key", "https://github.com/settings/personal-access-tokens/new"], ["Paste both here. You do this once on each device"]]) {
     const li = el("li", "", words + ". "); if (url) li.append(anchor(name, url)); steps.append(li);
@@ -1115,27 +1070,12 @@ function yearRing(ids) {
   return fig;
 }
 const saveOn = (node, kind, id, name) => { node.onchange = () => put(kind, id, { [name]: node.value }); };
-function reading(box) {
-  const list = live("saved").sort((a, b) => READING.indexOf(a[1].status || "To read") - READING.indexOf(b[1].status || "To read") || b[1].at - a[1].at);
-  if (!list.length) return box.append(el("p", "empty", "Nothing saved yet. Press Save on any paper and it appears here, on all your devices."));
-  for (const [link, r] of list) {
-    const i = r.item || byLink.get(link) || { title: link, link }, e = el("div", "entry"), h = el("h3"), head = el("div"), row = el("div", "trio");
-    const status = pickOne(READING, r.status || "To read"), note = area(r.note, 2);
-    const a = anchor(i.title, i.link); a.addEventListener("click", () => markRead(i)); h.append(a);
-    if (i.topic) head.append(colour(el("p", "tag", i.topic), i.topic));
-    head.append(h, el("p", "meta", [i.source, i.date && day(i.date)].filter(Boolean).join(", ")));
-    status.onchange = () => { put("saved", link, { status: status.value, item: r.item || compact(i) }); };
-    note.onchange = () => put("saved", link, { note: note.value, item: r.item || compact(i) });
-    row.append(field("Status", status)); e.append(head, row, field("Your notes", note), button("Remove from saved", "quiet", () => { drop("saved", link); drawMe(); }));
-    e.lastChild.style.justifySelf = "start"; box.append(e);
-  }
-}
 function notes(box) {
   const seek = input("", "search"), list = el("div");
   const paintNotes = () => {
     const rows = live("notes").filter(([, n]) => `${n.title} ${n.body}`.toLowerCase().includes(seek.value.toLowerCase())).sort((a, b) => b[1].made - a[1].made);
     list.replaceChildren(...rows.map(([id, n]) => {
-      const e = el("div", "entry"), title = input(n.title), body = area(n.body, 5); saveOn(title, "notes", id, "title"); saveOn(body, "notes", id, "body");
+      const e = el("div", "entry"), title = input(n.title), body = area_(n.body, 5); saveOn(title, "notes", id, "title"); saveOn(body, "notes", id, "body");
       e.append(field("Title", title), field("Note", body), removal("notes", id, "Delete note")); return e;
     }));
     if (!rows.length) list.append(el("p", "empty", seek.value ? "No notes match." : "No notes yet. Ideas, questions, things to look up: they all sync."));
@@ -1145,35 +1085,10 @@ function notes(box) {
   if (live("notes").length > 3) { const w = field("Search notes", seek); w.style.marginTop = "18px"; box.append(w); }
   box.append(list); paintNotes();
 }
-function removal(kind, id, text) {
-  const b = button(text, "quiet danger", () => { const sure = button("Tap again to delete for good", "quiet danger", () => { drop(kind, id); drawMe(); }); sure.style.justifySelf = "start"; b.replaceWith(sure); sure.focus(); });
+function removal(kind, id, text, after) {
+  const b = button(text, "quiet danger", () => { const sure = button("Tap again to delete for good", "quiet danger", () => { drop(kind, id); (after || drawMe)(); }); sure.style.justifySelf = "start"; b.replaceWith(sure); sure.focus(); });
   b.style.justifySelf = "start"; return b;
 }
-function jobs(box) {
-  box.append(button("New application", "go", () => { put("jobs", newId(), { org: "", role: "", stage: "Idea", due: "", link: "", prep: "", made: Date.now() }); drawMe(); $("me-page").querySelector(".entry input")?.focus(); }));
-  const open = j => j.stage !== "Closed", rank = j => (open(j) ? "0" : "1") + (j.due || "9999") + (9e15 - j.made);
-  const list = live("jobs").sort((a, b) => rank(a[1]) < rank(b[1]) ? -1 : 1);
-  if (!list.length) return box.append(el("p", "empty", "Track universities and jobs here: stage, deadline and your preparation notes. Name the organisation and its latest news appears underneath."));
-  for (const [id, j] of list) {
-    const e = el("div", "entry"), org = input(j.org), role = input(j.role), stage = pickOne(STAGES, j.stage), due = input(j.due, "date"), link = input(j.link, "url"), prep = area(j.prep, 4);
-    const top = el("div", "trio"), low = el("div", "trio");
-    for (const [node, name] of [[org, "org"], [role, "role"], [stage, "stage"], [due, "due"], [link, "link"], [prep, "prep"]]) saveOn(node, "jobs", id, name);
-    top.append(field("Organisation", org), field("Role or course", role), field("Stage", stage)); low.append(field("Website", link), field("Deadline", due));
-    e.append(top, low);
-    if (j.due && open(j)) { const left = Math.round((new Date(j.due + "T12:00") - dayBack(0)) / 864e5); e.append(el("p", "meta" + (left < 7 ? " danger" : ""), left < 0 ? `Deadline passed ${plural(-left, "day")} ago` : left ? `${plural(left, "day")} left` : "Due today")); }
-    e.append(field("Preparation notes", prep));
-    const name = (j.org || "").trim().toLowerCase();
-    if (name.length > 2) {
-      const stories = news.items.filter(i => `${i.title} ${i.summary}`.toLowerCase().includes(name)).slice(0, 3);
-      const papers = all.filter(i => haystack(i).includes(name)).sort((a, b) => worth(b) - worth(a)).slice(0, 3);
-      if (stories.length + papers.length) { const d = el("details"), found = el("div"); d.append(el("summary", "", `Mentions of ${j.org.trim()} on your site`), found);
-        found.append(...stories.map(i => story(i, { brief: true })), ...papers.map(i => { const p = el("div", "brief"), h = el("h3"); h.append(anchor(i.title, i.link)); p.append(h, el("p", "meta", i.source)); return p; })); e.append(d); }
-    }
-    e.append(removal("jobs", id, "Delete application")); box.append(e);
-  }
-}
-
-
 /* ---------- stages 3 to 5 share these ---------- */
 let extra = null, simple = {};
 const study = () => extra?.study || {}, atlas = () => extra?.atlas || {}, atlasTopics = () => atlas().topics || {};
@@ -1282,7 +1197,7 @@ function evidence(i, want) {
   }).sort((a, b) => b[1] - a[1])[0];
   return best && best[0] >= .4 ? best[2] : "";
 }
-let asked = "";
+let asked = "", askNow = false;
 function askPage() {
   const page = $("ask-page"), form = el("form", "ask-row"), q = input(asked, "search"), go = el("button", "go", "Ask"), out = el("div"), note = el("p", "status");
   q.maxLength = 300; note.setAttribute("role", "status");
@@ -1291,11 +1206,13 @@ function askPage() {
   for (const t of ["How can data centres be cooled with less energy?", "What limits solid-state batteries?", "How do drones navigate without GPS?", "What causes defects in 3D printed metal?"])
     chips.append(button(t, "", () => { q.value = t; form.requestSubmit(); }));
   page.replaceChildren(el("p", "lede", `Answers come only from the ${plural(byLink.size || core.count, "paper")} in your library, with links to check.`), form, chips, keyBox(askPage), note, out);
+  page.prepend(button("Back to Research", "quiet", () => { location.hash = "#research"; }));
+  if (askNow && booted) setTimeout(() => { askNow = false; form.requestSubmit(); });
   form.onsubmit = async e => {
     e.preventDefault(); asked = q.value.trim(); if (!asked) return q.focus();
     if (!booted) { note.textContent = "Still loading your library. Try again in a moment."; return; }
     const question = asked, found = closest(question, 12); chips.hidden = true; out.replaceChildren();
-    if (!found.length) { note.textContent = "Nothing in your library covers that. Try other words, or search arXiv on the Find page."; return; }
+    if (!found.length) { note.textContent = "Nothing in your library covers that. Try other words, or search for it on the Research page."; return; }
     note.textContent = `From ${plural(found.length, "matching paper")}`;
     const answer = el("div", "answer"); out.append(answer, el("h3", "section", "The papers"), listOf(found, { brief: true }));
     const quote = () => {
@@ -1422,7 +1339,7 @@ function glossaryPage() {
   const draw = () => {
     const q = seek.value.toLowerCase(), rows = inSubject(all).filter(c => `${c.t} ${c.m}`.toLowerCase().includes(q)).sort((a, b) => a.t.localeCompare(b.t));
     out.replaceChildren(...(rows.length ? rows.map(c => {
-      const d = el("div"), see = button("Papers that mention it", "quiet", () => { topic = "All"; limit = 40; $("q").value = c.t; location.hash = "#library"; });
+      const d = el("div"), see = button("Papers that mention it", "quiet", () => { topic = area = ""; limit = 20; $("q").value = c.t; location.hash = "#research"; });
       d.append(el("dt", "", c.t), el("dd", "", c.m), see); see.setAttribute("aria-label", "Papers that mention " + c.t); return d; }) : [el("p", "empty", "No terms match.")]));
   };
   seek.oninput = draw; const two = el("div", "two"); two.append(field("Search terms", seek), subjectPick(all, draw));
@@ -1450,7 +1367,7 @@ function companiesPage() {
   }
   const f = facts[c.name] || {}, seen = new Set(), stories = [...mentions(c), ...(f.news?.items || []).map(i => ({ summary: "", ...i }))].filter(i => { const k = i.title.toLowerCase().replace(/\W/g, "").slice(0, 50); return !seen.has(k) && seen.add(k); }).sort((a, b) => b.time.localeCompare(a.time)).slice(0, 12);
   const tracked = live("jobs").some(([, j]) => (j.org || "").toLowerCase() === c.name.toLowerCase());
-  const row = el("div", "tools"), track = button(tracked ? "In your applications" : "Add to applications", "main", () => { put("jobs", newId(), { org: c.name, role: "", stage: "Idea", due: "", link: "", prep: "", made: Date.now() }); companiesPage(); });
+  const row = el("div", "tools"), track = button(tracked ? "In your applications" : "Add to applications", "main", () => { newJob({ org: c.name }); companiesPage(); });
   track.disabled = tracked; row.append(track, anchor("Search its careers page", "https://www.google.com/search?q=" + encodeURIComponent(c.name + " Singapore careers engineer")), button("Practise interview questions", "", () => { location.hash = "#interview"; }));
   page.replaceChildren(button("All companies", "quiet", () => { firm = null; companiesPage(); }), heading(c.name, c.about), row, breakdown(c));
   const cols = el("div", "split"), left = el("section"), right = el("section"); cols.style.marginTop = "34px";
@@ -1480,8 +1397,9 @@ function internshipsPage() {
       const a = el("article"), h = el("h3"), row = el("div", "tools"), kept = live("jobs").some(([, j]) => j.link === i.link); h.append(anchor(i.title, i.link));
       const t = el("p", "tag", i.field); a.append(t, h, el("p", "facts", [i.company, i.place, i.date && `Posted ${day(i.date)}`].filter(Boolean).join(". ")));
       if (fresh(i)) { const n = el("span", "badge", "New"); a.querySelector(".facts").prepend(n); }
-      const save = button(kept ? "In your applications" : "Track it", "", () => { put("jobs", newId(), { org: i.company, role: i.title, stage: "Idea", due: "", link: i.link, prep: "", made: Date.now() }); save.textContent = "In your applications"; save.disabled = true; }); save.disabled = kept; save.setAttribute("aria-label", "Track " + i.title);
-      const see = anchor("See the ad", i.link); see.className = "main"; row.append(see, save); a.append(row);
+      const save = button(kept ? "In your applications" : "Save for later", "", () => { newJob({ org: i.company, role: i.title, link: i.link }); save.textContent = "In your applications"; save.disabled = true; }); save.disabled = kept; save.setAttribute("aria-label", "Save " + i.title + " to your applications");
+      const sent = live("jobs").some(([, j]) => j.link === i.link && columnOf(stageOf(j)) > 0), did = button(sent ? "Applied" : "I applied", "", () => { appliedNow(i); did.textContent = "Applied today"; did.disabled = true; save.textContent = "In your applications"; save.disabled = true; }); did.disabled = sent; did.setAttribute("aria-label", "I applied: " + i.title);
+      const see = anchor("See the ad", i.link); see.className = "main"; row.append(see, did, save); a.append(row);
       if (i.source === "Adzuna") { const by = anchor("Jobs by Adzuna", "https://www.adzuna.sg"); by.className = "adzuna"; a.append(by); } box.append(a);
     }
     if (!rows.length) box.append(el("p", "empty", list.length ? "Nothing matches. Try another field or fewer words." : "The bot collects openings once a day. They appear after its next full run."));
@@ -1760,7 +1678,7 @@ function weekPage() {
   page.replaceChildren(heading("This week", `${from.toLocaleDateString("en-GB", { day: "numeric", month: "long" })} to ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`));
   const facts = [], done = kind => live(kind).filter(([, r]) => r.at >= from.setHours(0, 0, 0, 0)), ticks = live("ticks").filter(([k]) => k.slice(0, 10) >= since).length, read = live("saved").filter(([, r]) => r.status === "Done" && r.at >= from).length;
   if (ticks) facts.push(`ticked ${plural(ticks, "habit")}`); if (read) facts.push(`finished ${plural(read, "saved paper")}`);
-  const cards = done("cards").length, notesMade = live("notes").filter(([, n]) => n.made >= from).length, dueJobs = live("jobs").filter(([, j]) => j.due && j.stage !== "Closed" && j.due >= isoDay() && j.due <= isoDay(new Date(Date.now() + 14 * 864e5)));
+  const cards = done("cards").length, notesMade = live("notes").filter(([, n]) => n.made >= from).length, dueJobs = live("jobs").filter(([, j]) => j.due && columnOf(stageOf(j)) === 0 && j.due >= isoDay() && j.due <= isoDay(new Date(Date.now() + 14 * 864e5)));
   if (cards) facts.push(`went over ${plural(cards, "flashcard")}`); if (notesMade) facts.push(`wrote ${plural(notesMade, "note")}`);
   const you = el("section", "head"); you.append(el("h2", "section", "You"), el("p", "", facts.length ? `You ${facts.length > 1 ? facts.slice(0, -1).join(", ") + " and " + facts.at(-1) : facts[0]}.` : "Nothing recorded yet this week. Habits, flashcards, notes and finished papers show up here."));
   for (const [, j] of dueJobs.sort((a, b) => a[1].due.localeCompare(b[1].due))) you.append(el("p", "danger", `${j.org || "An application"}${j.role ? ", " + j.role : ""} is due on ${day(j.due)}.`));
@@ -1774,8 +1692,8 @@ function weekPage() {
 /* ---------- phone menu ---------- */
 function morePage() {
   const page = $("more-page"), list = el("div", "menu"); page.replaceChildren(heading("More"));
-  for (const [hash, name, about] of [["trends", "Explore", "Trends, world map, time machine and paper map"], ["internships", "Careers", "Internships, companies, NTU researchers, skills and interviews"], ["money", "Money", "Prices, financial and business news"], ["world", "World", "Geopolitics and news by region"], ["conflicts", "Conflict map", "Who is attacking whom, why, and what it has caused"], ["deals", "Deals", "Takeovers, funding and new plants in your industries"], ["case", "Case of the week", "Practise on a real company decision"], ["week", "This week", "Your week in one page"], ["ask", "Ask your library", "Answers from your own papers"]]) { const a = el("a"); a.href = "#" + hash; a.append(el("b", "", name), el("span", "", about)); list.append(a); }
-  page.append(list, el("p", "hint", "To put this site on your home screen, open your browser's menu and choose Add to Home screen or Install app. It then opens without a connection too."));
+  for (const [hash, name, about] of [["me", "Me", "Habits, notes and your private connection"], ["trends", "Explore", "Trends, world map, time machine and paper map"], ["internships", "Careers", "Internships, companies, NTU researchers, skills and interviews"], ["money", "Money", "Prices, financial and business news"], ["world", "World", "Geopolitics and news by region"], ["conflicts", "Conflict map", "Who is attacking whom, why, and what it has caused"], ["deals", "Deals", "Takeovers, funding and new plants in your industries"], ["case", "Case of the week", "Practise on a real company decision"], ["week", "This week", "Your week in one page"], ["browse", "Browse topics", "Every topic and paper you collect"]]) { const a = el("a"); a.href = "#" + hash; a.append(el("b", "", name), el("span", "", about)); list.append(a); }
+  page.append(appBox(), list);
 }
 
 /* ---------- deals, case of the week, company breakdowns ---------- */
@@ -1796,7 +1714,7 @@ function feedback(question, points, read) {
 }
 /* A question with a saved private answer, the points to compare, and feedback. */
 function practice(id, question, points) {
-  const e = el("div", "entry"), a = area(has("answers", id) ? me.answers[id].text : "", 4), d = el("details"), ul = el("ul");
+  const e = el("div", "entry"), a = area_(has("answers", id) ? me.answers[id].text : "", 4), d = el("details"), ul = el("ul");
   a.onchange = () => { a.value.trim() ? put("answers", id, { text: a.value }) : drop("answers", id); };
   ul.append(...points.map(p => el("li", "", p))); d.append(el("summary", "", "What a strong answer covers"), ul);
   e.append(el("h3", "", question), field("Your answer", a), d, feedback(question, points, () => a.value)); return e;
@@ -1965,30 +1883,259 @@ function conflictsPage() {
 }
 let warWidth = innerWidth; addEventListener("resize", () => { if (innerWidth !== warWidth) { warWidth = innerWidth; if (location.hash === "#conflicts") conflictsPage(); } });
 
+/* ---------- planner: tasks ---------- */
+const LISTS = ["Applications", "Study", "Research", "Personal"], REPEATS = { "": "Doesn't repeat", daily: "Every day", weekly: "Every week", monthly: "Every month" };
+const plus = (iso, n) => { const d = new Date(iso + "T12:00"); d.setDate(d.getDate() + n); return isoDay(d); };
+const until = iso => Math.round((new Date(iso + "T12:00") - new Date(isoDay() + "T12:00")) / 864e5);
+const near = iso => { const n = until(iso); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : n === -1 ? "Yesterday" : n < 0 ? `${-n} days ago` : n < 7 ? new Date(iso + "T12:00").toLocaleDateString("en-GB", { weekday: "long" }) : n < 21 ? `In ${n} days` : day(iso); };
+const connectNote = () => { const p = el("p", "notice"); if (sync.link) { p.hidden = true; return p; } const a = el("a", "", "Connect your private repository"); a.href = "#me"; p.append("Saved on this device only. ", a, " to keep it safe and see it on your other devices."); return p; };
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+/* Reads a day at the end of what you type: "email professor on Friday", "pay fee 14 Jan", "call in 3 days". */
+function readDay(text) {
+  const now = isoDay(), today = new Date(now + "T12:00"); let due = "", m;
+  const take = (re, act) => { if (!due && (m = text.match(re))) { const d = act(m); if (d && m.index > 0) { due = d; text = text.slice(0, m.index).trim(); } } };
+  take(/\s+(?:by |on |for )?(today|tonight)$/i, () => now);
+  take(/\s+(?:by |on |for )?tomorrow$/i, () => plus(now, 1));
+  take(/\s+in (\d{1,3}) (day|week)s?$/i, m => plus(now, m[1] * (/week/i.test(m[2]) ? 7 : 1)));
+  take(/\s+(?:by |on |this |next )(sunday|monday|tuesday|wednesday|thursday|friday|saturday)$/i, m => plus(now, (WEEKDAYS.indexOf(m[1].toLowerCase()) - today.getDay() + 7) % 7 || 7));
+  take(/\s+(?:by |on )?(\d{1,2})(?:st|nd|rd|th)? (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?: (\d{4}))?$/i, m => {
+    const month = MONTHS.indexOf(m[2].toLowerCase()), make = y => new Date(y, month, +m[1], 12); let d = make(+m[3] || today.getFullYear()); if (d.getMonth() !== month) return ""; if (!m[3] && isoDay(d) < now) d = make(today.getFullYear() + 1); return isoDay(d); });
+  return { text, due };
+}
+/* Tasks that follow from your applications. They move or vanish when the application changes. */
+function jobTasks() {
+  const now = isoDay(), out = [];
+  for (const [id, j] of live("jobs")) {
+    const name = j.org || "your application", stage = stageOf(j), add = (key, text, due) => out.push([`${id}:${key}`, { text, due, list: "Applications", job: id, auto: true, ...(me.tasks[`${id}:${key}`] || {}) }]);
+    if (columnOf(stage) === 0 && j.due) {
+      const marks = [[30, `Start on the application to ${name}`], [14, `Check what's missing for ${name}`], [3, `Submit to ${name}: 3 days left`], [0, `Deadline: ${name}`]].map(([n, text]) => ({ n, text, on: plus(j.due, -n) }));
+      const past = marks.filter(m => m.on < now).at(-1), born = isoDay(new Date(j.made || 0));
+      for (const m of marks) if (m.on >= now || m === past && m.on >= born) { add("due" + m.n + j.due, m.text, m.on); const last = out.at(-1)[1]; if (!last.done && !last.hide && m.on >= now) break; }   /* one reminder at a time */
+    }
+    if (columnOf(stage) === 1 && j.applied && kindOf(j) === "job") add("follow" + j.applied, `Follow up with ${name}`, plus(j.applied, 10));
+    if (j.meet && j.meet >= now && columnOf(stage) < 3) { add("prep" + j.meet, `Prepare for the interview at ${name}`, plus(j.meet, -2) < now ? now : plus(j.meet, -2)); add("meet" + j.meet, `Interview at ${name}`, j.meet); }
+  }
+  return out;
+}
+const allTasks = () => [...live("tasks").filter(([id]) => !id.includes(":")), ...jobTasks()].filter(([, t]) => !t.hide);
+const doneToday = t => t.done && isoDay(new Date(t.done)) === isoDay();
+function finish(id, t) {
+  if (t.done) return put("tasks", id, { done: 0 });
+  if (!t.repeat) return put("tasks", id, { done: Date.now() });
+  let next = t.due || isoDay(); const step = d => { if (t.repeat === "daily") return plus(d, 1); if (t.repeat === "weekly") return plus(d, 7); const x = new Date(d + "T12:00"), want = t.on || x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + 1); x.setDate(Math.min(want, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return isoDay(x); };
+  do next = step(next); while (next <= isoDay());
+  put("tasks", id, { due: next, last: Date.now() });
+}
+let openTask = "", taskList = "All";
+function taskRow(id, t, redraw, short) {
+  const row = el("div", "task" + (t.done ? " done" : "")), tick = el("input"), name = short ? el("span", "what") : button("", "what", () => { openTask = openTask === id ? "" : id; redraw(); }), job = t.job && has("jobs", t.job) ? me.jobs[t.job] : null;
+  tick.type = "checkbox"; tick.checked = !!t.done; tick.setAttribute("aria-label", "Done: " + t.text); tick.dataset.task = id; tick.onchange = () => { finish(id, t); redraw(); document.querySelector(`[data-task="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); };
+  const about = [t.auto ? "Added from your application" : job ? job.org : "", !t.auto && t.list, t.repeat && REPEATS[t.repeat], (t.files || []).filter(f => has("files", f)).length && plural(t.files.filter(f => has("files", f)).length, "file"), t.repeat && t.last && doneToday({ done: t.last }) && "Done today"].filter(Boolean).join(", ");
+  name.append(el("b", "", t.text)); if (about) name.append(el("small", "", about));
+  if (!short) name.setAttribute("aria-expanded", openTask === id);
+  row.append(tick, name, el("span", "when" + (!t.done && t.due && until(t.due) < 0 ? " danger" : ""), t.done ? "Done" : t.due ? near(t.due) : ""));
+  if (!short && openTask === id) {
+    const box = el("div", "edit");
+    if (t.auto) {
+      const go = button("Open the application", "", () => { openJob = t.job; location.hash = "#applications"; }), hide = button("Don't remind me", "quiet", () => { put("tasks", id, { hide: 1 }); redraw(); }), r = el("div", "tools"); r.append(go, hide); box.append(el("p", "hint", "This task follows the dates in your application."), r);
+    } else {
+      const text = input(t.text), due = input(t.due, "date"), list = pickOne(LISTS, t.list || "Personal"), again = el("select"), note = area_(t.note, 2);
+      again.append(...Object.entries(REPEATS).map(([v, n]) => new Option(n, v, false, v === (t.repeat || ""))));
+      text.maxLength = 300; text.onchange = () => { if (text.value.trim()) { put("tasks", id, { text: text.value.trim() }); redraw(); } }; due.onchange = () => { put("tasks", id, { due: due.value, on: due.value ? +due.value.slice(8) : 0 }); redraw(); }; list.onchange = () => { put("tasks", id, { list: list.value }); redraw(); };
+      again.onchange = () => { const d = t.due || isoDay(); put("tasks", id, { repeat: again.value, due: again.value ? d : t.due || "", on: +d.slice(8) }); redraw(); }; saveOn(note, "tasks", id, "note");
+      const trio = el("div", "trio"); trio.append(field("Due", due), field("List", list), field("Repeats", again)); box.append(field("Task", text), trio, field("Notes", note));
+      if (web(t.link)) { const p = el("p", "also"); p.append(anchor("Open the link", t.link)); box.append(p); }
+      box.append(attached(t.files, files => { put("tasks", id, { files }); redraw(); }), removal("tasks", id, "Delete task", () => { openTask = ""; redraw(); }));
+    }
+    row.append(box);
+  }
+  return row;
+}
+function todoPage() {
+  const page = $("todo-page"), held = page.contains(document.activeElement) && document.activeElement.id === "new-task", form = el("form", "add"), text = input(), go = el("button", "go", "Add task"), nav = el("div", "regions");
+  text.id = "new-task"; text.maxLength = 300; const box = field("New task", text); box.append(el("p", "hint", "End with a day, such as \u201cemail professor on Friday\u201d or \u201cpay fee 14 Jan\u201d.")); form.append(box, go);
+  form.onsubmit = e => { e.preventDefault(); const raw = text.value.trim(); if (!raw) return text.focus(); const r = readDay(raw); put("tasks", newId(), { text: r.text, due: r.due, list: taskList === "All" ? "Personal" : taskList, made: Date.now() }); todoPage(); $("new-task").focus(); };
+  const tasks = allTasks(), open = tasks.filter(([, t]) => !t.done), mine = tasks.filter(([, t]) => taskList === "All" || (t.list || "Personal") === taskList);
+  tabs(nav, ["All", ...LISTS], taskList, n => n === "All" ? open.length : open.filter(([, t]) => (t.list || "Personal") === n).length, n => { taskList = n; todoPage(); });
+  const by = (a, b) => (a[1].due || "9999").localeCompare(b[1].due || "9999") || (a[1].made || 0) - (b[1].made || 0), left = t => t.due ? until(t.due) : null;
+  const sets = [["Overdue", t => !t.done && t.due && left(t) < 0, "danger"], ["Today", t => t.done ? doneToday(t) : t.due && left(t) === 0, "now"], ["This week", t => !t.done && t.due && left(t) > 0 && left(t) < 7], ["Later", t => !t.done && t.due && left(t) >= 7], ["No date", t => !t.done && !t.due]], out = [];
+  for (const [name, f, tone] of sets) { const rows = mine.filter(x => f(x[1])).sort((a, b) => !!a[1].done - !!b[1].done || by(a, b)); if (rows.length) { const s = el("section", "tasks"); s.append(el("h2", tone || "", name), ...rows.map(([id, t]) => taskRow(id, t, todoPage))); out.push(s); } }
+  const old = mine.filter(([, t]) => t.done && !doneToday(t)).sort((a, b) => b[1].done - a[1].done).slice(0, 50);
+  if (old.length) { const d = el("details", "tasks"); d.append(el("summary", "", `Finished earlier (${old.length})`), ...old.map(([id, t]) => taskRow(id, t, todoPage))); out.push(d); }
+  if (!out.length) out.push(el("p", "empty", "Nothing to do here. Add a task above, or add an application and its deadlines appear by themselves."));
+  page.replaceChildren(connectNote(), form, nav, ...out); if (held) $("new-task").focus({ preventScroll: true });
+}
+function todayTasks() {
+  const box = $("today-tasks"), due = allTasks().filter(([, t]) => !t.done && t.due && until(t.due) <= 0).sort((a, b) => a[1].due.localeCompare(b[1].due)), done = allTasks().filter(([, t]) => doneToday(t));
+  box.hidden = !due.length && !done.length; if (box.hidden) return box.replaceChildren();
+  const more = el("a", "link", due.length > 5 ? `All ${due.length} tasks` : "Open to-do"); more.href = "#todo";
+  box.replaceChildren(el("h2", "section", due.length ? "Your tasks today" : "All done for today"), ...due.slice(0, 5).map(([id, t]) => taskRow(id, t, todayTasks, true)), more);
+}
+
+/* ---------- planner: applications ---------- */
+const KINDSOF = { job: "Job or internship", uni: "University" };
+const STAGES = { job: ["Saved", "Applied", "Test", "Interview", "Offer", "Rejected", "Closed"], uni: ["Shortlisted", "Preparing", "Submitted", "Interview", "Admitted", "Rejected", "Closed"] }, COLUMNS = ["Preparing", "Applied", "Interview", "Result"];
+const COLUMN = { Saved: 0, Shortlisted: 0, Preparing: 0, Applied: 1, Submitted: 1, Test: 1, Interview: 2, Offer: 3, Admitted: 3, Rejected: 3, Closed: 3 };
+const CHECK = { job: ["CV", "Cover letter"], uni: ["Statement of purpose", "CV", "Transcripts", "Recommendation letters", "IELTS", "GRE"] };
+const kindOf = j => j.kind || (/universi|institute of tech|\b(TU|NTU|NUS|KTH|DTU|ETH|MSc|MS|MBA|master'?s?)\b/i.test(`${j.org} ${j.role}`) ? "uni" : "job");
+/* Applications made before this page existed used other stage names. */
+const stageOf = j => { const list = STAGES[kindOf(j)], s = j.stage; return list.includes(s) ? s : ({ Idea: list[0], Preparing: list[0], Applied: list.find(x => COLUMN[x] === 1), Submitted: list.find(x => COLUMN[x] === 1), Test: list.find(x => COLUMN[x] === 1), Offer: list[4], Admitted: list[4] })[s] || list[0]; };
+const columnOf = s => COLUMN[s] ?? 0;
+const checksOf = j => j.checks || CHECK[kindOf(j)].map(t => ({ t }));
+function newJob(facts) { const id = newId(); put("jobs", id, { org: "", role: "", kind: "job", stage: "Saved", due: "", link: "", prep: "", made: Date.now(), ...facts }); return id; }
+const appliedNow = (i, id = live("jobs").find(([, j]) => j.link === i.link)?.[0]) => id ? put("jobs", id, { stage: "Applied", applied: me.jobs[id].applied || isoDay() }) : newJob({ org: i.company, role: i.title, link: i.link, stage: "Applied", applied: isoDay() });
+let openJob = "", jobKind = "all";
+function jobLine(j) {
+  const s = stageOf(j), c = columnOf(s), d = j.due && until(j.due);
+  if (s === "Offer" || s === "Admitted") return [s, "good"]; if (c === 3) return [s, s === "Rejected" ? "danger" : ""];
+  if (j.meet && until(j.meet) >= 0) return ["Interview " + near(j.meet).replace(/^(In|Today|Tomorrow)/, m => m.toLowerCase()), "now"];
+  if (c === 0 && j.due) return d < 0 ? ["Deadline passed " + near(j.due).toLowerCase(), "danger"] : [d === 0 ? "Due today" : `Due in ${plural(d, "day")}`, d <= 14 ? "warn" : ""];
+  if (c === 1 && j.applied) { const n = -until(j.applied); return [n <= 0 ? "Applied today" : `${s} ${plural(n, "day")} ago`, ""]; } return [s, ""];
+}
+function applicationsPage() {
+  const page = $("applications-page"), all_ = live("jobs"), list = all_.filter(([, j]) => jobKind === "all" || kindOf(j) === jobKind), nav = el("div", "regions"), names = { all: "All", job: "Jobs and internships", uni: "Universities" };
+  if (openJob && !has("jobs", openJob)) openJob = "";
+  for (const k in names) { const b = button(names[k], "", () => { jobKind = k; if (openJob && k !== "all" && kindOf(me.jobs[openJob]) !== k) openJob = ""; applicationsPage(); }); b.setAttribute("aria-pressed", k === jobKind); nav.append(b); }
+  const bar = el("div", "plan-bar"), add = button("Add application", "go", () => { openJob = newJob(jobKind === "uni" ? { kind: "uni", stage: "Shortlisted" } : {}); applicationsPage(); $("job-org").focus(); $("job-org").scrollIntoView({ block: "center" }); }); bar.append(nav, add);
+  const sent = list.filter(([, j]) => columnOf(stageOf(j)) > 0 && stageOf(j) !== "Closed").length, replies = list.filter(([, j]) => columnOf(stageOf(j)) >= 2 && stageOf(j) !== "Closed" || j.meet).length;
+  const board = el("div", "board"), rank = ([, j]) => (columnOf(stageOf(j)) === 0 ? j.due : j.meet) || "9999" + (9e15 - (j.made || 0));
+  COLUMNS.forEach((name, n) => {
+    const rows = list.filter(([, j]) => columnOf(stageOf(j)) === n).sort((a, b) => rank(a) < rank(b) ? -1 : 1), col = el("section"), h = el("h3", "", name + " "); h.append(el("span", "", String(rows.length))); col.append(h); if (!rows.length) col.className = "none";
+    for (const [id, j] of rows) { const [line, tone] = jobLine(j), b = button("", "job", () => { openJob = openJob === id ? "" : id; applicationsPage(); if (openJob) $("job-detail").scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" }); }); b.setAttribute("aria-pressed", openJob === id); b.append(el("b", "", j.org || "New application"), el("span", "", j.role || KINDSOF[kindOf(j)]), el("small", tone, line)); col.append(b); }
+    board.append(col);
+  });
+  page.replaceChildren(connectNote(), bar, ...(list.length ? [el("p", "status", `${plural(list.length, "application")}, ${sent} sent, ${plural(replies, "reply", "replies")}`), board] : [el("p", "empty", jobKind === "uni" ? "Add each university with its deadline. You get a checklist, and reminders 30, 14 and 3 days before." : "Add any job or internship, or press \u201cI applied\u201d on the Internships page and it lands here.")]));
+  if (openJob) page.append(jobDetail(openJob, me.jobs[openJob]));
+}
+function jobDetail(id, j) {
+  const kind = kindOf(j), uni = kind === "uni", stage = stageOf(j), box = el("section", "job-detail"), head = el("div", "found"), [line, tone] = jobLine(j); box.id = "job-detail";
+  const save = (change, redraw = true) => { put("jobs", id, change); if (redraw) applicationsPage(); };
+  head.append(el("h2", "", j.org || "New application"), el("span", tone, line), button("Close", "quiet", () => { openJob = ""; applicationsPage(); })); box.append(head);
+  const what = el("select"), org = input(j.org), role = input(j.role), step = pickOne(STAGES[kind], stage); org.id = "job-org"; what.append(...Object.entries(KINDSOF).map(([v, n]) => new Option(n, v, false, v === kind)));
+  what.onchange = () => { const to = what.value, col = columnOf(stage); save({ kind: to, stage: STAGES[to].find(s => columnOf(s) === col) || STAGES[to][0], ...(j.checks?.some(c => c.d || c.f) ? {} : { checks: null }) }); };
+  step.onchange = () => save({ stage: step.value, ...(columnOf(step.value) >= 1 && step.value !== "Closed" && !j.applied ? { applied: isoDay() } : {}) });
+  const bind = (node, name) => { node.onchange = () => save({ [name]: node.value.trim() }); return node; }; bind(org, "org"); bind(role, "role");
+  const top = el("div", "four"), low = el("div", "four"); top.append(field(uni ? "University" : "Company", org), field(uni ? "Course" : "Role", role), field("Type", what), field("Stage", step));
+  low.append(field(uni ? "Deadline" : "Closing date", bind(input(j.due, "date"), "due")), field(uni ? "Submitted on" : "Applied on", bind(input(j.applied, "date"), "applied")), field("Interview", bind(input(j.meet, "date"), "meet")), field("Link", bind(input(j.link, "url"), "link")));
+  if (uni) low.append(field("Intake", bind(input(j.intake), "intake")), field("Application fee", bind(input(j.fee), "fee")), field("Scholarship", bind(input(j.award), "award"))); else low.append(field("Contact person", bind(input(j.contact), "contact")));
+  box.append(top, low); if (web(j.link)) { const p = el("p", "also"); p.append(anchor(uni ? "Open the course page" : "Open the ad", j.link)); box.append(p); }
+  const cols = el("div", "sides"), left = el("div"), right = el("div"), checks = checksOf(j).map(c => ({ ...c })), keep = redraw => save({ checks }, redraw); left.append(el("h3", "", "Checklist"));
+  checks.forEach((c, n) => {
+    const r = el("div", "check-row"), l = el("label"), t = el("input"); t.type = "checkbox"; t.checked = !!c.d; t.onchange = () => { c.d = t.checked ? 1 : 0; keep(); }; l.append(t, c.t); r.append(l, fileSlot(c.f, f => { c.f = f; if (f) c.d = 1; keep(); }, c.t)); const x = button("\u00d7", "x", () => { checks.splice(n, 1); keep(); }); x.setAttribute("aria-label", "Remove " + c.t); r.append(x); left.append(r);
+  });
+  const extraRow = el("form", "add-row"), more = input(); more.setAttribute("aria-label", "Add to checklist"); more.maxLength = 80; extraRow.append(more, el("button", "save", "Add")); extraRow.onsubmit = e => { e.preventDefault(); if (more.value.trim()) { checks.push({ t: more.value.trim() }); keep(); } }; left.append(extraRow);
+  const tasks = allTasks().filter(([, t]) => t.job === id).sort((a, b) => !!a[1].done - !!b[1].done || (a[1].due || "9999").localeCompare(b[1].due || "9999")), addRow = el("form", "add-row"), text = input(); text.setAttribute("aria-label", "Add a task for this application"); text.maxLength = 300; addRow.append(text, el("button", "save", "Add"));
+  addRow.onsubmit = e => { e.preventDefault(); if (!text.value.trim()) return; const r = readDay(text.value.trim()); put("tasks", newId(), { text: r.text, due: r.due, list: "Applications", job: id, made: Date.now() }); applicationsPage(); };
+  right.append(el("h3", "", "To-dos"), ...tasks.map(([tid, t]) => taskRow(tid, t, applicationsPage, true)), addRow);
+  const note = area_(j.prep, 4); note.onchange = () => save({ prep: note.value }, false); right.append(field("Notes", note)); cols.append(left, right); box.append(cols);
+  const name = (j.org || "").trim().toLowerCase();
+  if (name.length > 2) {
+    const stories = news.items.filter(i => `${i.title} ${i.summary}`.toLowerCase().includes(name)).slice(0, 3), papers = all.filter(i => haystack(i).includes(name)).sort(ORDER.best).slice(0, 3);
+    if (stories.length + papers.length) { const d = el("details"), found = el("div"); d.append(el("summary", "", `Mentions of ${j.org.trim()} on your site`), found); found.append(...stories.map(i => story(i, { brief: true })), ...(papers.length ? [listOf(papers)] : [])); box.append(d); }
+  }
+  box.append(removal("jobs", id, "Delete application", () => { openJob = ""; applicationsPage(); })); return box;
+}
+
+/* ---------- planner: files, kept only in your private repository ---------- */
+const FOLDERS = ["CVs", "SOPs and letters", "Transcripts", "Certificates", "Course notes", "Other"], BIGGEST = 20 * 1048576;
+const guess = n => /\b(cv|resume|r\u00e9sum\u00e9)\b/i.test(n.replace(/[_-]/g, " ")) ? "CVs" : /\b(sop|statement|cover|letter|lor|motivation|recommendation)\b/i.test(n.replace(/[_-]/g, " ")) ? "SOPs and letters" : /transcript|marksheet|grade/i.test(n) ? "Transcripts" : /ielts|toefl|gre\b|certificate/i.test(n) ? "Certificates" : /lecture|notes|assignment/i.test(n) ? "Course notes" : "Other";
+const weight = n => n < 1024 ? n + " B" : n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB";
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const vault = {
+  async send(path, method, body) {
+    for (let n = 0; ; n++) {
+      const r = await sync.api("/contents/" + path, { method, body: JSON.stringify(body) }); if (r.ok) return r.json();
+      if (r.status === 409 && n < 3) { await sleep(700 * (n + 1)); continue; }   /* the repository was busy saving something else */
+      throw new Error(r.status === 413 || r.status === 422 ? "GitHub didn't accept this file" : "GitHub didn't answer as expected. Try again");
+    }
+  },
+  async add(file, folder) {
+    if (!sync.link) throw new Error("Connect your private repository first"); if (!file.size) throw new Error("The file is empty"); if (file.size > BIGGEST) throw new Error("It's over the 20 MB limit");
+    const id = newId(), url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => no(new Error("This device couldn't read the file")); f.readAsDataURL(file); });
+    const safe = file.name.normalize("NFKD").replace(/[^\w.-]+/g, "-").replace(/^[.-]+/, "").slice(-80) || "file", path = `files/${id}-${safe}`;
+    const done = await this.send(path, "PUT", { message: "Add file", content: url.slice(url.indexOf(",") + 1) });
+    put("files", id, { name: file.name, size: file.size, folder: folder || guess(file.name), path, sha: done.content.sha, made: Date.now() }); return id;
+  },
+  async get(id) {
+    const f = me.files[id]; if (!sync.link) throw new Error("Connect your private repository first");
+    const r = await sync.api("/contents/" + f.path, { headers: { Accept: "application/vnd.github.raw+json" } }); if (!r.ok) throw new Error(r.status === 404 ? "The file is no longer in your repository" : "GitHub didn't answer as expected. Try again");
+    const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "application/octet-stream" })), a = el("a"); a.href = url; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  },
+  async remove(id) { const f = me.files[id], r = await sync.api("/contents/" + f.path); if (r.ok) await this.send(f.path, "DELETE", { message: "Delete file", sha: (await r.json()).sha }); else if (r.status !== 404) throw new Error("GitHub didn't answer as expected. Try again"); drop("files", id); }
+};
+const usedIn = id => [...live("jobs").filter(([, j]) => j.checks?.some(c => c.f === id)).map(([, j]) => j.org || "an application"), ...live("tasks").filter(([, t]) => t.files?.includes(id)).map(([, t]) => t.text)];
+function getButton(id, cls = "file") { const f = me.files[id], b = button(f.name, cls, async () => { b.disabled = true; b.textContent = "Downloading\u2026"; try { await vault.get(id); b.textContent = f.name; } catch (e) { b.textContent = e.message; setTimeout(() => { b.textContent = f.name; }, 4000); } b.disabled = false; }); b.setAttribute("aria-label", "Download " + f.name); return b; }
+/* Choose a file you already have, or upload a new one. */
+function chooser(done, label) {
+  const box = el("div", "choose"), say = el("p", "hint"), up = el("input"); say.setAttribute("role", "status"); up.type = "file"; up.hidden = true;
+  if (!sync.link) { const p = el("p", "hint"), a = el("a", "", "Connect your private repository"); a.href = "#me"; p.append(a, " to attach files."); box.append(p); return box; }
+  const have = live("files").sort((a, b) => b[1].made - a[1].made), pick = el("select"); pick.setAttribute("aria-label", "Choose a file for " + label); pick.append(new Option("Choose one of your files", ""), ...have.map(([id, f]) => new Option(f.name, id))); pick.onchange = () => { if (pick.value) done(pick.value); };
+  const go = button("Upload new", "save", () => up.click()); up.onchange = async () => { const f = up.files[0]; if (!f) return; go.disabled = true; say.textContent = "Uploading " + f.name + "\u2026"; try { done(await vault.add(f)); } catch (e) { say.textContent = `Couldn't upload: ${e.message}.`; go.disabled = false; up.value = ""; } };
+  if (have.length) box.append(pick); box.append(go, up, say); return box;
+}
+function fileSlot(id, set, label) {
+  const box = el("div", "slot");
+  if (id && has("files", id)) { const x = button("Detach", "quiet", () => set("")); x.setAttribute("aria-label", "Detach the file from " + label); box.append(getButton(id), x); return box; }
+  const b = button("Attach", "quiet", () => { box.replaceChildren(chooser(set, label)); box.classList.add("wide"); }); b.setAttribute("aria-label", "Attach a file to " + label); box.append(b); return box;
+}
+function attached(files = [], set) {
+  const box = el("div", "attached"), have = files.filter(f => has("files", f)); box.append(el("p", "label", "Files"));
+  for (const f of have) { const r = el("div", "slot"), x = button("Detach", "quiet", () => set(have.filter(o => o !== f))); r.append(getButton(f), x); box.append(r); }
+  const b = button("Attach a file", "quiet", () => b.replaceWith(chooser(f => set([...new Set([...have, f])]), "this task"))); box.append(b); return box;
+}
+let folder = "All", fileSay = "";
+function filesPage() {
+  const page = $("files-page"), list = live("files").sort((a, b) => b[1].made - a[1].made), had = $("file-q")?.value || "", held = document.activeElement?.id === "file-q";
+  if (!sync.link) return page.replaceChildren(el("h2", "page-title", "Files"), el("p", "lede", "Keep your CVs, SOPs, transcripts and notes here, and attach them to tasks and applications. They're stored in your own private GitHub repository, so connect it first."), Object.assign(el("a", "go link-go", "Connect on the Me page"), { href: "#me" }));
+  const up = el("input"), say = el("p", "status", fileSay), go = button("Upload files", "go", () => up.click()), nav = el("div", "regions"), seek = input(had, "search"), rows = el("div", "list"), bar = el("div", "plan-bar"); up.type = "file"; up.multiple = true; up.hidden = true; say.setAttribute("role", "status"); seek.id = "file-q";
+  up.onchange = async () => { const some = [...up.files], bad = []; go.disabled = true; let n = 0; for (const f of some) { say.textContent = `Uploading ${++n} of ${some.length}: ${f.name}`; try { await vault.add(f, FOLDERS.includes(folder) ? folder : ""); } catch (e) { bad.push(`${f.name}: ${e.message}.`); } } fileSay = bad.length ? "Not uploaded. " + bad.join(" ") : `${plural(some.length, "file")} uploaded.`; filesPage(); fileSay = ""; };
+  tabs(nav, ["All", ...FOLDERS.filter(f => list.some(x => x[1].folder === f))], folder, n => n === "All" ? list.length : list.filter(x => x[1].folder === n).length, n => { folder = n; filesPage(); });
+  const paintFiles = () => {
+    const w = seek.value.toLowerCase(), some = list.filter(([, f]) => (folder === "All" || f.folder === folder) && f.name.toLowerCase().includes(w));
+    rows.replaceChildren(...some.map(([id, f]) => {
+      const r = el("div", "file-row"), where = pickOne(FOLDERS, f.folder), uses = usedIn(id), about = el("small", "", `${weight(f.size)}, added ${day(isoDay(new Date(f.made)))}${uses.length ? ". Used in: " + uses.join(", ") : ""}`); where.setAttribute("aria-label", "Folder for " + f.name); where.onchange = () => { put("files", id, { folder: where.value }); filesPage(); };
+      const del = button("Delete", "quiet danger", () => { const sure = button(uses.length ? `Used in ${plural(uses.length, "place")}. Delete anyway` : "Tap again to delete", "quiet danger", async () => { sure.disabled = true; sure.textContent = "Deleting\u2026"; try { await vault.remove(id); fileSay = `${f.name} deleted.`; } catch (e) { fileSay = `Couldn't delete: ${e.message}.`; } filesPage(); fileSay = ""; }); del.replaceWith(sure); sure.focus(); }); del.setAttribute("aria-label", "Delete " + f.name);
+      const name = el("div"); name.append(getButton(id), about); r.append(name, where, del); return r;
+    })); if (!some.length) rows.append(el("p", "empty", list.length ? "No files match." : "No files yet. Upload your CV first, then attach it to each application you send it with."));
+  };
+  seek.oninput = paintFiles; bar.append(field("Search files", seek), go); page.replaceChildren(bar, up, say, nav, rows, el("p", "hint", "Up to 20 MB each. Tap a name to download it. GitHub keeps old versions in the repository's history, so a deleted file can still be recovered there. Leave out passports, bank papers and passwords.")); paintFiles(); if (held) { seek.focus(); seek.setSelectionRange(had.length, had.length); }
+}
+
+/* ---------- putting the site on your phone or laptop as an app ---------- */
+let installer = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installer = e; if (location.hash === "#more") morePage(); });
+addEventListener("appinstalled", () => { installer = null; if (location.hash === "#more") morePage(); });
+function appBox() {
+  const box = el("section", "app-box"), standalone = matchMedia("(display-mode:standalone)").matches || navigator.standalone; if (standalone) { box.hidden = true; return box; }
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, android = /Android/.test(navigator.userAgent); box.append(el("h2", "section", "Get the app"));
+  if (installer) box.append(el("p", "", "It opens full screen from its own icon, and works without a connection."), button("Install app", "go", async () => { const i = installer; installer = null; i.prompt(); await i.userChoice; morePage(); }));
+  else box.append(el("p", "", apple ? "In Safari, tap Share, then Add to Home Screen." : android ? "In Chrome, open the menu with three dots, then tap Install app or Add to Home screen." : "In Chrome or Edge, press the install icon at the right of the address bar. In Safari on a Mac, choose File, then Add to Dock."));
+  if (apple) box.append(el("p", "hint", "On an iPhone the app keeps its own copy of your data, so connect your private repository once inside it too.")); return box;
+}
+
 /* ---------- moving between pages ---------- */
-const PAGES = { today: ["today", today], week: ["today", weekPage], research: ["research", research], library: ["research", library], shortlist: ["research", shortlist],
-  find: ["research", () => { if (matchMedia("(hover:hover)").matches) $("want").focus(); }], ask: ["research", askPage],
+const PAGES = { today: ["today", today], week: ["today", weekPage], research: ["research", research], browse: ["research", browsePage], saved: ["research", savedPage],
+  ask: ["research", askPage], todo: ["planner", todoPage], applications: ["planner", applicationsPage], files: ["planner", filesPage],
   trends: ["explore", trendsPage], map: ["explore", mapPage], time: ["explore", timePage], papers: ["explore", papersPage],
   cards: ["learn", cardsPage], quiz: ["learn", quizPage], glossary: ["learn", glossaryPage],
   internships: ["careers", internshipsPage], companies: ["careers", companiesPage], ntu: ["careers", ntuPage], skills: ["careers", skillsPage], interview: ["careers", interviewPage],
   money: ["money", drawMoney], deals: ["money", dealsPage], case: ["money", casePage], world: ["world", drawWorld], conflicts: ["world", conflictsPage], me: ["me", drawMe], more: ["more", morePage] };
-const OLD = { overview: "today", news: "world", explore: "trends", learn: "cards", singapore: "companies", careers: "internships" }, PHONE = ["today", "research", "learn", "me"];
+const OLD = { overview: "today", news: "world", explore: "trends", learn: "cards", singapore: "companies", careers: "internships", library: "browse", shortlist: "research", find: "research", planner: "todo", "add-task": "todo", "add-application": "applications" }, PHONE = ["today", "research", "planner", "learn"];
 const TABS = new Set(Object.values(PAGES).map(p => p[0]));
 function page(jump = true) {
   const asked = location.hash.slice(1), name = PAGES[asked] ? asked : OLD[asked] || "today", [tab, draw] = PAGES[name];
   for (const t of TABS) $(t + "-tab").hidden = t !== tab;
   for (const n in PAGES) if (PAGES[n][0] === tab) $(n + "-page").hidden = n !== name;
-  $("topics").hidden = name !== "library"; hideTip();
+  hideTip();
   document.querySelectorAll(".nav a").forEach(a => {
     const on = a.dataset.tab === tab; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     if (a.dataset.tab === "more") a.classList.toggle("on", !PHONE.includes(tab));
   });
   document.querySelectorAll(".sub-nav a").forEach(a => { const on = a.hash === "#" + name; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (on && a.offsetParent) a.parentNode.scrollLeft = a.offsetLeft - 60; });
   draw(); if (jump) scrollTo(0, 0);
+  if (asked === "add-task") { history.replaceState(null, "", "#todo"); $("new-task").focus(); }
+  if (asked === "add-application") { history.replaceState(null, "", "#applications"); $("applications-page").querySelector(".go").click(); }
 }
-$("order").onchange = $("trusted").onchange = $("q").oninput = () => { limit = 40; library(); };
-$("topic-select").onchange = () => { topic = $("topic-select").value; limit = 40; library(); };
-for (const k of ["focus", "size", "span"]) $(k).value = prefs[k]; if (!$("span").value) $("span").value = prefs.span = "all";
 $("sub").textContent = news.checked ? `Updated ${clock(news.checked)}` : runs.length ? `Updated ${day(runs[0])}` : "Nothing collected yet";
 addEventListener("hashchange", () => page());
 page();
@@ -2001,13 +2148,8 @@ bring("library").then(() => {
   all = window.LIBRARY.items.map(tidy); landmarks = window.LIBRARY.landmarks || {};
   for (const i of all) { byLink.set(i.link, i); (byTopic[i.topic] ??= []).push(i); }
   for (const list of Object.values(landmarks)) for (const i of list) if (!byLink.has(i.link)) i.day = "";
-  prefs.topics = prefs.topics.filter(t => byTopic[t]);
-  $("pick").append(...topics.filter(t => byTopic[t]).map(t => {
-    const b = colour(button(t, "", () => { prefs.topics = prefs.topics.includes(t) ? prefs.topics.filter(x => x !== t) : [...prefs.topics, t]; b.setAttribute("aria-pressed", prefs.topics.includes(t)); shortlist(); }), t);
-    b.setAttribute("aria-pressed", prefs.topics.includes(t)); return b;
-  }));
   layScope(); booted = true;
-  if (location.hash !== "#me") page(false); else refreshMe();
+  if (!["#me", "#todo", "#applications", "#files"].includes(location.hash)) page(false); else refreshMe();
   return Promise.all([bring("extra").then(() => { extra = window.EXTRA; }, () => { extra = false; }), bring("simple").then(() => { simple = window.SIMPLE; }, () => {})]);
 }).then(() => {
   const name = location.hash.slice(1), tab = (PAGES[name] || PAGES[OLD[name]] || PAGES.today)[0];
@@ -2016,9 +2158,8 @@ bring("library").then(() => {
 }).then(() => {
   texts = window.ABSTRACTS; ready = false; seenIn.clear();
   for (const i of all) delete i.hay;
-  if (["#library", "#shortlist"].includes(location.hash)) page(false);
-  if (["", "#today"].includes(location.hash)) $("five").replaceChildren(five.length ? listOf(five, { brief: true }) : empty("Nothing collected yet."));
-}).catch(() => { if (!booted) for (const id of ["tiles", "out", "picks"]) $(id).replaceChildren(empty("The library didn't load. Check your connection and refresh the page.")); });
+  if (location.hash === "#research" && $("q").value) research();
+}).catch(() => { if (!booted) for (const id of ["out", "browse-page"]) $(id).replaceChildren(empty("The library didn't load. Check your connection and refresh the page.")); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
 </script>
